@@ -3,8 +3,8 @@
   "claude": "connected",
   "message": "",
   "model": "claude-sonnet-5-6",
-  "savedAt": "2026-12-24T05:21:54.503Z",
-  "seconds": 8.2,
+  "savedAt": "2026-12-24T07:45:16.422Z",
+  "seconds": 8.4,
   "rows": [
    {
     "id": 1,
@@ -28,65 +28,65 @@
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
     "instruction": {
-     "start": 31,
+     "start": 76,
      "end": 114,
-     "text": "Participants of Dev Winter of Creativity are expected to submit an original project"
+     "text": "expected to submit an original project"
     },
     "status": "tick"
    },
    {
     "id": 3,
     "kind": "quality",
-    "requirement": "Demonstrate creativity",
+    "requirement": "Project demonstrates creativity",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
     "instruction": {
      "start": 88,
-     "end": 211,
-     "text": "submit an original project that demonstrates creativity, innovation, problem-solving ability, and practical implementation."
+     "end": 143,
+     "text": "submit an original project that demonstrates creativity"
     },
     "status": "tick"
    },
    {
     "id": 4,
     "kind": "quality",
-    "requirement": "Demonstrate innovation",
+    "requirement": "Project demonstrates innovation",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
     "instruction": {
-     "start": 88,
-     "end": 211,
-     "text": "submit an original project that demonstrates creativity, innovation, problem-solving ability, and practical implementation."
+     "start": 120,
+     "end": 210,
+     "text": "demonstrates creativity, innovation, problem-solving ability, and practical implementation"
     },
     "status": "tick"
    },
    {
     "id": 5,
     "kind": "quality",
-    "requirement": "Demonstrate problem-solving ability",
+    "requirement": "Project demonstrates problem-solving ability",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
     "instruction": {
-     "start": 88,
-     "end": 211,
-     "text": "submit an original project that demonstrates creativity, innovation, problem-solving ability, and practical implementation."
+     "start": 120,
+     "end": 210,
+     "text": "demonstrates creativity, innovation, problem-solving ability, and practical implementation"
     },
     "status": "tick"
    },
    {
     "id": 6,
     "kind": "quality",
-    "requirement": "Demonstrate practical implementation",
+    "requirement": "Project demonstrates practical implementation",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
     "instruction": {
-     "start": 88,
-     "end": 211,
-     "text": "submit an original project that demonstrates creativity, innovation, problem-solving ability, and practical implementation."
+     "start": 120,
+     "end": 210,
+     "text": "demonstrates creativity, innovation, problem-solving ability, and practical implementation"
     },
     "status": "tick"
    },
@@ -113,8 +113,8 @@
     "must": false,
     "instruction": {
      "start": 567,
-     "end": 636,
-     "text": "present their work in a clear, structured, and understandable manner."
+     "end": 635,
+     "text": "present their work in a clear, structured, and understandable manner"
     },
     "status": "tick"
    },
@@ -127,8 +127,8 @@
     "must": false,
     "instruction": {
      "start": 567,
-     "end": 636,
-     "text": "present their work in a clear, structured, and understandable manner."
+     "end": 635,
+     "text": "present their work in a clear, structured, and understandable manner"
     },
     "status": "tick"
    },
@@ -141,8 +141,8 @@
     "must": false,
     "instruction": {
      "start": 567,
-     "end": 636,
-     "text": "present their work in a clear, structured, and understandable manner."
+     "end": 635,
+     "text": "present their work in a clear, structured, and understandable manner"
     },
     "status": "tick"
    },
@@ -178,8 +178,8 @@
   "claude": "connected",
   "message": "",
   "model": "claude-sonnet-5-6",
-  "savedAt": "2026-12-24T05:21:55.280Z",
-  "seconds": 8.9,
+  "savedAt": "2026-12-24T07:45:15.028Z",
+  "seconds": 7,
   "rows": [
    {
     "id": 1,
@@ -187,9 +187,9 @@
     "unit": "words",
     "min": 200,
     "max": 250,
-    "count": 257,
+    "count": 294,
     "status": "over",
-    "requirement": "Words: 257. Limit: 200 to 250.",
+    "requirement": "Words: 294. Limit: 200 to 250.",
     "note": "Counted in code. Every word you pasted is counted, a title and a reference list too.",
     "instruction": {
      "start": 93,
@@ -210,8 +210,8 @@
     "requirement": "Sources: 2. Limit: at least 3.",
     "note": "Counted in code.",
     "instruction": {
-     "start": 411,
-     "end": 466,
+     "start": 396,
+     "end": 451,
      "text": "List at least 3 sources under the heading \"References\"."
     },
     "work": null,
@@ -226,99 +226,57 @@
     "must": true,
     "instruction": {
      "start": 249,
-     "end": 316,
-     "text": "You must include one view that disagrees with yours, and answer it."
+     "end": 301,
+     "text": "You must include one view that disagrees with yours."
     },
     "status": "not_found"
    },
    {
     "id": 4,
-    "kind": "text",
-    "requirement": "Answer the disagreeing view",
+    "kind": "outside",
+    "requirement": "Attach one photo you took yourself",
     "work": null,
-    "note": "",
+    "note": "Text cannot show these. Tick them yourself.",
     "must": true,
     "instruction": {
-     "start": 249,
-     "end": 316,
-     "text": "You must include one view that disagrees with yours, and answer it."
+     "start": 489,
+     "end": 524,
+     "text": "Attach one photo you took yourself."
     },
-    "status": "not_found"
+    "status": "tick"
    },
    {
     "id": 5,
-    "kind": "quality",
-    "requirement": "Write a short essay",
-    "work": null,
-    "note": "These are judgements, not lines to find. Tick them yourself.",
-    "must": true,
-    "instruction": {
-     "start": 35,
-     "end": 91,
-     "text": "Write a short essay about one public place in your town."
-    },
-    "status": "tick"
-   },
-   {
-    "id": 6,
-    "kind": "outside",
-    "requirement": "Attach one photo",
-    "work": null,
-    "note": "Text cannot show these. Tick them yourself.",
-    "must": true,
-    "instruction": {
-     "start": 504,
-     "end": 539,
-     "text": "Attach one photo you took yourself."
-    },
-    "status": "tick"
-   },
-   {
-    "id": 7,
-    "kind": "outside",
-    "requirement": "Photo is one you took yourself",
-    "work": null,
-    "note": "Text cannot show these. Tick them yourself.",
-    "must": true,
-    "instruction": {
-     "start": 504,
-     "end": 539,
-     "text": "Attach one photo you took yourself."
-    },
-    "status": "tick"
-   },
-   {
-    "id": 8,
     "kind": "quality",
     "requirement": "Writing is clear",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": false,
     "instruction": {
-     "start": 541,
-     "end": 589,
+     "start": 526,
+     "end": 574,
      "text": "Your writing should be clear and well organised."
     },
     "status": "tick"
    },
    {
-    "id": 9,
+    "id": 6,
     "kind": "quality",
     "requirement": "Writing is well organised",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": false,
     "instruction": {
-     "start": 541,
-     "end": 589,
+     "start": 526,
+     "end": 574,
      "text": "Your writing should be clear and well organised."
     },
     "status": "tick"
    },
    {
-    "id": 10,
+    "id": 7,
     "kind": "text",
-    "requirement": "Write about one public place in your town",
+    "requirement": "Write a short essay about one public place in your town",
     "work": {
      "start": 27,
      "end": 112,
@@ -334,7 +292,7 @@
     "status": "covered"
    },
    {
-    "id": 11,
+    "id": 8,
     "kind": "text",
     "requirement": "Name the place in the first paragraph",
     "work": {
@@ -352,12 +310,12 @@
     "status": "covered"
    },
    {
-    "id": 12,
+    "id": 9,
     "kind": "text",
     "requirement": "Describe one specific moment you saw there",
     "work": {
-     "start": 295,
-     "end": 422,
+     "start": 373,
+     "end": 500,
      "text": "On Tuesday 1 December, at about ten past four, I watched a man in a delivery jacket teach his daughter to read a bus timetable."
     },
     "note": "",
@@ -366,107 +324,89 @@
      "start": 178,
      "end": 248,
      "text": "Describe one specific moment you saw there, with the day and the time."
+    },
+    "status": "covered"
+   },
+   {
+    "id": 10,
+    "kind": "text",
+    "requirement": "Give the day and time of the moment",
+    "work": {
+     "start": 373,
+     "end": 419,
+     "text": "On Tuesday 1 December, at about ten past four,"
+    },
+    "note": "",
+    "must": true,
+    "instruction": {
+     "start": 222,
+     "end": 247,
+     "text": "with the day and the time"
+    },
+    "status": "covered"
+   },
+   {
+    "id": 11,
+    "kind": "text",
+    "requirement": "Explain what the town would lose if the place closed",
+    "work": {
+     "start": 1163,
+     "end": 1221,
+     "text": "It would lose the one warm place that asks nothing of you."
+    },
+    "note": "",
+    "must": true,
+    "instruction": {
+     "start": 302,
+     "end": 355,
+     "text": "Explain what the town would lose if the place closed."
+    },
+    "status": "covered"
+   },
+   {
+    "id": 12,
+    "kind": "text",
+    "requirement": "End with one question you still have",
+    "work": {
+     "start": 1335,
+     "end": 1387,
+     "text": "What would it take to keep the room open on Sundays?"
+    },
+    "note": "",
+    "must": true,
+    "instruction": {
+     "start": 357,
+     "end": 394,
+     "text": "End with one question you still have."
     },
     "status": "covered"
    },
    {
     "id": 13,
     "kind": "text",
-    "requirement": "Give the day of the moment",
-    "work": {
-     "start": 295,
-     "end": 422,
-     "text": "On Tuesday 1 December, at about ten past four, I watched a man in a delivery jacket teach his daughter to read a bus timetable."
-    },
-    "note": "",
-    "must": true,
-    "instruction": {
-     "start": 178,
-     "end": 248,
-     "text": "Describe one specific moment you saw there, with the day and the time."
-    },
-    "status": "covered"
-   },
-   {
-    "id": 14,
-    "kind": "text",
-    "requirement": "Give the time of the moment",
-    "work": {
-     "start": 295,
-     "end": 422,
-     "text": "On Tuesday 1 December, at about ten past four, I watched a man in a delivery jacket teach his daughter to read a bus timetable."
-    },
-    "note": "",
-    "must": true,
-    "instruction": {
-     "start": 178,
-     "end": 248,
-     "text": "Describe one specific moment you saw there, with the day and the time."
-    },
-    "status": "covered"
-   },
-   {
-    "id": 15,
-    "kind": "text",
-    "requirement": "Explain what the town would lose if it closed",
-    "work": {
-     "start": 975,
-     "end": 1033,
-     "text": "It would lose the one warm place that asks nothing of you."
-    },
-    "note": "",
-    "must": true,
-    "instruction": {
-     "start": 317,
-     "end": 370,
-     "text": "Explain what the town would lose if the place closed."
-    },
-    "status": "covered"
-   },
-   {
-    "id": 16,
-    "kind": "text",
-    "requirement": "End with one question you still have",
-    "work": {
-     "start": 1147,
-     "end": 1199,
-     "text": "What would it take to keep the room open on Sundays?"
-    },
-    "note": "",
-    "must": true,
-    "instruction": {
-     "start": 372,
-     "end": 409,
-     "text": "End with one question you still have."
-    },
-    "status": "covered"
-   },
-   {
-    "id": 17,
-    "kind": "text",
     "requirement": "Put sources under the heading \"References\"",
     "work": {
-     "start": 1201,
-     "end": 1211,
+     "start": 1389,
+     "end": 1399,
      "text": "References"
     },
     "note": "",
     "must": true,
     "instruction": {
-     "start": 411,
-     "end": 466,
+     "start": 396,
+     "end": 451,
      "text": "List at least 3 sources under the heading \"References\"."
     },
     "status": "covered"
    }
   ],
   "summary": {
-   "mustsMissing": 4,
+   "mustsMissing": 3,
    "shouldsMissing": 0,
-   "toTick": 5,
-   "found": 8,
+   "toTick": 3,
+   "found": 7,
    "setAside": 0,
-   "headline": "4 missing"
+   "headline": "3 missing"
   }
  }
 }

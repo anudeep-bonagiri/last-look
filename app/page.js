@@ -85,7 +85,7 @@ function boxOf(root, span, from) {
 const FIRST = 'assignment';
 const first = saved[FIRST];
 
-// The whole result as one sentence: "4 missing (all musts). 8 found. 5 only you can tell."
+// The whole result as one sentence: "3 missing (all musts). 7 found. 3 only you can tell."
 // or "No musts missing. 1 should left out. 1 found. 9 only you can tell."
 function tally(sum) {
   const { mustsMissing: m, shouldsMissing: s } = sum;
