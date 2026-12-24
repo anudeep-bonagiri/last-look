@@ -11,15 +11,15 @@ export default function Wrong() {
     <main className="wrong">
       <header className="bar">
         <Link className="name" href="/">Last Look</Link>
-        <Link href="/">Back to the board</Link>
+        <Link href="/">Back to the light</Link>
       </header>
       <section className="tally">
-        <h1 className="chalk">It caught {res.caught} of {res.pairs} things we took out</h1>
+        <h1>It caught {res.caught} of {res.pairs} things we took out</h1>
         <p>We made up {res.pairs} assignments with complete work, then removed one required thing from each. Each pair was read once, on {day}.</p>
         <p>With nothing removed, it found that same thing {res.foundWhenThere} of {res.pairs} times{alarms.length ? `, and wrongly called ${alarms.length} other ${alarms.length === 1 ? 'thing' : 'things'} missing.` : ', and called nothing else missing.'}</p>
         <p className="soft">This is a small test on short, made-up texts. Real briefs are longer and messier, so read your own rows.</p>
       </section>
-      <section className="board">
+      <section>
         <h2>What was taken out</h2>
         <ul className="cases">
           {res.results.map((r) => (
@@ -37,7 +37,6 @@ export default function Wrong() {
           </ul>
         </>}
       </section>
-      <div className="tray" aria-hidden="true" />
     </main>
   );
 }
