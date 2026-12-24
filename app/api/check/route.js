@@ -1,7 +1,10 @@
 import { askClaude, MAX_CHARS, DEFAULT_MODEL } from '../../../lib/claude.mjs';
+import { makeLimiter } from '../../../lib/limit.mjs';
 import { buildRows, summary } from '../../../lib/rows.mjs';
 
 export const maxDuration = 60;
+
+const allowed = makeLimiter();
 
 const bad = (status, message) => Response.json({ error: message }, { status });
 
@@ -23,6 +26,11 @@ export async function POST(request) {
   // very large and costly request.
   if (instructions.length > MAX_CHARS || work.length > MAX_CHARS) {
     return bad(413, `Each text can be at most ${MAX_CHARS} characters.`);
+  }
+
+  // Only on the public link. Vercel sets this header itself.
+  if (process.env.VERCEL && !allowed(request.headers.get('x-real-ip') || 'unknown')) {
+    return bad(429, 'Too many checks from this network.');
   }
 
   const key = process.env.ANTHROPIC_API_KEY;
