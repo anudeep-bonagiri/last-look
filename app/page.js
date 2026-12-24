@@ -1,8 +1,9 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import Beam from './beam.js';
+import { Roof, Room, Face, Horn } from './beam.js';
+import { spring, step, makeSound, pieces } from './lamp.js';
 import {
   HACKATHON_RULES, DRAFT_WRITEUP, HACKATHON_RULES_NOTE, ASSIGNMENT, ESSAY, ASSIGNMENT_NOTE,
 } from '../lib/samples.mjs';
@@ -10,73 +11,538 @@ import saved from '../lib/saved.json';
 
 const MAX_CHARS = 20000;
 const MISSING = ['not_found', 'over', 'under'];
+const FOUND = ['covered', 'ok'];
 const SAMPLES = {
-  hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE },
-  assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE },
+  hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE, tag: 'your work (a draft, saved run)' },
+  assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE, tag: 'your work (made up, saved run)' },
 };
+const DETENT = 56; // pixels of drag for one requirement
+const SWEEP = 1400; // the search for a missing line, top to bottom
 
 const when = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
-const verdict = (r) =>
-  r.status === 'over' ? 'Over the limit' : r.status === 'under' ? 'Under the limit' : 'Not found in your work';
 const overlaps = (a, b) => a && b && a.start < b.end && b.start < a.end;
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+const steppable = (data) => (data?.rows || []).filter((r) => r.instruction);
+const said = (r) =>
+  r.status === 'covered' ? 'found, word for word'
+    : r.status === 'ok' ? 'inside the limit'
+      : r.status === 'over' ? 'over the limit'
+        : r.status === 'under' ? 'under the limit'
+          : r.status === 'tick' ? 'tick it yourself' : 'not found';
 
-function Line({ className = '' }) {
+// The lamp stops first on something left out, then shows one found row, then the rest.
+function autoOrder(steps) {
+  const idx = steps.map((_, n) => n);
+  const found = idx.filter((n) => FOUND.includes(steps[n].status));
+  const missing = idx.filter((n) => MISSING.includes(steps[n].status));
+  const ticks = idx.filter((n) => steps[n].status === 'tick');
+  return [...missing.slice(0, 1), ...found.slice(0, 1), ...missing.slice(1), ...found.slice(1), ...ticks, steps.length];
+}
+
+function Text({ text, spans, className = '' }) {
+  const parts = useMemo(() => pieces(text, spans), [text, spans]);
   return (
-    <svg className={`line ${className}`} viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M2 6 Q120 2 220 5 T398 4" fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-    </svg>
+    <p className={`txt ${className}`}>
+      {parts.map((p) => (p.cls
+        ? <span key={p.start} className={p.cls} data-s={p.start} data-e={p.end}>{p.text}</span>
+        : p.text.split(/(?<=\n\n)/).map((para, n) => <span key={`${p.start}.${n}`}>{para}</span>)))}
+    </p>
   );
 }
 
-function Tick() {
-  return (
-    <svg className="mark" viewBox="0 0 22 20" aria-hidden="true">
-      <path pathLength="1" d="M2 11 L8 17 L20 3" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+// The box of every piece of one quote, measured from the top left of `from`.
+function boxOf(root, span, from) {
+  if (!root || !span) return null;
+  let box = null;
+  for (const el of root.querySelectorAll('[data-s]')) {
+    if (+el.dataset.s < span.start || +el.dataset.e > span.end) continue;
+    const r = el.getBoundingClientRect();
+    box = box
+      ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top), r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom) }
+      : { l: r.left, t: r.top, r: r.right, b: r.bottom };
+  }
+  if (!box) return null;
+  const f = from.getBoundingClientRect();
+  return { l: box.l - f.left, r: box.r - f.left, t: box.t - f.top, b: box.b - f.top };
 }
+
+const first = saved.hackathon;
 
 export default function Page() {
-  const [instructions, setInstructions] = useState('');
-  const [work, setWork] = useState('');
-  const [note, setNote] = useState('');
-  const [result, setResult] = useState(null);
+  const [instructions, setInstructions] = useState(HACKATHON_RULES);
+  const [work, setWork] = useState(DRAFT_WRITEUP);
+  const [sample, setSample] = useState('hackathon');
+  const [result, setResult] = useState(first);
+  const [mode, setMode] = useState('light'); // light: the lamp over both texts. edit: the two boxes.
+  const [i, setI] = useState(() => autoOrder(steppable(first))[0]);
+  const [hand, setHand] = useState(false); // false: the lamp runs by itself
+  const [swept, setSwept] = useState(false);
   const [fresh, setFresh] = useState([]); // rows covered now that were missing in the check before
   const [run, setRun] = useState(0);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [stale, setStale] = useState(false);
   const [ticked, setTicked] = useState({});
-  const leftRef = useRef(null);
-  const rightRef = useRef(null);
-  const topRef = useRef(null);
+  const [line, setLine] = useState('');
+  const [sound, setSound] = useState(false);
+  const [still, setStill] = useState(false); // reduced motion
+  const [, bump] = useState(0); // measure again after a resize or a font load
 
-  function land(data, before) {
+  const sceneRef = useRef(null);
+  const lampRef = useRef(null);
+  const viewL = useRef(null);
+  const viewR = useRef(null);
+  const slideL = useRef(null);
+  const slideR = useRef(null);
+  const barRef = useRef(null);
+  const barIn = useRef(null);
+  const slateRef = useRef(null);
+  const pathL = useRef(null);
+  const pathR = useRef(null);
+  const raysLit = useRef(null);
+  const raysMiss = useRef(null);
+  const audio = useRef(null);
+  const sweptIds = useRef(new Set());
+  const drag = useRef(null);
+  const cur = useRef({});
+  const eng = useRef(null);
+  if (!eng.current) {
+    eng.current = {
+      sL: spring(0, 150, 23), sR: spring(0, 150, 23), lean: spring(0, 320, 22),
+      la: spring(0, 230, 17), lb: spring(0, 230, 17), ra: spring(0, 230, 17), rb: spring(0, 230, 17),
+      lOn: false, rOn: false, tL: null, tR: null, hold: 0, sweep0: 0, sweptAt: 0,
+      fill0: 0, fan0: 0, rays: [], raf: 0, last: 0, look: '',
+    };
+  }
+
+  const steps = useMemo(() => steppable(result), [result]);
+  const order = useMemo(() => autoOrder(steps), [steps]);
+  const light = mode === 'light';
+  const fan = light && steps.length > 0 && i >= steps.length;
+  const row = light && !fan ? steps[i] : null;
+  const isTicked = (r) => !!ticked[r.id];
+  const right = busy ? 'turn'
+    : !row ? 'none'
+      : row.work ? 'mark'
+        : row.status === 'not_found' ? (swept ? 'hollow' : 'sweep')
+          : row.status === 'tick' ? (isTicked(row) ? 'lit' : 'blink')
+            : row.status === 'ok' ? 'lit' : 'hollow';
+  const slate = row && ['hollow', 'lit', 'blink'].includes(right);
+
+  const sum = result?.summary;
+  const read = result?.claude === 'connected';
+  const missing = result?.rows.filter((r) => MISSING.includes(r.status)) || [];
+  const toTick = result?.rows.filter((r) => r.status === 'tick') || [];
+  const done = (result?.rows.filter((r) => FOUND.includes(r.status)) || [])
+    .sort((a, b) => fresh.includes(b.id) - fresh.includes(a.id));
+  const aside = result?.rows.filter((r) => r.status === 'no_source') || [];
+  const untick = toTick.filter((r) => !isTicked(r)).length;
+  const count = !missing.length ? 'nothing missing'
+    : `${missing.length} ${missing.every((r) => r.status === 'not_found') ? 'not found' : 'missing'}`;
+  const shut = !busy && (!light || !steps.length || (fan && !missing.length && !untick));
+  const mood = shut && fan ? 'shut' : right === 'mark' ? 'smile' : right === 'hollow' ? 'flat' : 'rest';
+
+  const spansL = useMemo(() => (
+    fan ? steps.filter((r) => FOUND.includes(r.status) || MISSING.includes(r.status) || ticked[r.id])
+      .map((r) => ({ ...r.instruction, cls: MISSING.includes(r.status) ? 'q miss' : 'q on' }))
+      : row ? [{ ...row.instruction, cls: 'q' }] : []
+  ), [fan, steps, row, ticked]);
+  const spansR = useMemo(() => (
+    fan ? steps.filter((r) => r.work).map((r) => ({ ...r.work, cls: 'q on' }))
+      : row?.work ? [{ ...row.work, cls: 'q' }] : []
+  ), [fan, steps, row]);
+  const none = useMemo(() => [], []);
+
+  cur.current = { right, fan, busy, light, still, row, onSwept: () => {
+    if (row) sweptIds.current.add(`${run}:${row.id}`);
+    setSwept(true);
+    audio.current?.horn();
+  } };
+
+  // ---- the lamp ----------------------------------------------------------
+
+  function frame(now) {
+    const e = eng.current;
+    const c = cur.current;
+    const scene = sceneRef.current;
+    e.raf = 0;
+    if (!scene || !lampRef.current) return;
+    const dt = clamp((now - e.last) / 1000, 0.001, 0.034);
+    e.last = now;
+    const S = scene.getBoundingClientRect();
+    const wide = S.width >= 900;
+    const lb = lampRef.current.getBoundingClientRect();
+    const L = { x: lb.left + lb.width / 2 - S.left, y: lb.top + lb.height / 2 - S.top };
+    const box = (el) => {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { l: r.left - S.left, r: r.right - S.left, t: r.top - S.top, b: r.bottom - S.top };
+    };
+    const VL = box(viewL.current);
+    const VR = box(viewR.current);
+    let rest = true;
+    const move = (s) => { if (c.still) { s.x = s.to; s.v = 0; } else if (!step(s, dt)) rest = false; };
+
+    // Both texts slide so the quote sits under the light.
+    move(e.sL); move(e.sR);
+    if (!drag.current) move(e.lean);
+    if (slideL.current) slideL.current.style.transform = `translate3d(0,${(e.sL.x + e.lean.x).toFixed(1)}px,0)`;
+    if (slideR.current) slideR.current.style.transform = `translate3d(0,${(e.sR.x + e.lean.x).toFixed(1)}px,0)`;
+
+    // Where each wedge lands: the edge of the quote that faces the lamp.
+    const edge = (T, V, side, tight) => {
+      if (!T || !V) return null;
+      if (wide) {
+        const a = clamp(T.t, V.t, V.b);
+        const b = clamp(T.b, V.t, V.b);
+        if (b - a < 2) return null;
+        return { fix: side === 'l' ? T.r + (tight ? 0 : 8) : T.l - (tight ? 0 : 8), a, b };
+      }
+      return { fix: side === 'l' ? V.b + 5 : (tight ? T.t : V.t - 5), a: T.l, b: T.r };
+    };
+    const pt = (fix, v) => (wide ? `${fix.toFixed(1)} ${v.toFixed(1)}` : `${v.toFixed(1)} ${fix.toFixed(1)}`);
+    const home = wide ? L.y : L.x;
+    const draw = (path, E, sa, sb, on, key, g = 1) => {
+      if (!E) {
+        if (e[on]) { e[on] = false; path.setAttribute('d', ''); }
+        delete scene.dataset[key];
+        return;
+      }
+      if (!e[on]) { e[on] = true; sa.x = home; sb.x = home; sa.v = 0; sb.v = 0; }
+      sa.to = E.a; sb.to = E.b;
+      if (E.snap) { sa.x = E.a; sb.x = E.b; sa.v = 0; sb.v = 0; } else { move(sa); move(sb); }
+      const fx = wide ? L.x + (E.fix - L.x) * g : L.y + (E.fix - L.y) * g;
+      const a = home + (sa.x - home) * g;
+      const b = home + (sb.x - home) * g;
+      path.setAttribute('d', `M${pt(fx, a)} L${L.x.toFixed(1)} ${L.y.toFixed(1)} L${pt(fx, b)}`);
+      const near = g >= 1 && Math.abs(sa.x - sa.to) < 9 && Math.abs(sb.x - sb.to) < 9;
+      if (near) scene.dataset[key] = '1'; else delete scene.dataset[key];
+    };
+
+    let EL = null;
+    let ER = null;
+    let g = 1;
+    if (c.busy && VL && VR) {
+      // While Claude reads, the lamp turns steadily.
+      const p = (now / 1900) % 1;
+      const span = (V, q) => {
+        const lo = wide ? V.t : V.l;
+        const len = (wide ? V.b - V.t : V.r - V.l);
+        const w = len * 0.16;
+        const a = lo + q * (len - w);
+        return { fix: wide ? 0 : 0, a, b: a + w, snap: true };
+      };
+      EL = span(VL, p); EL.fix = wide ? VL.r + 8 : VL.b + 5;
+      ER = span(VR, 1 - p); ER.fix = wide ? VR.l - 8 : VR.t - 5;
+      rest = false;
+    } else if (c.light && !c.fan && c.row) {
+      EL = edge(box(e.tL), VL, 'l');
+      if (c.right === 'sweep' && VR && barRef.current) {
+        const p = clamp((now - e.sweep0) / SWEEP, 0, 1);
+        const h = barRef.current.offsetHeight;
+        const y = p * (VR.b - VR.t - h);
+        barRef.current.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+        barIn.current.style.transform = `translate3d(0,${(e.sR.x - y).toFixed(1)}px,0)`;
+        ER = wide ? { fix: VR.l, a: VR.t + y, b: VR.t + y + h, snap: true } : { fix: VR.t, a: VR.l, b: VR.r, snap: true };
+        rest = false;
+        if (p >= 1 && e.sweeping) { e.sweeping = false; e.sweptAt = now; c.onSwept(); }
+      } else if (now >= e.hold) {
+        ER = edge(box(e.tR), VR, 'r', c.right !== 'mark');
+      } else {
+        rest = false;
+        ER = e.rOn ? { fix: e.rFix ?? 0, a: e.ra.to, b: e.rb.to } : null;
+      }
+      if (e.fill0) {
+        // After a live check, the wedge fills from the lamp outward.
+        g = clamp((now - e.fill0) / 600, 0, 1);
+        if (g >= 1) e.fill0 = 0; else rest = false;
+      }
+    }
+    draw(pathL.current, EL, e.la, e.lb, 'lOn', 'll');
+    draw(pathR.current, ER, e.ra, e.rb, 'rOn', 'lr', g);
+    if (ER) e.rFix = ER.fix;
+    if (now < e.hold) delete scene.dataset.lr;
+
+    // All rows at once: one thin ray to every quoted line.
+    if (c.fan && VL && VR) {
+      const fg = c.still ? 1 : clamp((now - e.fan0) / 520, 0, 1);
+      const ease = 1 - (1 - fg) ** 3;
+      if (fg < 1) rest = false;
+      const d = { lit: '', miss: '' };
+      for (const ray of e.rays) {
+        const V = ray.side === 'l' ? VL : VR;
+        const T = { l: V.l + ray.l, r: V.l + ray.r, t: V.t + ray.t + (ray.side === 'l' ? e.sL.x : e.sR.x), b: V.t + ray.b + (ray.side === 'l' ? e.sL.x : e.sR.x) };
+        if (T.b < V.t + 2 || T.t > V.b - 2) continue;
+        // On a phone the rays cross the text, so they are thin and drawn behind it.
+        const at = T.l + (T.r - T.l) * ray.spread;
+        const E = wide ? edge(T, V, ray.side) : { fix: ray.side === 'l' ? clamp(T.b, V.t, V.b) : clamp(T.t, V.t, V.b), a: at - 5, b: at + 5 };
+        if (!E) continue;
+        const fx = wide ? L.x + (E.fix - L.x) * ease : L.y + (E.fix - L.y) * ease;
+        const a = home + (E.a - home) * ease;
+        const b = home + (E.b - home) * ease;
+        d[ray.miss ? 'miss' : 'lit'] += `M${pt(fx, a)} L${L.x.toFixed(1)} ${L.y.toFixed(1)} L${pt(fx, b)} `;
+      }
+      raysLit.current.setAttribute('d', d.lit);
+      raysMiss.current.setAttribute('d', d.miss);
+    } else if (raysLit.current.getAttribute('d')) {
+      raysLit.current.setAttribute('d', '');
+      raysMiss.current.setAttribute('d', '');
+    }
+
+    // Beam's eyes follow the answer beam. On not found they then look at you.
+    let ex = 0;
+    let ey = 0;
+    const you = c.right === 'hollow' && c.row?.status === 'not_found' && now - e.sweptAt > 800;
+    if (c.right === 'hollow' && now - e.sweptAt <= 900) rest = false;
+    if (ER && !you) {
+      const tx = wide ? ER.fix : (e.ra.x + e.rb.x) / 2;
+      const ty = wide ? (e.ra.x + e.rb.x) / 2 : ER.fix + 60;
+      const fy = L.y + (wide ? 110 : 120);
+      const len = Math.hypot(tx - L.x, ty - fy) || 1;
+      ex = (tx - L.x) / len; ey = (ty - fy) / len;
+      if (!wide && c.right === 'sweep') ey = clamp((now - e.sweep0) / SWEEP, 0, 1) * 2 - 1;
+    }
+    const look = `${ex.toFixed(1)},${ey.toFixed(1)}`;
+    if (look !== e.look) {
+      e.look = look;
+      scene.style.setProperty('--ex', ex.toFixed(2));
+      scene.style.setProperty('--ey', ey.toFixed(2));
+    }
+
+    if (!rest || drag.current) kick();
+  }
+
+  function kick() {
+    const e = eng.current;
+    if (!e.raf) e.raf = requestAnimationFrame(frame);
+  }
+
+  // After each turn: find what the wedges point at, and where the texts slide.
+  useLayoutEffect(() => {
+    const e = eng.current;
+    const scene = sceneRef.current;
+    const L = viewL.current;
+    const R = viewR.current;
+    if (!scene || !L || !R) return;
+    delete scene.dataset.ll;
+    delete scene.dataset.lr;
+    const wide = scene.clientWidth >= 900;
+    const now = performance.now();
+    e.last = now;
+    e.tL = light && !fan ? L.querySelector('.q') : null;
+    e.tR = right === 'mark' ? R.querySelector('.slide .q') : slate ? slateRef.current : null;
+    if (wide && lampRef.current) {
+      // The quote is brought to within reach of the lamp, and no further.
+      const anchor = lampRef.current.getBoundingClientRect().top - L.getBoundingClientRect().top + 44;
+      scene.style.setProperty('--ay', `${anchor}px`);
+      for (const [view, slide, s, t] of [[L, slideL.current, e.sL, e.tL], [R, slideR.current, e.sR, right === 'mark' ? e.tR : null]]) {
+        if (!slide) continue;
+        if (fan) { s.to = 0; continue; }
+        if (!t) continue;
+        const b = t.getBoundingClientRect();
+        const mid = (b.top + b.bottom) / 2 - slide.getBoundingClientRect().top;
+        const reach = Math.min(120, view.clientHeight / 4);
+        s.to = clamp(s.to, anchor - reach - mid, anchor + reach - mid);
+      }
+    } else {
+      if (fan) { e.sL.to = 0; e.sR.to = 0; }
+      if (e.tL && slideL.current) e.sL.to = L.clientHeight - 5 - (e.tL.getBoundingClientRect().bottom - slideL.current.getBoundingClientRect().top);
+      if (right === 'mark' && e.tR && slideR.current) e.sR.to = 5 - (e.tR.getBoundingClientRect().top - slideR.current.getBoundingClientRect().top);
+    }
+    if (fan) {
+      e.fan0 = now;
+      const rays = [];
+      const seen = new Set();
+      const add = (side, root, slide, span, miss) => {
+        const b = boxOf(root, span, slide);
+        const key = b && `${side}${Math.round(b.t)}:${Math.round(b.b)}:${miss}`;
+        if (!b || seen.has(key)) return;
+        seen.add(key);
+        rays.push({ side, miss, ...b });
+      };
+      for (const r of steps) {
+        const lit = FOUND.includes(r.status) || ticked[r.id];
+        const miss = MISSING.includes(r.status);
+        if (!lit && !miss) continue;
+        add('l', L, slideL.current, r.instruction, miss);
+        if (r.work) add('r', R, slideR.current, r.work, false);
+      }
+      for (const side of ['l', 'r']) {
+        const mine = rays.filter((r) => r.side === side);
+        mine.forEach((r, n) => { r.spread = (n + 1) / (mine.length + 1); });
+      }
+      e.rays = rays;
+    }
+    kick();
+  });
+
+  // A new row: the answer wedge waits a beat, and a missing row is searched for once.
+  useLayoutEffect(() => {
+    const e = eng.current;
+    const now = performance.now();
+    e.hold = still || !row ? 0 : now + 250;
+    if (row?.status === 'not_found') {
+      const seen = still || sweptIds.current.has(`${run}:${row.id}`);
+      setSwept(seen);
+      e.sweep0 = now + 250;
+      e.sweeping = !seen;
+      if (seen) e.sweptAt = now - 2000;
+    }
+  }, [i, run, mode, still]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The lamp runs by itself until the first touch.
+  useEffect(() => {
+    if (hand || still || !light || busy || !steps.length) return undefined;
+    const wait = fan ? 4600 : row?.status === 'not_found' ? 4400 : 2200;
+    const t = setTimeout(() => setI(order[(order.indexOf(i) + 1) % order.length]), wait);
+    return () => clearTimeout(t);
+  }, [i, hand, still, light, busy, steps, order, fan, row]);
+
+  // A row that text cannot prove blinks until its box is ticked.
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (right !== 'blink' || still) { delete scene.dataset.blink; return undefined; }
+    scene.dataset.blink = 'on';
+    const t = setInterval(() => { scene.dataset.blink = scene.dataset.blink === 'on' ? 'off' : 'on'; }, 650);
+    return () => { clearInterval(t); delete scene.dataset.blink; };
+  }, [right, still, i]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const set = () => setStill(mq.matches);
+    set();
+    mq.addEventListener('change', set);
+    const again = () => bump((n) => n + 1);
+    window.addEventListener('resize', again);
+    document.fonts?.ready.then(again);
+    return () => { mq.removeEventListener('change', set); window.removeEventListener('resize', again); cancelAnimationFrame(eng.current.raf); eng.current.raf = 0; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---- turning the lamp --------------------------------------------------
+
+  function turn(by, wrap) {
+    if (!light || busy || !steps.length) return;
+    setHand(true);
+    setI((n) => {
+      const next = wrap ? (n + by + steps.length + 1) % (steps.length + 1) : clamp(n + by, 0, steps.length);
+      if (next !== n) audio.current?.tick();
+      return next;
+    });
+  }
+  const turnRef = useRef(turn);
+  turnRef.current = turn;
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    let acc = 0;
+    let last = 0;
+    const wheel = (ev) => {
+      const c = cur.current;
+      if (!c.light || c.busy || window.scrollY > 4 || ev.target.closest('textarea')) return;
+      if (c.fan && ev.deltaY > 0) return; // past the last row the page scrolls on
+      ev.preventDefault();
+      acc += ev.deltaY;
+      const now = performance.now();
+      if (Math.abs(acc) < 40 || now - last < 170) return;
+      last = now;
+      turnRef.current(acc > 0 ? 1 : -1);
+      acc = 0;
+    };
+    const key = (ev) => {
+      if (ev.target.closest('input:not([type=checkbox]), textarea, select') || ev.metaKey || ev.ctrlKey || ev.altKey || window.scrollY > 80) return;
+      const by = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key];
+      if (!by || !cur.current.light) return;
+      if (cur.current.fan && by > 0) return;
+      ev.preventDefault();
+      turnRef.current(by);
+    };
+    scene.addEventListener('wheel', wheel, { passive: false });
+    window.addEventListener('keydown', key);
+    return () => { scene.removeEventListener('wheel', wheel); window.removeEventListener('keydown', key); };
+  }, []);
+
+  function down(ev) {
+    if (!light || busy || ev.button > 0 || ev.target.closest('button, a, input, textarea, label, .foot, .vow, .slate')) return;
+    drag.current = { y: ev.clientY, from: ev.clientY, moved: false };
+    ev.currentTarget.setPointerCapture?.(ev.pointerId);
+  }
+  function moved(ev) {
+    const d = drag.current;
+    if (!d) return;
+    const dy = ev.clientY - d.from;
+    if (Math.abs(ev.clientY - d.y) > 6) d.moved = true;
+    const e = eng.current;
+    e.lean.x = clamp(dy * 0.3, -17, 17);
+    e.lean.v = 0;
+    if (Math.abs(dy) >= DETENT) {
+      turn(dy < 0 ? 1 : -1);
+      d.from = ev.clientY;
+      e.lean.v = dy < 0 ? 260 : -260; // the detent kicks back
+    }
+    kick();
+  }
+  function up() {
+    const d = drag.current;
+    if (!d) return;
+    drag.current = null;
+    eng.current.lean.to = 0;
+    if (!d.moved) turn(1, true); // a tap is one turn
+    kick();
+  }
+
+  function toggleSound() {
+    audio.current = audio.current || makeSound();
+    if (sound) { audio.current.off(); setSound(false); } else if (audio.current.on()) { setSound(true); setTimeout(() => audio.current.tick(), 60); }
+  }
+
+  // ---- the check ---------------------------------------------------------
+
+  function land(data, before, own) {
     const was = (before?.rows || []).filter((r) => MISSING.includes(r.status));
-    setFresh(data.rows.filter((r) => ['covered', 'ok'].includes(r.status) && was.some((w) => overlaps(w.instruction, r.instruction))).map((r) => r.id));
+    const now = data.rows.filter((r) => FOUND.includes(r.status) && was.some((w) => overlaps(w.instruction, r.instruction))).map((r) => r.id);
+    const st = steppable(data);
+    sweptIds.current = new Set();
+    setFresh(now);
     setResult(data);
     setRun((n) => n + 1);
-    setStale(false);
     setTicked({});
-    requestAnimationFrame(() => topRef.current?.scrollIntoView({ block: 'start' }));
+    setMode('light');
+    setLine('');
+    setHand(own);
+    if (!own) { setI(autoOrder(st)[0]); return; }
+    const at = st.findIndex((r) => now.includes(r.id));
+    if (at < 0) { setI(st.length); return; }
+    // The row that was missing fills with light, then every row is thrown at once.
+    setI(at);
+    eng.current.fill0 = performance.now() + 300;
+    setTimeout(() => setI((n) => (n === at ? st.length : n)), 2300);
   }
 
   async function check() {
+    const added = line.trim();
+    const w = added ? `${work.replace(/\s+$/, '')}\n\n${added}` : work;
+    if (w.length > MAX_CHARS) { setError(`Each text can be at most ${MAX_CHARS} characters.`); return; }
+    const back = mode;
+    setWork(w);
+    setLine('');
+    setSample(null);
     setBusy(true);
+    setMode('light');
     setError('');
+    let ok = false;
     try {
       const res = await fetch('/api/check', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ instructions, work }),
+        body: JSON.stringify({ instructions, work: w }),
       });
       const data = await res.json().catch(() => null);
       if (res.status === 429) setError('Too many checks from this network. Wait ten minutes and try again. The two samples still open.');
       else if (!res.ok || !data) setError(data?.error || 'The check did not run. Try again.');
-      else land(data, result);
+      else { ok = true; land(data, result, true); }
     } catch {
       setError('The check did not run. Try again.');
     }
+    if (!ok) setMode(back);
     setBusy(false);
   }
 
@@ -85,163 +551,229 @@ export default function Page() {
     const s = SAMPLES[name];
     setInstructions(s.instructions);
     setWork(s.work);
-    setNote(s.note);
+    setSample(name);
     setError('');
-    land(saved[name], null);
+    land(saved[name], null, false);
   }
 
-  // Jump to the quoted line in the pasted text.
-  function show(ref, span) {
-    const el = ref.current;
-    if (!el || !span || stale) return;
-    el.focus();
-    el.setSelectionRange(span.start, span.end);
-    const before = el.value.slice(0, span.start).length / (el.value.length || 1);
-    el.scrollTop = Math.max(0, before * el.scrollHeight - el.clientHeight / 2);
+  function pasteOwn() {
+    if (sample) { setInstructions(''); setWork(''); setResult(null); setSample(null); }
+    setError('');
+    setLine('');
+    setMode('edit');
+    requestAnimationFrame(() => document.getElementById('instructions')?.focus());
   }
 
-  const edit = (set) => (e) => {
-    set(e.target.value);
-    if (result) setStale(true);
-  };
+  // From the list below: turn the lamp to that row.
+  function show(r) {
+    const at = steps.findIndex((s) => s.id === r.id);
+    if (at < 0 || !light) return;
+    setHand(true);
+    setI(at);
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    sceneRef.current?.focus({ preventScroll: true });
+  }
 
-  const sum = result?.summary;
-  const read = result?.claude === 'connected';
-  const missing = result?.rows.filter((r) => MISSING.includes(r.status)) || [];
-  const [lit, ...waiting] = missing;
-  const toTick = result?.rows.filter((r) => r.status === 'tick') || [];
-  const done = (result?.rows.filter((r) => ['covered', 'ok'].includes(r.status)) || [])
-    .sort((a, b) => fresh.includes(b.id) - fresh.includes(a.id));
-  const aside = result?.rows.filter((r) => r.status === 'no_source') || [];
-  const mood = busy ? 'reading' : !result ? 'idle' : lit ? 'lit' : 'clear';
-
+  const ready = !busy && instructions.trim() && work.trim();
+  const canCheck = mode === 'edit' ? ready : ready && line.trim();
+  const workTag = sample ? SAMPLES[sample].tag
+    : result?.seconds != null ? `your work (read live in ${result.seconds} seconds)` : 'your work';
   const Asked = ({ r }) => (
-    <button type="button" className="quote" disabled={!r.instruction || stale} onClick={() => show(leftRef, r.instruction)}>
+    <button type="button" className="quote" disabled={!r.instruction || !light} onClick={() => show(r)}>
       <q>{r.instruction.text}</q>
     </button>
   );
 
   return (
-    <main className={result ? 'has-result' : ''}>
-      <header className="bar">
-        <button type="button" className="name" onClick={() => window.location.reload()}>Last Look</button>
-        <Link href="/how-often-wrong">How often is it wrong?</Link>
-      </header>
+    <main>
+      <section
+        ref={sceneRef}
+        className={`scene ${mode}${fan ? ' fan' : ''}${shut ? ' shut' : ''}${busy ? ' busy' : ''}`}
+        tabIndex={-1}
+        aria-label="The lamp. Drag, scroll or use the arrow keys to turn it."
+        onPointerDown={down}
+        onPointerMove={moved}
+        onPointerUp={up}
+        onPointerCancel={up}
+      >
+        <nav className="top">
+          <Link href="/how-often-wrong">How often is it wrong?</Link>
+          <button type="button" className="horn" aria-pressed={sound} aria-label={sound ? 'Sound is on. Turn it off' : 'Sound is off. Turn it on'} onClick={toggleSound}>
+            <Horn on={sound} />
+          </button>
+        </nav>
 
-      {!result ? (
-        <section className="hero">
-          <div>
-            <h1 className="chalk">Find the must you missed before you submit</h1>
-            <p>Paste the instructions and your work. Each thing they asked for gets a quote from both. Anything left out stays lit at the top. It never writes, fixes or grades.</p>
-          </div>
-          <Beam mood={mood} />
-        </section>
-      ) : (
-        <section ref={topRef} className={`lit ${mood}`} aria-live="polite">
-          <Beam mood={mood} />
-          <div className="says" key={run}>
-            <p className="count">
-              {read ? <><b>{sum.headline}.</b> {sum.found} covered. {sum.toTick > 0 && `${sum.toTick} to check yourself.`}</> : <b>{result.message}</b>}
-            </p>
-            {lit ? (
-              <>
-                <h1><span className="chalk">{lit.requirement}</span><Line className="accent" /></h1>
-                <Asked r={lit} />
-                <p className="verdict">{verdict(lit)}.<span> This one is a {lit.must ? 'must' : 'should'}.</span></p>
-                <button type="button" className="plain jump" onClick={() => rightRef.current?.focus()}>Go to your work</button>
-              </>
+        <div className="pane left">
+          {light ? <h2 className="tag">the instructions</h2> : <label className="tag" htmlFor="instructions">The instructions</label>}
+          <div className="view" ref={viewL}>
+            {light ? (
+              <div className="slide" ref={slideL}><Text text={instructions} spans={spansL} /></div>
             ) : (
-              <h1><span className="chalk">{read ? 'Every line they asked for is there' : result.rows.length ? 'Every limit is met' : 'No limit here that code can count'}</span></h1>
+              <textarea id="instructions" value={instructions} onChange={(e) => setInstructions(e.target.value)} maxLength={MAX_CHARS} spellCheck="false"
+                placeholder="Paste the assignment brief, the rubric or the rules here." />
             )}
           </div>
-        </section>
-      )}
-
-      <section className="panes" aria-label="Your two texts">
-        <label>
-          <span>The instructions</span>
-          <textarea ref={leftRef} value={instructions} onChange={edit(setInstructions)} maxLength={MAX_CHARS} spellCheck="false"
-            placeholder="Paste the assignment brief, the rubric or the rules here." />
-        </label>
-        <label>
-          <span>Your finished work</span>
-          <textarea ref={rightRef} value={work} onChange={edit(setWork)} maxLength={MAX_CHARS} spellCheck="false"
-            placeholder="Paste your work here." />
-        </label>
-        <div className="actions">
-          <button type="button" className="go" disabled={busy || !instructions.trim() || !work.trim()} onClick={check}>
-            {busy ? 'Reading both' : result ? 'Check again' : 'Check my work'}
-          </button>
-          <button type="button" className="plain" disabled={busy} onClick={() => trySample('hackathon')}>Try it on this hackathon</button>
-          <button type="button" className="plain" disabled={busy} onClick={() => trySample('assignment')}>Try a class assignment</button>
         </div>
-        {error && <p className="say" role="alert">{error}</p>}
-        {busy && <p className="say" role="status">Reading both texts. This usually takes about ten seconds.</p>}
-        {!error && !busy && stale && <p className="say">You changed the text. Check again to update the board.</p>}
-        {!error && !busy && !stale && result?.savedAt && <p className="say">Saved from a real run on {when(result.savedAt)}. Check again runs it live. {note}</p>}
-        {!error && !busy && !stale && result?.seconds != null && !result.savedAt && <p className="say">Read live in {result.seconds} seconds.</p>}
+
+        <div className="tower">
+          <i className="lift" />
+          <Roof />
+          <Room lampRef={lampRef} />
+          <p className="rail">Last Look</p>
+          <div className="body">
+            <h1>
+              <span className="ln"><span>The light </span><span>stops on</span></span>{' '}
+              <span className="ln"><span>what you </span><span>left out</span></span>
+            </h1>
+            <span className="neck"><Face mood={mood} /></span>
+          </div>
+        </div>
+
+        <div className="pane right">
+          {light ? <h2 className="tag">{workTag}</h2> : <label className="tag" htmlFor="work">Your finished work</label>}
+          <div className="view" ref={viewR}>
+            {light ? (
+              <>
+                <div className="slide" ref={slideR}><Text text={work} spans={spansR} /></div>
+                {right === 'sweep' && (
+                  <div className="sweep" ref={barRef} aria-hidden="true">
+                    <div ref={barIn}><Text text={work} spans={none} /></div>
+                  </div>
+                )}
+                {slate && (
+                  <div ref={slateRef} className={`slate ${right}`} key={row.id}>
+                    {row.status === 'not_found' && (
+                      <>
+                        <b className="big">not found</b>
+                        <p>{row.requirement}. This one is a {row.must ? 'must' : 'should'}.</p>
+                        <form onSubmit={(e) => { e.preventDefault(); if (canCheck) check(); }}>
+                          <label htmlFor="line">Add your own line, then press Check</label>
+                          <input id="line" value={line} maxLength={600} autoComplete="off" spellCheck="false"
+                            onFocus={() => setHand(true)} onChange={(e) => setLine(e.target.value)} placeholder="Type the line you left out" />
+                        </form>
+                      </>
+                    )}
+                    {row.status === 'tick' && (
+                      <>
+                        <label className="tick">
+                          <input type="checkbox" checked={isTicked(row)} onChange={(e) => { setHand(true); setTicked({ ...ticked, [row.id]: e.target.checked }); }} />
+                          <b>{row.requirement}</b>
+                        </label>
+                        <p>{row.note}</p>
+                      </>
+                    )}
+                    {row.kind === 'count' && row.status !== 'tick' && (
+                      <>
+                        <b className="big">{row.requirement}</b>
+                        <p>{said(row)[0].toUpperCase() + said(row).slice(1)}. {row.note}</p>
+                      </>
+                    )}
+                  </div>
+                )}
+              </>
+            ) : (
+              <textarea id="work" value={work} onChange={(e) => setWork(e.target.value)} maxLength={MAX_CHARS} spellCheck="false"
+                placeholder="Paste your work here." />
+            )}
+          </div>
+        </div>
+
+        <svg className="beams" aria-hidden="true">
+          <path ref={pathL} className="wedge" />
+          <path ref={pathR} className={`wedge ${right}`} />
+          <path ref={raysLit} className="wedge" />
+          <path ref={raysMiss} className="wedge hollow" />
+        </svg>
+
+        <div className="foot">
+          <div className="cap" aria-live="polite">
+            {error ? <p role="alert">{error}</p>
+              : busy ? <p role="status">Reading both texts. This usually takes about ten seconds.</p>
+                : !light ? <p>Paste both texts, then press Check.</p>
+                  : !steps.length ? <p><b className="paint">{read ? 'Nothing here to check' : 'Claude is not connected'}</b></p>
+                    : fan ? <p><b className="paint">{read ? count : 'Claude is not connected'}</b>{untick > 0 && <span> {untick} to tick yourself</span>}</p>
+                      : <p><span className="num">{i + 1} of {steps.length}, a {row.must ? 'must' : 'should'}, {said(row)}</span> <b>{row.requirement}</b></p>}
+          </div>
+          <div className="door">
+            {light && !canCheck && <button type="button" className="go" disabled={busy} onClick={pasteOwn}>{sample || !result ? 'Paste your own' : 'Change your texts'}</button>}
+            {(canCheck || !light) && <button type="button" className="go" disabled={!canCheck} onClick={check}>Check</button>}
+            {(sample !== 'hackathon' || !light) && <button type="button" className="plain" disabled={busy} onClick={() => trySample('hackathon')}>Try it on this hackathon</button>}
+            {(sample !== 'assignment' || !light) && <button type="button" className="plain" disabled={busy} onClick={() => trySample('assignment')}>Try a class assignment</button>}
+          </div>
+        </div>
+        <p className="vow">It only points. It never writes, fixes or grades. <a href="#rows">Every row as a list</a></p>
       </section>
 
-      {result && (
-        <div className="board" key={run}>
-          {waiting.length > 0 && (
-            <section>
-              <h2>Still to cover</h2>
-              <ul className="waiting">
-                {waiting.map((r) => (
-                  <li key={r.id}>
-                    <div className="top"><b>{r.requirement}</b><span>{r.must ? 'must' : 'should'}, {r.status === 'not_found' ? 'not found' : r.status === 'over' ? 'over' : 'under'}</span></div>
-                    <Asked r={r} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {done.length > 0 && (
-            <section>
-              <h2>Covered</h2>
-              <div className="cols" aria-hidden="true"><span>They asked</span><span>You wrote</span></div>
-              <ul className="done">
-                {done.map((r, i) => (
-                  <li key={r.id} className={fresh.includes(r.id) ? 'fresh' : ''} style={{ '--i': Math.min(i, 12) }}>
-                    <Tick />
-                    <div><b>{r.requirement}</b><Asked r={r} /></div>
-                    <button type="button" className="quote mine" disabled={!r.work || stale} onClick={() => show(rightRef, r.work)}>
-                      {r.work ? <q>{r.work.text}</q> : `${r.count} ${r.unit}, counted in code`}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {toTick.length > 0 && (
-            <section>
-              <h2>Only you can tell</h2>
-              {[...new Set(toTick.map((r) => r.note))].map((why) => <div className="why" key={why}>
-              <p className="soft">{why}</p>
-              <ul className="ticks">
-                {toTick.filter((r) => r.note === why).map((r) => (
-                  <li key={r.id}>
-                    <label>
-                      <input type="checkbox" checked={!!ticked[r.id]} onChange={(e) => setTicked({ ...ticked, [r.id]: e.target.checked })} />
+      <section id="rows" className="fold" key={run}>
+        {result && (
+          <>
+            <h2 className="paint">{read ? <>{count}. {sum.found} found. {sum.toTick > 0 && `${sum.toTick} to tick yourself.`}</> : result.message}</h2>
+            {result.savedAt && sample && <p className="soft">Saved from a real run on {when(result.savedAt)}. No call to Claude is made for a sample. {SAMPLES[sample].note}</p>}
+            {result.seconds != null && !result.savedAt && <p className="soft">Read live in {result.seconds} seconds.</p>}
+            {missing.length > 0 && (
+              <details open>
+                <summary>Still to cover</summary>
+                <ul className="waiting">
+                  {missing.map((r) => (
+                    <li key={r.id}>
+                      <div className="head"><b>{r.requirement}</b><span>{r.must ? 'must' : 'should'}, {said(r)}</span></div>
+                      <Asked r={r} />
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {done.length > 0 && (
+              <details open>
+                <summary>Found</summary>
+                <ul className="done">
+                  {done.map((r) => (
+                    <li key={r.id} className={fresh.includes(r.id) ? 'fresh' : ''}>
                       <b>{r.requirement}</b>
-                    </label>
-                  </li>
+                      <div className="pair">
+                        <Asked r={r} />
+                        <button type="button" className="quote mine" disabled={!light} onClick={() => show(r)}>
+                          {r.work ? <q>{r.work.text}</q> : `${r.count} ${r.unit}, counted in code`}
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {toTick.length > 0 && (
+              <details open={toTick.length < 6}>
+                <summary>Only you can tell ({toTick.length})</summary>
+                {[...new Set(toTick.map((r) => r.note))].map((why) => (
+                  <div className="why" key={why}>
+                    <p className="soft">{why}</p>
+                    <ul className="ticks">
+                      {toTick.filter((r) => r.note === why).map((r) => (
+                        <li key={r.id}>
+                          <label>
+                            <input type="checkbox" checked={isTicked(r)} onChange={(e) => setTicked({ ...ticked, [r.id]: e.target.checked })} />
+                            <b>{r.requirement}</b>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
-              </div>)}
-            </section>
-          )}
-          {aside.length > 0 && (
-            <section>
-              <h2>Set aside</h2>
-              <p className="soft">Claude listed {aside.length === 1 ? 'one more thing' : `${aside.length} more things`}, but the sentence is not in your instructions: {aside.map((r) => r.requirement).join('; ')}.</p>
-            </section>
-          )}
-          <p className="soft end">A row counts as covered only when its quote is found word for word in your text. That check is plain code. It means the line is there, not that it is good.</p>
-        </div>
-      )}
-      <div className="tray" aria-hidden="true" />
+              </details>
+            )}
+            {aside.length > 0 && (
+              <details>
+                <summary>Set aside</summary>
+                <p className="soft">Claude listed {aside.length === 1 ? 'one more thing' : `${aside.length} more things`}, but the sentence is not in your instructions: {aside.map((r) => r.requirement).join('; ')}.</p>
+              </details>
+            )}
+          </>
+        )}
+        <details>
+          <summary>How the light decides</summary>
+          <p className="soft">A row is lit only when its quote is found word for word in your text. That check is plain code. It means the line is there, not that it is good. Limits you can count, like words or sources, are counted in code. A video, a link or a judgement becomes a box you tick yourself.</p>
+        </details>
+      </section>
     </main>
   );
 }
