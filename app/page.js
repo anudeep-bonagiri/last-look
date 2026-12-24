@@ -432,10 +432,12 @@ export default function Page() {
   // The lamp runs by itself until the first touch.
   useEffect(() => {
     if (hand || still || !light || busy || !steps.length) return undefined;
+    // On the hackathon sample the lamp stays on the not found row, so the box to type a line stays too.
+    if (sample === 'hackathon' && row?.status === 'not_found') return undefined;
     const wait = fan ? 4600 : row?.status === 'not_found' ? 4400 : MISSING.includes(row?.status) ? 3400 : 2200;
     const t = setTimeout(() => setI(order[(order.indexOf(i) + 1) % order.length]), wait);
     return () => clearTimeout(t);
-  }, [i, hand, still, light, busy, steps, order, fan, row]);
+  }, [i, hand, still, light, busy, steps, order, fan, row, sample]);
 
   // A row that text cannot prove blinks until its box is ticked.
   useEffect(() => {
@@ -740,7 +742,8 @@ export default function Page() {
                           ? <><span>{steps.length} {steps.length === 1 ? 'thing' : 'things'} asked.</span> <span className="gone">{gone ? `${gone} missing.` : 'Nothing missing.'}</span></>
                           : 'Claude is not connected'}</b>
                         {fan ? read && <span className="num">{gone > 0 && !sum.mustsMissing ? `${said3.missing}. ` : said3.kind && `${said3.kind} `}{said3.rest}{sample && ' Saved example.'}</span>
-                          : <span className="num">A {row.must ? 'must' : 'should'}, {said(row)}.{!slate && <> <b>{row.requirement}</b></>}</span>}
+                          : <span className="num">This row: <b>{row.requirement.replace(/\.$/, '')}</b>. A {row.must ? 'must' : 'should'}, {said(row)}.</span>}
+                        <span className="hint"><span className="wide">Scroll or use the arrow keys to turn the lamp.</span><span className="narrow">Drag up or down to turn the lamp.</span></span>
                       </p>
                     )}
           </div>
@@ -758,9 +761,9 @@ export default function Page() {
         {result && (
           <>
             {result.savedAt && sample && <p><b>Saved example, not a live run.</b> Saved from a real run on {when(result.savedAt)}. A sample makes no call to Claude. A check on your own texts runs live. {SAMPLES[sample].note}</p>}
-            {result.at && !sample && <p><b>Read live at {clock(result.at)}, in {result.seconds} seconds.</b></p>}
+            {result.at && !sample && read && <p><b>Read live at {clock(result.at)}, in {result.seconds} seconds.</b></p>}
             <h2 className="paint">{read ? `${said3.missing}${said3.kind && ` ${said3.kind}`}. ${said3.rest}` : result.message}</h2>
-            <p>In our test of {acc.pairs} made-up assignments it caught {acc.caught} of {acc.pairs} things we took out, with {acc.falseAlarms} false {acc.falseAlarms === 1 ? 'alarm' : 'alarms'}. <Link href="/how-often-wrong">See every case</Link></p>
+            <p>In a test of {acc.pairs} made-up assignments it caught {acc.caught} of {acc.pairs} things taken out, with {acc.falseAlarms} false {acc.falseAlarms === 1 ? 'alarm' : 'alarms'}. <Link href="/how-often-wrong">See every case</Link></p>
             {missing.length > 0 && (
               <details open>
                 <summary>Still to cover</summary>
