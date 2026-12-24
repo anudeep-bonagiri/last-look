@@ -106,3 +106,20 @@ on screen: 1 should not found; 1 shoulds not found; 1 found; 9 to tick; 0 set as
 Still to do by hand: count the requirements in the instructions and compare with the rows above.
 PASS: schema followed, quotes word for word within the limit, under 60 s.
 ```
+
+## 2026-12-24 01:45 PASS command: `node spike/demo-line.mjs 3`
+Commit: 08e2990
+Exit 0 in 21 s
+```
+run 1: 6.7 s, model claude-sonnet-5-6, 8 rows. primary area row: covered
+    rule quote: "They should focus on one primary area or combine multiple fields where appropriate."
+    work quote found by code: "Primary area: Education & Learning Innovation."
+run 2: 7.3 s, model claude-sonnet-5-6, 10 rows. primary area row: covered
+    rule quote: "They should focus on one primary area or combine multiple fields where appropriate."
+    work quote found by code: "Primary area: Education & Learning Innovation."
+run 3: 6.6 s, model claude-sonnet-5-6, 9 rows. primary area row: covered
+    rule quote: "They should focus on one primary area or combine multiple fields where appropriate."
+    work quote found by code: "Primary area: Education & Learning Innovation."
+typed line: "Primary area: Education & Learning Innovation."
+row covered in 3 of 3 live runs
+```
