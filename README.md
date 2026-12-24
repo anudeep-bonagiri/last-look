@@ -4,6 +4,10 @@ For students: paste the instructions and your work, and see what they asked for 
 
 It only points. It never writes, fixes or grades.
 
+Live: https://anudeepb.tech/hackathon/dev-winter
+
+![The first screen. The lamp lights the rule "List at least 3 sources" and the card in the essay reads "Sources: 2. Limit: at least 3." The tower reads "13 things asked. 3 missing."](media/first-screen.png)
+
 This file describes only what runs today.
 
 ## What runs today
@@ -15,7 +19,7 @@ This file describes only what runs today.
 - The first missing row is lit at the top. Musts come before shoulds, decided by the wording of the instructions.
 - Things text cannot show, like a video, and things only a reader can judge, like "creative", are never marked as covered. They become boxes you tick yourself.
 - A requirement whose sentence is not in the pasted instructions is set aside and not counted.
-- Two samples open with one click. They show saved results of real runs, labelled as saved. Check again runs them live.
+- Two samples open with one click. They show saved results of real runs, labelled as saved. To run a sample live, type a line into a not found row and press Check.
 - Each pasted text is capped at 20000 characters. On the public link each visitor gets 5 checks in 10 minutes, counted per server copy.
 
 ## How often is it wrong?
@@ -26,12 +30,16 @@ This file describes only what runs today.
 
 | File | What it does |
 |---|---|
-| `lib/claude.mjs` | The one call. Structured output, one row per requirement |
-| `lib/quotes.mjs` | The word for word check on every quote. No model |
-| `lib/counters.mjs` | Word, paragraph and source counts. No model |
-| `lib/rows.mjs` | Decides what each row shows. No model |
+| [`lib/claude.mjs`](lib/claude.mjs#L67-L80) | The one call: the Claude Messages API, model `claude-sonnet-5-6`, with a JSON schema in `output_config.format`. One row per requirement |
+| [`lib/quotes.mjs`](lib/quotes.mjs#L44-L54) | `findQuote`, the word for word check on every quote. Lower case, single spaces, straight quote marks and dashes, then `indexOf`. Quotes under 8 characters never count. No model |
+| [`lib/counters.mjs`](lib/counters.mjs#L124-L153) | Word, paragraph and source counts. No model |
+| [`lib/rows.mjs`](lib/rows.mjs#L65-L67) | Decides what each row shows. A row is covered only when `findQuote` finds its quote in the work. No model |
 
-`docs/PROOF.md` holds recorded live runs.
+[`docs/PROOF.md`](docs/PROOF.md) holds recorded live runs. The last one types the line "Primary area: Education & Learning Innovation." into the hackathon sample three times. The row came back covered in 3 of 3 runs on December 24, 2026. `node --env-file=.env.local spike/demo-line.mjs` runs it again.
+
+## Who made what
+
+One student made this, alone. I built it with an AI coding assistant, Claude Code, from my own idea and my own choices. The code, the made-up sample texts and the drawings were made with the assistant. The app calls a third-party API, the Claude API, once per check. The fonts, Bricolage Grotesque and Atkinson Hyperlegible, are open fonts made by others.
 
 ## Run it
 
