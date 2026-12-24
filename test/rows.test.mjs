@@ -79,7 +79,7 @@ test('missing musts sort to the top and the headline counts them', () => {
     work: 'My Title Here\n\nThis essay is far too long for it.',
   });
   assert.deepEqual(rows.map((r) => r.status), ['over', 'not_found', 'tick', 'covered']);
-  assert.equal(summary(rows).headline, '2 musts not found');
+  assert.equal(summary(rows).headline, '2 missing');
   assert.deepEqual(rows.map((r) => r.id), [1, 2, 3, 4]);
 });
 
@@ -108,4 +108,21 @@ test('a model count row is replaced by the code count', () => {
   assert.equal(rows.length, 1);
   assert.equal(rows[0].count, 2);
   assert.equal(rows[0].status, 'under');
+});
+
+test('a general quality is never found or missing, it is a box to tick', () => {
+  const rows = buildRows({
+    instructions: 'Your essay must be creative and clear.',
+    work: 'This is a creative essay about bees.',
+    modelRows: [{ requirement: 'Be creative', must: true, kind: 'quality', instruction_quote: 'must be creative', work_quote: 'This is a creative essay' }],
+  });
+  assert.equal(rows[0].status, 'tick');
+  assert.equal(rows[0].work, null);
+});
+
+test('the headline counts everything missing, or says nothing is', () => {
+  const row = (must) => ({ must, status: 'not_found' });
+  assert.equal(summary([row(true), row(false)]).headline, '2 missing');
+  assert.equal(summary([row(false)]).headline, '1 missing');
+  assert.equal(summary([{ must: true, status: 'covered' }]).headline, 'Nothing left out that text can show');
 });
