@@ -741,8 +741,8 @@ export default function Page() {
                           ? <><span>{steps.length} {steps.length === 1 ? 'thing' : 'things'} asked.</span> <span className="gone">{gone ? `${gone} missing.` : 'Nothing missing.'}</span></>
                           : 'Claude is not connected'}</b>
                         {fan ? read && <span className="num">{gone > 0 && !sum.mustsMissing ? `${said3.missing}. ` : said3.kind && `${said3.kind} `}{said3.rest}{sample && ' Saved example.'}</span>
-                          : <span className="num">This row: <b>{row.requirement.replace(/\.$/, '')}</b>. A {row.must ? 'must' : 'should'}, {said(row)}.</span>}
-                        <span className="hint"><span className="wide">Scroll or use the arrow keys to turn the lamp.</span><span className="narrow">Drag up or down to turn the lamp.</span></span>
+                          : <span className="num"><b>{row.requirement.replace(/\.$/, '')}</b>: {said(row)}.</span>}
+                        <span className="hint"><span className="wide">Scroll to turn the lamp.</span><span className="narrow">Drag to turn the lamp.</span></span>
                       </p>
                     )}
           </div>
@@ -753,16 +753,15 @@ export default function Page() {
             {(sample !== 'assignment' || !light) && <button type="button" className="plain" disabled={busy} onClick={() => trySample('assignment')}>Try a class assignment</button>}
           </div>
         </div>
-        <p className="vow">It lights only what it can prove and hands the rest back to you. It never writes, fixes or grades. <a href="#rows">Every row as a list</a></p>
+        <p className="vow"><a href="#rows">See the full list</a></p>
       </section>
 
       <section id="rows" className="fold" key={run}>
         {result && (
           <>
-            {result.savedAt && sample && <p><b>Saved example, not a live run.</b> Saved from a real run on {when(result.savedAt)}. A sample makes no call to Claude. A check on your own texts runs live. {SAMPLES[sample].note}</p>}
+            {result.savedAt && sample && <p>Saved example, run on {when(result.savedAt)}. {SAMPLES[sample].note}</p>}
             {result.at && !sample && read && <p><b>Read live at {clock(result.at)}, in {result.seconds} seconds.</b></p>}
             <h2 className="paint">{read ? `${said3.missing}${said3.kind && ` ${said3.kind}`}. ${said3.rest}` : result.message}</h2>
-            <p>In a test of {acc.pairs} made-up assignments it caught {acc.caught} of {acc.pairs} things taken out, with {acc.falseAlarms} false {acc.falseAlarms === 1 ? 'alarm' : 'alarms'}. <Link href="/how-often-wrong">See every case</Link></p>
             {missing.length > 0 && (
               <details open>
                 <summary>Still to cover</summary>
