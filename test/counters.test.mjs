@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countWords, countParagraphs, countSources, findLimits, countRows } from '../lib/counters.mjs';
+import { countWords, countParagraphs, countSources, sourcesEnd, findLimits, countRows } from '../lib/counters.mjs';
 import { HACKATHON_RULES, DRAFT_WRITEUP } from '../lib/samples.mjs';
 
 test('counts words, paragraphs and sources', () => {
@@ -53,4 +53,13 @@ test('sources with no reference list become a row to tick, not a guess', () => {
 
 test('the event rules hold no countable limit, so no counted row is made up', () => {
   assert.deepEqual(countRows(HACKATHON_RULES, DRAFT_WRITEUP), []);
+});
+
+test('finds where the source list ends', () => {
+  const text = 'Essay text.\n\nReferences\nSmith 2020.\n\nLee 2021.\n\nThanks.';
+  assert.equal(text.slice(0, sourcesEnd(text)).endsWith('Thanks.'), true);
+  const two = 'Essay.\n\nReferences\nSmith 2020.\nLee 2021.\n';
+  assert.equal(two.slice(0, sourcesEnd(two)), 'Essay.\n\nReferences\nSmith 2020.\nLee 2021.');
+  assert.equal(sourcesEnd('Essay.\n\nReferences\n'), 'Essay.\n\nReferences'.length);
+  assert.equal(sourcesEnd('Essay text with no list.'), null);
 });

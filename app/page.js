@@ -7,6 +7,7 @@ import { spring, step, makeSound, pieces } from './lamp.js';
 import {
   HACKATHON_RULES, DRAFT_WRITEUP, HACKATHON_RULES_NOTE, ASSIGNMENT, ESSAY, ASSIGNMENT_NOTE,
 } from '../lib/samples.mjs';
+import { sourcesEnd } from '../lib/counters.mjs';
 import saved from '../lib/saved.json';
 import acc from '../accuracy/results.json';
 
@@ -34,13 +35,23 @@ const said = (r) =>
         : r.status === 'under' ? 'under the limit'
           : r.status === 'tick' ? `only you can tell: ${WHY[r.kind] || 'tick it yourself'}` : 'not found';
 
-// The lamp stops first on something left out, then shows one found row, then the rest.
+// The lamp steps through everything missing first, then the rest. It opens on
+// something truly left out: a count over the limit waits behind the others.
 function autoOrder(steps) {
   const idx = steps.map((_, n) => n);
   const found = idx.filter((n) => FOUND.includes(steps[n].status));
-  const missing = idx.filter((n) => MISSING.includes(steps[n].status));
+  const missing = idx.filter((n) => MISSING.includes(steps[n].status))
+    .sort((a, b) => (steps[a].status === 'over') - (steps[b].status === 'over'));
   const ticks = idx.filter((n) => steps[n].status === 'tick');
-  return [...missing.slice(0, 1), ...found.slice(0, 1), ...missing.slice(1), ...found.slice(1), ...ticks, steps.length];
+  return [...missing, ...found, ...ticks, steps.length];
+}
+
+// Where in the work the card for a row with no line goes, so it never covers the
+// text. Too few sources: right under the last one listed. Anything else: the
+// end of the work, which is where an added line lands.
+function placeOf(row, work) {
+  const end = work.replace(/\s+$/, '').length;
+  return (row.kind === 'count' && row.unit === 'sources' && sourcesEnd(work)) || end;
 }
 
 function Text({ text, spans, className = '' }) {
@@ -70,7 +81,7 @@ function boxOf(root, span, from) {
   return { l: box.l - f.left, r: box.r - f.left, t: box.t - f.top, b: box.b - f.top };
 }
 
-// The page opens on the class assignment: its first catch is counted in code.
+// The page opens on the class assignment: its first catch is a source left out, counted in code.
 const FIRST = 'assignment';
 const first = saved[FIRST];
 
@@ -157,6 +168,8 @@ export default function Page() {
   const aside = result?.rows.filter((r) => r.status === 'no_source') || [];
   const untick = toTick.filter((r) => !isTicked(r)).length;
   const said3 = sum ? tally(sum) : null;
+  const gone = sum ? sum.mustsMissing + sum.shouldsMissing : 0;
+  const slot = slate ? placeOf(row, work) : 0;
   const shut = !busy && (!light || !steps.length || (fan && !missing.length && !untick));
   const mood = shut && fan ? 'shut' : right === 'mark' ? 'smile' : right === 'hollow' ? 'flat' : 'rest';
 
@@ -217,7 +230,8 @@ export default function Page() {
         // The wedge stops at the edge of the column, so it never crosses words that are not the quote.
         return { fix: side === 'l' ? Math.max(T.r, V.r) + (tight ? 0 : 8) : Math.min(T.l, V.l) - (tight ? 0 : 8), a, b };
       }
-      return { fix: side === 'l' ? V.b + 5 : (tight ? T.t : V.t - 5), a: T.l, b: T.r };
+      // On a phone the answer wedge stops at the top edge of the work, above the words.
+      return { fix: side === 'l' ? V.b + 5 : V.t - 5, a: T.l, b: T.r };
     };
     const pt = (fix, v) => (wide ? `${fix.toFixed(1)} ${v.toFixed(1)}` : `${v.toFixed(1)} ${fix.toFixed(1)}`);
     const home = wide ? L.y : L.x;
@@ -233,7 +247,7 @@ export default function Page() {
       const fx = wide ? L.x + (E.fix - L.x) * g : L.y + (E.fix - L.y) * g;
       const a = home + (sa.x - home) * g;
       const b = home + (sb.x - home) * g;
-      path.setAttribute('d', `M${pt(fx, a)} L${L.x.toFixed(1)} ${L.y.toFixed(1)} L${pt(fx, b)}`);
+      path.setAttribute('d', `M${pt(fx, a)} L${L.x.toFixed(1)} ${L.y.toFixed(1)} L${pt(fx, b)} Z`);
       const near = g >= 1 && Math.abs(sa.x - sa.to) < 9 && Math.abs(sb.x - sb.to) < 9;
       if (near) scene.dataset[key] = '1'; else delete scene.dataset[key];
     };
@@ -354,7 +368,7 @@ export default function Page() {
       // The quote is brought to within reach of the lamp, and no further.
       const anchor = lampRef.current.getBoundingClientRect().top - L.getBoundingClientRect().top + 44;
       scene.style.setProperty('--ay', `${anchor}px`);
-      for (const [view, slide, s, t] of [[L, slideL.current, e.sL, e.tL], [R, slideR.current, e.sR, right === 'mark' ? e.tR : null]]) {
+      for (const [view, slide, s, t] of [[L, slideL.current, e.sL, e.tL], [R, slideR.current, e.sR, e.tR]]) {
         if (!slide) continue;
         if (fan) { s.to = 0; continue; }
         if (!t) continue;
@@ -367,6 +381,12 @@ export default function Page() {
       if (fan) { e.sL.to = 0; e.sR.to = 0; }
       if (e.tL && slideL.current) e.sL.to = L.clientHeight - 5 - (e.tL.getBoundingClientRect().bottom - slideL.current.getBoundingClientRect().top);
       if (right === 'mark' && e.tR && slideR.current) e.sR.to = 5 - (e.tR.getBoundingClientRect().top - slideR.current.getBoundingClientRect().top);
+      if (slate && e.tR && slideR.current) {
+        // The card sits at the foot of the view, so the lines above its place stay in sight.
+        const b = e.tR.getBoundingClientRect();
+        const top = slideR.current.getBoundingClientRect().top;
+        e.sR.to = Math.min(0, Math.max(R.clientHeight - 2 - (b.bottom - top), 4 - (b.top - top)));
+      }
     }
     if (fan) {
       e.fan0 = now;
@@ -412,7 +432,7 @@ export default function Page() {
   // The lamp runs by itself until the first touch.
   useEffect(() => {
     if (hand || still || !light || busy || !steps.length) return undefined;
-    const wait = fan ? 4600 : row?.status === 'not_found' ? 4400 : 2200;
+    const wait = fan ? 4600 : row?.status === 'not_found' ? 4400 : MISSING.includes(row?.status) ? 3400 : 2200;
     const t = setTimeout(() => setI(order[(order.indexOf(i) + 1) % order.length]), wait);
     return () => clearTimeout(t);
   }, [i, hand, still, light, busy, steps, order, fan, row]);
@@ -616,6 +636,7 @@ export default function Page() {
         onPointerUp={up}
         onPointerCancel={up}
       >
+        <h1>Find the must you missed before you submit</h1>
         <nav className="top">
           <Link href="/how-often-wrong">How often is it wrong?<span className="stat">Caught {acc.caught} of {acc.pairs}, {acc.falseAlarms} false {acc.falseAlarms === 1 ? 'alarm' : 'alarms'}</span></Link>
           <button type="button" className="horn" aria-pressed={sound} aria-label={sound ? 'Sound is on. Turn it off' : 'Sound is off. Turn it on'} onClick={toggleSound}>
@@ -641,10 +662,7 @@ export default function Page() {
           <Room lampRef={lampRef} />
           <p className="rail">Last Look</p>
           <div className="body">
-            <h1>
-              <span className="ln"><span>The light </span><span>stops on</span></span>{' '}
-              <span className="ln"><span>what you </span><span>left out</span></span>
-            </h1>
+            <p className="motto"><span>The light stops on</span> <span>what you left out</span></p>
             <span className="neck"><Face mood={mood} /></span>
           </div>
         </div>
@@ -654,40 +672,45 @@ export default function Page() {
           <div className="view" ref={viewR}>
             {light ? (
               <>
-                <div className="slide" ref={slideR}><Text text={work} spans={spansR} /></div>
+                <div className="slide" ref={slideR}>
+                  {slate ? (
+                    <>
+                      <Text text={work.slice(0, slot)} spans={none} />
+                      <div ref={slateRef} className={`slate ${right}`} key={row.id}>
+                        {row.status === 'not_found' && (
+                          <>
+                            <b className="big">not found</b>
+                            <p>{row.requirement}. No line in your work was found for this. It is a {row.must ? 'must' : 'should, not a must'}.</p>
+                            <form onSubmit={(e) => { e.preventDefault(); if (canCheck) check(); }}>
+                              <label htmlFor="line">Add your own line, then press Check</label>
+                              <input id="line" value={line} maxLength={600} autoComplete="off" spellCheck="false"
+                                onFocus={() => setHand(true)} onChange={(e) => setLine(e.target.value)} placeholder="Type the line you left out" />
+                            </form>
+                          </>
+                        )}
+                        {row.status === 'tick' && (
+                          <>
+                            <label className="tick">
+                              <input type="checkbox" checked={isTicked(row)} onChange={(e) => { setHand(true); setTicked({ ...ticked, [row.id]: e.target.checked }); }} />
+                              <b>{row.requirement}</b>
+                            </label>
+                            <p>{row.note}</p>
+                          </>
+                        )}
+                        {row.kind === 'count' && row.status !== 'tick' && (
+                          <>
+                            <b className="big">{row.requirement}</b>
+                            <p>{said(row)[0].toUpperCase() + said(row).slice(1)}. {row.note}</p>
+                          </>
+                        )}
+                      </div>
+                      {work.slice(slot).trim() && <Text text={work.slice(slot).replace(/^\s*\n/, '')} spans={none} />}
+                    </>
+                  ) : <Text text={work} spans={spansR} />}
+                </div>
                 {right === 'sweep' && (
                   <div className="sweep" ref={barRef} aria-hidden="true">
                     <div ref={barIn}><Text text={work} spans={none} /></div>
-                  </div>
-                )}
-                {slate && (
-                  <div ref={slateRef} className={`slate ${right}`} key={row.id}>
-                    {row.status === 'not_found' && (
-                      <>
-                        <b className="big">not found</b>
-                        <p>{row.requirement}. No line in your work was found for this. It is a {row.must ? 'must' : 'should, not a must'}.</p>
-                        <form onSubmit={(e) => { e.preventDefault(); if (canCheck) check(); }}>
-                          <label htmlFor="line">Add your own line, then press Check</label>
-                          <input id="line" value={line} maxLength={600} autoComplete="off" spellCheck="false"
-                            onFocus={() => setHand(true)} onChange={(e) => setLine(e.target.value)} placeholder="Type the line you left out" />
-                        </form>
-                      </>
-                    )}
-                    {row.status === 'tick' && (
-                      <>
-                        <label className="tick">
-                          <input type="checkbox" checked={isTicked(row)} onChange={(e) => { setHand(true); setTicked({ ...ticked, [row.id]: e.target.checked }); }} />
-                          <b>{row.requirement}</b>
-                        </label>
-                        <p>{row.note}</p>
-                      </>
-                    )}
-                    {row.kind === 'count' && row.status !== 'tick' && (
-                      <>
-                        <b className="big">{row.requirement}</b>
-                        <p>{said(row)[0].toUpperCase() + said(row).slice(1)}. {row.note}</p>
-                      </>
-                    )}
                   </div>
                 )}
               </>
@@ -711,8 +734,15 @@ export default function Page() {
               : busy ? <p role="status">Reading both texts. This usually takes about ten seconds.</p>
                 : !light ? <p>Paste both texts, then press Check.</p>
                   : !steps.length ? <p><b className="paint">{read ? 'Nothing here to check' : 'Claude is not connected'}</b></p>
-                    : fan ? <p><b className="paint">{read ? said3.missing : 'Claude is not connected'}</b>{read && <span> {said3.kind} {said3.rest}{sample && ' Saved example.'}</span>}</p>
-                      : <p><span className="num">{i + 1} of {steps.length}, a {row.must ? 'must' : 'should'}, {said(row)}</span> <b>{row.requirement}</b></p>}
+                    : (
+                      <p>
+                        <b className="paint">{read
+                          ? <><span>{steps.length} {steps.length === 1 ? 'thing' : 'things'} asked.</span> <span className="gone">{gone ? `${gone} missing.` : 'Nothing missing.'}</span></>
+                          : 'Claude is not connected'}</b>
+                        {fan ? read && <span className="num">{gone > 0 && !sum.mustsMissing ? `${said3.missing}. ` : said3.kind && `${said3.kind} `}{said3.rest}{sample && ' Saved example.'}</span>
+                          : <span className="num">A {row.must ? 'must' : 'should'}, {said(row)}.{!slate && <> <b>{row.requirement}</b></>}</span>}
+                      </p>
+                    )}
           </div>
           <div className="door">
             {light && !canCheck && <button type="button" className="go" disabled={busy} onClick={pasteOwn}>{sample || !result ? 'Paste your own' : 'Change your texts'}</button>}
