@@ -623,7 +623,7 @@ export default function Page() {
   const ready = !busy && instructions.trim() && work.trim();
   const canCheck = mode === 'edit' ? ready : ready && line.trim();
   const workTag = sample ? SAMPLES[sample].tag
-    : result?.seconds != null ? `your work (read live at ${clock(result.at)}, in ${result.seconds} seconds)` : 'your work';
+    : result?.at && result.seconds != null ? `your work (read live at ${clock(result.at)}, in ${result.seconds} seconds)` : 'your work';
   const Asked = ({ r }) => (
     <button type="button" className="quote" disabled={!r.instruction || !light} onClick={() => show(r)}>
       <q>{r.instruction.text}</q>
