@@ -40,7 +40,7 @@ a { color: inherit; text-underline-offset: 4px; }
 .pane { position: relative; z-index: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 16px; }
 .left { grid-row: 3; }
 .right { grid-row: 5; }
-.tag { font: 700 12px/1.2 var(--text); letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
+.tag { font: 700 12px/1.2 var(--text);  color: var(--ink); }
 .left .tag { position: absolute; top: -31px; left: 16px; max-width: 150px; }
 .right .tag { order: 2; padding: 7px 0 0; }
 .view { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; }
@@ -225,3 +225,5 @@ details > * + * { margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+.tag::first-letter { text-transform: uppercase; }

@@ -16,7 +16,7 @@ const MISSING = ['not_found', 'over', 'under'];
 const FOUND = ['covered', 'ok'];
 const SAMPLES = {
   hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE, tag: 'your work (a draft, saved example)', asked: 'the instructions (section 1 only)' },
-  assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE, tag: 'your work (made up, saved example)' },
+  assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE, tag: 'your work (made-up example)' },
 };
 const DETENT = 56; // pixels of drag for one requirement
 const SWEEP = 1400; // the search for a missing line, top to bottom
@@ -664,7 +664,6 @@ export default function Page() {
           <Room lampRef={lampRef} />
           <p className="rail">Last Look</p>
           <div className="body">
-            <p className="motto"><span>The light stops on</span> <span>what you left out</span></p>
             <span className="neck"><Face mood={mood} /></span>
           </div>
         </div>
