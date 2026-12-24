@@ -207,7 +207,7 @@
     "max": null,
     "count": 2,
     "status": "under",
-    "requirement": "Sources: 2. Limit: at least 3.",
+    "requirement": "Sources: 2. Needs at least 3.",
     "note": "Counted in code.",
     "instruction": {
      "start": 396,

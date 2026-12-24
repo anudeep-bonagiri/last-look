@@ -39,7 +39,7 @@ export default function Wrong() {
             {alarms.map((a) => <li key={a.name + a.q}><b>{a.name}</b><q>{a.q}</q><span>Called missing in complete work</span></li>)}
           </ul>
         </>}
-        <p><Link className="go" href="/">Turn the lamp</Link></p>
+        <p><Link className="go" href="/">Back to the light</Link></p>
       </details>
     </main>
   );

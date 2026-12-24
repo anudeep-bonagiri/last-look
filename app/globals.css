@@ -2,7 +2,7 @@
    of the light. Yellow appears only where the code check found the quote. */
 :root {
   --paper: #101b33; --ink: #f2eee2; --light: #f0be4a;
-  --line: #2b395a; /* a line of text the light is not on */
+  --dark: #5f709a; /* text the light is not on */
   --dim: #8391ad; /* unlit text: a tint of the navy, light enough to read */
   --shade: #16223f; /* the tower where no light falls on it */
   --paint: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
@@ -47,10 +47,9 @@ a { color: inherit; text-underline-offset: 4px; }
 .slide { will-change: transform; }
 .txt { font-size: 15px; line-height: 1.5; color: var(--dim); white-space: pre-wrap; overflow-wrap: break-word; }
 
-/* Text the light is not on: each line is one dim stroke, so the only words to read are the lit ones. The full texts are in the list below. */
-.view .slide > .txt { color: transparent; }
-.view .slide > .txt > span { text-decoration: line-through var(--line) .4em; text-decoration-skip-ink: none; }
-.view .slide > .txt > .q.on, .scene[data-ll] .left .slide > .txt > .q, .scene[data-lr] .right .slide > .txt > .q { text-decoration: none; }
+/* Text the light is not on: there, but out of focus in the dark, so the only words to read are the lit ones. The full texts are in the list below. */
+.view .slide > .txt > span { color: var(--dark); filter: blur(3.4px); }
+.view .slide > .txt > .q.on, .scene[data-ll] .left .slide > .txt > .q, .scene[data-lr] .right .slide > .txt > .q { filter: none; color: var(--paper); }
 
 /* The quote. Unlit it looks like the rest. Under the wedge it is dark ink on solid yellow. */
 .q { padding: .16em 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -176,16 +175,17 @@ textarea:focus-visible { outline: 0; border-color: var(--light); }
   .cap .paint { font-size: 25px; padding-bottom: 6px; }
   .cap .paint span { display: block; }
   .cap .paint .gone { font-size: 42px; }
-  /* The door at the tower's foot. */
-  .door { flex-direction: column; flex-wrap: nowrap; gap: 0; border: 0; background: var(--paper); color: var(--ink); border-radius: 94px 94px 0 0; padding: 24px 10px 6px; }
-  .door button { font-size: 14px; min-height: 44px; }
+  /* The way in, painted on the tower. */
+  .door { flex-direction: column; flex-wrap: nowrap; gap: 2px; border: 0; color: var(--paper); padding: 8px 0 14px; }
+  .door button { font-size: 15px; min-height: 48px; white-space: normal; line-height: 1.2; }
+  .door .go { background: var(--paper); color: var(--ink); }
+  .door .go:disabled { background: none; color: var(--paper); box-shadow: inset 0 0 0 2px var(--paper); opacity: .6; }
   .go { align-self: stretch; text-align: center; padding: 0 6px; }
   textarea { padding: 16px 18px; }
 }
 @media (min-width: 900px) and (max-height: 700px) {
   .cap .num { -webkit-line-clamp: 2; }
   .cap .paint .gone { font-size: 30px; }
-  .door { padding-top: 22px; }
 }
 
 /* ---- below the scene: every row as a list, folded ----------------------- */

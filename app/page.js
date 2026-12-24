@@ -32,7 +32,7 @@ const said = (r) =>
   r.status === 'covered' ? 'found, word for word'
     : r.status === 'ok' ? 'inside the limit'
       : r.status === 'over' ? 'over the limit'
-        : r.status === 'under' ? 'under the limit'
+        : r.status === 'under' ? 'too few'
           : r.status === 'tick' ? `only you can tell: ${WHY[r.kind] || 'tick it yourself'}` : 'not found';
 
 // The lamp steps through everything missing first, then the rest. It opens on
@@ -835,7 +835,7 @@ export default function Page() {
           <summary>How the light decides</summary>
           <p className="soft">Claude lists what the instructions ask for and proposes a line from your work for each. A row is lit only when that line is found word for word in your text. That check is plain code. What cannot be proved that way is not guessed. It is handed back to you with the reason. It means the line is there, not that it is good. Limits you can count, like words or sources, are counted in code. A video, a link or a judgement becomes a box you tick yourself.</p>
         </details>
-        <p className="back"><button type="button" className="go" onClick={() => window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' })}>Turn the lamp</button></p>
+        <p className="back"><button type="button" className="go" onClick={() => { window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); if (live) pasteOwn(); else trySample(sample === 'hackathon' ? 'assignment' : 'hackathon'); }}>{live ? 'Check your own work' : sample === 'hackathon' ? 'Try a class assignment' : 'Try it on this hackathon'}</button></p>
       </section>
     </main>
   );
