@@ -26,7 +26,7 @@ const overlaps = (a, b) => a && b && a.start < b.end && b.start < a.end;
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 const steppable = (data) => (data?.rows || []).filter((r) => r.instruction);
 // Why a row is handed back, in a few words. The full reason is on the slate and in the list.
-const WHY = { outside: 'text cannot show it', quality: 'a judgement, not a line to find', count: 'code could not count it' };
+const WHY = { outside: 'text cannot show it', quality: 'a judgement, not a line to find', avoid: 'no line can prove an absence', count: 'code could not count it' };
 const clock = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 const said = (r) =>
   r.status === 'covered' ? 'found, word for word'
@@ -481,9 +481,11 @@ export default function Page() {
     const scene = sceneRef.current;
     let acc = 0;
     let last = 0;
+    let turns = 0; // the wheel turns the lamp three times, then the page scrolls as usual
     const wheel = (ev) => {
       const c = cur.current;
-      if (!c.light || c.busy || window.scrollY > 4 || ev.target.closest('textarea')) return;
+      if (window.scrollY > 4) turns = 0;
+      if (!c.light || c.busy || window.scrollY > 4 || turns >= 3 || ev.target.closest('textarea')) return;
       if (c.fan && ev.deltaY > 0) return; // past the last row the page scrolls on
       ev.preventDefault();
       acc += ev.deltaY;
@@ -491,6 +493,7 @@ export default function Page() {
       if (Math.abs(acc) < 40 || now - last < 170) return;
       last = now;
       turnRef.current(acc > 0 ? 1 : -1);
+      turns += 1;
       acc = 0;
     };
     const key = (ev) => {
@@ -620,7 +623,8 @@ export default function Page() {
     sceneRef.current?.focus({ preventScroll: true });
   }
 
-  const ready = !busy && instructions.trim() && work.trim();
+  const tooLong = Math.max(instructions.length, work.length) > MAX_CHARS ? `Each text can be at most ${MAX_CHARS.toLocaleString('en-US')} characters. ${instructions.length > MAX_CHARS ? 'The instructions have' : 'Your work has'} ${Math.max(instructions.length, work.length).toLocaleString('en-US')}.` : '';
+  const ready = !busy && !tooLong && instructions.trim() && work.trim();
   const canCheck = mode === 'edit' ? ready : ready && line.trim();
   const workTag = sample ? SAMPLES[sample].tag
     : result?.at && result.seconds != null ? `your work (read live at ${clock(result.at)}, in ${result.seconds} seconds)` : 'your work';
@@ -655,7 +659,7 @@ export default function Page() {
             {light ? (
               <div className="slide" ref={slideL}><Text text={instructions} spans={spansL} /></div>
             ) : (
-              <textarea id="instructions" value={instructions} onChange={(e) => setInstructions(e.target.value)} maxLength={MAX_CHARS} spellCheck="false"
+              <textarea id="instructions" value={instructions} onChange={(e) => setInstructions(e.target.value)} spellCheck="false"
                 placeholder="Paste the assignment brief, the rubric or the rules here." />
             )}
           </div>
@@ -719,7 +723,7 @@ export default function Page() {
                 )}
               </>
             ) : (
-              <textarea id="work" value={work} onChange={(e) => setWork(e.target.value)} maxLength={MAX_CHARS} spellCheck="false"
+              <textarea id="work" value={work} onChange={(e) => setWork(e.target.value)} spellCheck="false"
                 placeholder="Paste your work here." />
             )}
           </div>
@@ -736,7 +740,7 @@ export default function Page() {
           <div className="cap" aria-live="polite">
             {error ? <p role="alert">{error}</p>
               : busy ? <p role="status">Reading both texts. This usually takes about ten seconds.</p>
-                : !light ? <p>Paste both texts, then press Check.</p>
+                : !light ? <p role={tooLong ? 'alert' : undefined}>{tooLong || 'Paste both texts, then press Check.'}</p>
                   : !steps.length ? <p><b className="paint">{read ? 'Nothing here to check' : 'The check could not run'}</b></p>
                     : (
                       <p>

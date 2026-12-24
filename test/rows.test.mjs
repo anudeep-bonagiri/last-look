@@ -126,3 +126,20 @@ test('the headline counts everything missing, or says nothing is', () => {
   assert.equal(summary([row(false)]).headline, '1 missing');
   assert.equal(summary([{ must: true, status: 'covered' }]).headline, 'Nothing left out that text can show');
 });
+
+test('a thing to leave out is handed back, never called missing or found', () => {
+  const instructions = 'Name the town. Do not name any brand. No menciones ninguna marca comercial. Do not forget to add a title.';
+  const work = 'Harlow Bend';
+  const ask = (q, w = null) => ({ requirement: q, must: true, kind: 'text', instruction_quote: q, work_quote: w });
+  const rows = buildRows({ instructions, work, modelRows: [ask('Name the town.', 'Harlow Bend'), ask('Do not name any brand.'), ask('No menciones ninguna marca comercial.'), ask('Do not forget to add a title.')] });
+  const by = (q) => rows.find((r) => r.requirement === q).status;
+  assert.deepEqual([by('Name the town.'), by('Do not name any brand.'), by('No menciones ninguna marca comercial.'), by('Do not forget to add a title.')], ['covered', 'tick', 'tick', 'not_found']);
+});
+
+test('an ask that only contains a "not" is still an ask', async () => {
+  const { isProhibition } = await import('../lib/rows.mjs');
+  for (const ask of ['Then explain why that point does not change your mind.', 'Point out one thing the source does not tell us.', 'Do not forget to add a title.', 'Say what you cannot find out.', 'Sum up the plot without giving away the ending.'])
+    assert.equal(isProhibition(ask), false, ask);
+  for (const ask of ['Do not name any brand.', 'Use your own words and never copy a sentence.', 'You must not use AI.', 'Please avoid first person.', 'Phones are not allowed in the photo.'])
+    assert.equal(isProhibition(ask), true, ask);
+});

@@ -63,3 +63,25 @@ test('finds where the source list ends', () => {
   assert.equal(sourcesEnd('Essay.\n\nReferences\n'), 'Essay.\n\nReferences'.length);
   assert.equal(sourcesEnd('Essay text with no list.'), null);
 });
+
+test('one source wrapped over two lines counts once', () => {
+  const list = (s) => countSources(`My essay.\n\nReferences\n${s}`);
+  assert.equal(list('Smith, J. (2020). The river and\nthe town it made. Harbor Press.'), 1);
+  assert.equal(list('Smith, J. (2020). The river. Harbor Press.\nhttps://example.org/river'), 1);
+  assert.equal(list('Smith, J. The river.\nLee, K. The town.'), 2);
+  assert.equal(list('[1] Smith, J. The river.\n[2] Lee, K. The town.\n[3] Diaz, M. The bridge.'), 3);
+  assert.equal(list('Smith, J. The river\n    and the town. Harbor Press.\nLee, K. The town.'), 2);
+  assert.equal(list('Smith, J. The river.\nHarbor Press.\n\nLee, K. The town.\nHill Press.'), 2);
+  assert.equal(list('Smith, J. The river.\nLee, K. The town.\n\nAppendix A\nMy notes.'), 2);
+});
+
+test('a limit on one part is counted in that part only', () => {
+  const work = 'The River Town\n\nAbstract\nThis paper looks at one river and one town.\n\nIntroduction\n' + 'word '.repeat(150).trim();
+  const row = (ask) => countRows(ask, work)[0];
+  assert.deepEqual([row('The abstract must be no more than 50 words.').status, row('The abstract must be no more than 50 words.').count], ['ok', 9]);
+  assert.equal(row('Your title should be under 12 words.').count, 3);
+  assert.equal(row('The paper must be no more than 120 words.').status, 'over');
+  assert.equal(row('Your conclusion must be at least 40 words.').status, 'tick');
+  assert.equal(row('Write at least 80 words for each question.').status, 'tick');
+  assert.equal(row('Your essay must be 100 to 250 words in total, including the abstract.').status, 'ok');
+});
