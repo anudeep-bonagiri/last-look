@@ -26,3 +26,7 @@ docs/DEV_TEMPLATE.md
 docs/facts.json
 .next/
 next-env.d.ts
+# design drafts and step notes
+docs/looks.json
+docs/look.json
+docs/steps.json
