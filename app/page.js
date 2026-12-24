@@ -8,12 +8,13 @@ import {
   HACKATHON_RULES, DRAFT_WRITEUP, HACKATHON_RULES_NOTE, ASSIGNMENT, ESSAY, ASSIGNMENT_NOTE,
 } from '../lib/samples.mjs';
 import saved from '../lib/saved.json';
+import acc from '../accuracy/results.json';
 
 const MAX_CHARS = 20000;
 const MISSING = ['not_found', 'over', 'under'];
 const FOUND = ['covered', 'ok'];
 const SAMPLES = {
-  hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE, tag: 'your work (a draft, saved example)' },
+  hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE, tag: 'your work (a draft, saved example)', asked: 'the instructions (section 1 only)' },
   assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE, tag: 'your work (made up, saved example)' },
 };
 const DETENT = 56; // pixels of drag for one requirement
@@ -23,12 +24,15 @@ const when = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'long',
 const overlaps = (a, b) => a && b && a.start < b.end && b.start < a.end;
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 const steppable = (data) => (data?.rows || []).filter((r) => r.instruction);
+// Why a row is handed back, in a few words. The full reason is on the slate and in the list.
+const WHY = { outside: 'text cannot show it', quality: 'a judgement, not a line to find', count: 'code could not count it' };
+const clock = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 const said = (r) =>
   r.status === 'covered' ? 'found, word for word'
     : r.status === 'ok' ? 'inside the limit'
       : r.status === 'over' ? 'over the limit'
         : r.status === 'under' ? 'under the limit'
-          : r.status === 'tick' ? 'tick it yourself' : 'not found';
+          : r.status === 'tick' ? `only you can tell: ${WHY[r.kind] || 'tick it yourself'}` : 'not found';
 
 // The lamp stops first on something left out, then shows one found row, then the rest.
 function autoOrder(steps) {
@@ -71,17 +75,17 @@ const FIRST = 'assignment';
 const first = saved[FIRST];
 
 // The whole result as one sentence: "4 missing (all musts). 8 found. 5 only you can tell."
+// or "No musts missing. 1 should left out. 1 found. 9 only you can tell."
 function tally(sum) {
   const { mustsMissing: m, shouldsMissing: s } = sum;
   const n = m + s;
   const kind = !s ? (n === 1 ? 'a must' : 'all musts')
     : !m ? (n === 1 ? 'a should' : 'all shoulds')
       : `${m} ${m === 1 ? 'must' : 'musts'}, ${s} ${s === 1 ? 'should' : 'shoulds'}`;
-  return {
-    missing: n ? `${n} missing` : 'Nothing missing',
-    kind: n ? `(${kind})` : '',
-    rest: `${sum.found} found.${sum.toTick ? ` ${sum.toTick} only you can tell.` : ''}`,
-  };
+  const rest = `${sum.found} found.${sum.toTick ? ` ${sum.toTick} only you can tell.` : ''}`;
+  // Only shoulds left out: say first that no must is missing.
+  if (n && !m) return { missing: 'No musts missing', kind: '', rest: `${s} ${s === 1 ? 'should' : 'shoulds'} left out. ${rest}` };
+  return { missing: n ? `${n} missing` : 'Nothing missing', kind: n ? `(${kind})` : '', rest };
 }
 
 export default function Page() {
@@ -518,7 +522,7 @@ export default function Page() {
     const st = steppable(data);
     sweptIds.current = new Set();
     setFresh(now);
-    setResult(data);
+    setResult(own ? { ...data, at: Date.now() } : data);
     setRun((n) => n + 1);
     setTicked({});
     setMode('light');
@@ -593,7 +597,7 @@ export default function Page() {
   const ready = !busy && instructions.trim() && work.trim();
   const canCheck = mode === 'edit' ? ready : ready && line.trim();
   const workTag = sample ? SAMPLES[sample].tag
-    : result?.seconds != null ? `your work (read live in ${result.seconds} seconds)` : 'your work';
+    : result?.seconds != null ? `your work (read live at ${clock(result.at)}, in ${result.seconds} seconds)` : 'your work';
   const Asked = ({ r }) => (
     <button type="button" className="quote" disabled={!r.instruction || !light} onClick={() => show(r)}>
       <q>{r.instruction.text}</q>
@@ -613,14 +617,14 @@ export default function Page() {
         onPointerCancel={up}
       >
         <nav className="top">
-          <Link href="/how-often-wrong">How often is it wrong?</Link>
+          <Link href="/how-often-wrong">How often is it wrong?<span className="stat">Caught {acc.caught} of {acc.pairs}, {acc.falseAlarms} false {acc.falseAlarms === 1 ? 'alarm' : 'alarms'}</span></Link>
           <button type="button" className="horn" aria-pressed={sound} aria-label={sound ? 'Sound is on. Turn it off' : 'Sound is off. Turn it on'} onClick={toggleSound}>
             <Horn on={sound} />
           </button>
         </nav>
 
         <div className="pane left">
-          {light ? <h2 className="tag">the instructions</h2> : <label className="tag" htmlFor="instructions">The instructions</label>}
+          {light ? <h2 className="tag">{(sample && SAMPLES[sample].asked) || 'the instructions'}</h2> : <label className="tag" htmlFor="instructions">The instructions</label>}
           <div className="view" ref={viewL}>
             {light ? (
               <div className="slide" ref={slideL}><Text text={instructions} spans={spansL} /></div>
@@ -661,7 +665,7 @@ export default function Page() {
                     {row.status === 'not_found' && (
                       <>
                         <b className="big">not found</b>
-                        <p>{row.requirement}. No line in your work was found for this. It is a {row.must ? 'must' : 'should'}.</p>
+                        <p>{row.requirement}. No line in your work was found for this. It is a {row.must ? 'must' : 'should, not a must'}.</p>
                         <form onSubmit={(e) => { e.preventDefault(); if (canCheck) check(); }}>
                           <label htmlFor="line">Add your own line, then press Check</label>
                           <input id="line" value={line} maxLength={600} autoComplete="off" spellCheck="false"
@@ -723,9 +727,10 @@ export default function Page() {
       <section id="rows" className="fold" key={run}>
         {result && (
           <>
+            {result.savedAt && sample && <p><b>Saved example, not a live run.</b> Saved from a real run on {when(result.savedAt)}. A sample makes no call to Claude. A check on your own texts runs live. {SAMPLES[sample].note}</p>}
+            {result.at && !sample && <p><b>Read live at {clock(result.at)}, in {result.seconds} seconds.</b></p>}
             <h2 className="paint">{read ? `${said3.missing}${said3.kind && ` ${said3.kind}`}. ${said3.rest}` : result.message}</h2>
-            {result.savedAt && sample && <p className="soft"><b>Saved example.</b> Saved from a real run on {when(result.savedAt)}. No call to Claude is made for a sample. {SAMPLES[sample].note}</p>}
-            {result.seconds != null && !result.savedAt && <p className="soft">Read live in {result.seconds} seconds.</p>}
+            <p>In our test of {acc.pairs} made-up assignments it caught {acc.caught} of {acc.pairs} things we took out, with {acc.falseAlarms} false {acc.falseAlarms === 1 ? 'alarm' : 'alarms'}. <Link href="/how-often-wrong">See every case</Link></p>
             {missing.length > 0 && (
               <details open>
                 <summary>Still to cover</summary>

@@ -29,7 +29,9 @@ a { color: inherit; text-underline-offset: 4px; }
 }
 .scene.edit { cursor: auto; }
 .top { grid-row: 1; display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 0 8px 0 16px; font-size: 14px; z-index: 5; }
-.top a { padding: 12px 4px; }
+.top a { padding: 5px 4px; line-height: 1.25; text-align: right; }
+.stat { display: block; font-size: 12px; color: var(--dim); }
+@media (max-width: 379px) { .stat { display: none; } }
 .horn { width: 44px; height: 44px; display: grid; place-items: center; }
 .horn svg { width: 26px; height: 21px; fill: var(--ink); }
 .horn .wave { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
@@ -128,6 +130,8 @@ textarea:focus-visible { outline: 0; border-color: var(--light); }
 @media (min-width: 900px) {
   .scene { min-height: 640px; grid-template-columns: minmax(28px, 1fr) minmax(0, 420px) minmax(72px, 104px) 220px minmax(72px, 104px) minmax(0, 420px) minmax(28px, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .top { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); padding: 0; font-size: 15px; white-space: nowrap; }
+  .top a { text-align: center; }
+  .stat { font-size: 12.5px; }
   .pane { padding: 58px 0 0; grid-row: 1; }
   .left { grid-column: 2; }
   .right { grid-column: 6; }
