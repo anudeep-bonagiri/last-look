@@ -5,10 +5,11 @@ import { askClaude, buildRequest, parseRows } from '../lib/claude.mjs';
 // No test here calls the real API. They check the request shape and how
 // errors are reported. The live call is proven by the spike, not by tests.
 
-test('the request forces the row tool', () => {
+test('the request asks for the row format and forces no tool', () => {
   const req = buildRequest('do x', 'did x');
-  assert.equal(req.tool_choice.name, 'report_rows');
-  assert.deepEqual(req.tools[0].input_schema.properties.rows.items.required,
+  assert.equal(req.tool_choice, undefined);
+  assert.equal(req.output_config.format.type, 'json_schema');
+  assert.deepEqual(req.output_config.format.schema.properties.rows.items.required,
     ['requirement', 'must', 'kind', 'instruction_quote', 'work_quote']);
   assert.match(req.messages[0].content, /<instructions>\ndo x\n<\/instructions>/);
 });
@@ -32,10 +33,10 @@ test('an answer in the wrong shape is refused', () => {
 });
 
 test('rows of the wrong shape are dropped, others are cleaned', () => {
-  const rows = parseRows({ content: [{ type: 'tool_use', name: 'report_rows', input: { rows: [
+  const rows = parseRows({ content: [{ type: 'text', text: JSON.stringify({ rows: [
     { requirement: 'A', must: 'yes', kind: 'weird', instruction_quote: 'q', work_quote: 5 },
     { requirement: 7 },
     null,
-  ] } }] });
+  ] }) }] });
   assert.deepEqual(rows, [{ requirement: 'A', must: false, kind: 'text', instruction_quote: 'q', work_quote: null }]);
 });
