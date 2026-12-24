@@ -85,3 +85,8 @@ test('a limit on one part is counted in that part only', () => {
   assert.equal(row('Write at least 80 words for each question.').status, 'tick');
   assert.equal(row('Your essay must be 100 to 250 words in total, including the abstract.').status, 'ok');
 });
+
+test('an abstract with no heading after it stops at the first empty line', () => {
+  const work = 'Abstract\nOne river and one town.\n\nThe town began at the ford. ' + 'word '.repeat(90);
+  assert.equal(countRows('The abstract must be no more than 50 words.', work)[0].count, 5);
+});
