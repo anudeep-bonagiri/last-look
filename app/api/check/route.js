@@ -8,6 +8,12 @@ const allowed = makeLimiter();
 
 const bad = (status, message) => Response.json({ error: message }, { status });
 
+// The page asks this before it offers a check on your own texts. It never sends the key.
+export const dynamic = 'force-dynamic';
+export function GET() {
+  return Response.json({ live: Boolean(process.env.ANTHROPIC_API_KEY) });
+}
+
 export async function POST(request) {
   let body;
   try {
@@ -35,7 +41,7 @@ export async function POST(request) {
 
   const key = process.env.ANTHROPIC_API_KEY;
   let claude = 'not_connected';
-  let message = 'Claude is not connected. No key is set on this server, so the instructions were not read. Only limits that plain code can count are shown.';
+  let message = 'The instructions could not be read just now. Only limits that plain code can count are shown.';
   let modelRows = [];
   let seconds = null;
 

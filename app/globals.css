@@ -2,6 +2,7 @@
    of the light. Yellow appears only where the code check found the quote. */
 :root {
   --paper: #101b33; --ink: #f2eee2; --light: #f0be4a;
+  --line: #2b395a; /* a line of text the light is not on */
   --dim: #8391ad; /* unlit text: a tint of the navy, light enough to read */
   --shade: #16223f; /* the tower where no light falls on it */
   --paint: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
@@ -31,8 +32,6 @@ a { color: inherit; text-underline-offset: 4px; }
 .scene > h1 { grid-row: 1; position: relative; z-index: 5; padding: 12px 16px 0; font-size: 28px; max-width: 330px; }
 .top { grid-row: 2; display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 0 8px 0 16px; font-size: 14px; z-index: 5; }
 .top a { padding: 5px 4px; line-height: 1.25; text-align: right; }
-.stat { display: block; font-size: 12px; color: var(--dim); }
-@media (max-width: 379px) { .stat { display: none; } }
 .horn { width: 44px; height: 44px; display: grid; place-items: center; }
 .horn svg { width: 26px; height: 21px; fill: var(--ink); }
 .horn .wave { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
@@ -47,6 +46,11 @@ a { color: inherit; text-underline-offset: 4px; }
 .edit .view { touch-action: auto; }
 .slide { will-change: transform; }
 .txt { font-size: 15px; line-height: 1.5; color: var(--dim); white-space: pre-wrap; overflow-wrap: break-word; }
+
+/* Text the light is not on: each line is one dim stroke, so the only words to read are the lit ones. The full texts are in the list below. */
+.view .slide > .txt { color: transparent; }
+.view .slide > .txt > span { text-decoration: line-through var(--line) .4em; text-decoration-skip-ink: none; }
+.view .slide > .txt > .q.on, .scene[data-ll] .left .slide > .txt > .q, .scene[data-lr] .right .slide > .txt > .q { text-decoration: none; }
 
 /* The quote. Unlit it looks like the rest. Under the wedge it is dark ink on solid yellow. */
 .q { padding: .16em 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -108,7 +112,7 @@ input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 1
 .tower::after { content: ""; position: absolute; z-index: 0; top: 100%; left: 50%; width: 132px; height: 100vh; margin-left: -66px; background: var(--shade); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
 
 /* ---- the caption and the door ------------------------------------------ */
-.foot { grid-row: 6; position: relative; z-index: 4; padding: 0 16px; cursor: auto; }
+.foot { grid-row: 6; position: relative; z-index: 4; padding: 0 16px 16px; cursor: auto; }
 .cap { min-height: 58px; padding: 6px 0 5px; font-size: 13px; line-height: 1.35; display: flex; align-items: center; }
 .cap p { min-width: 0; width: 100%; }
 .cap .num { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--dim); overflow: hidden; }
@@ -122,8 +126,6 @@ input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 1
 .go:disabled { background: none; color: var(--dim); box-shadow: inset 0 0 0 2px var(--dim); }
 .go:active:not(:disabled) { transform: scale(.97); }
 .plain { text-decoration: underline; text-underline-offset: 4px; }
-.vow { grid-row: 7; position: relative; z-index: 4; padding: 8px 16px 10px; font-size: 12.5px; line-height: 1.45; color: var(--dim); cursor: auto; }
-.vow a { display: inline-block; color: var(--ink); white-space: nowrap; padding: 11px 0; margin: -11px 0; }
 
 /* Paste your own: the two seas become the two boxes, in place. */
 textarea { display: block; width: 100%; height: 100%; resize: none; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 0; user-select: text; -webkit-user-select: text; }
@@ -135,7 +137,6 @@ textarea:focus-visible { outline: 0; border-color: var(--light); }
   .scene { min-height: 640px; grid-template-columns: minmax(28px, 1fr) minmax(0, 420px) minmax(72px, 104px) 220px minmax(72px, 104px) minmax(0, 420px) minmax(28px, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
   .scene > h1 { grid-column: 2 / 7; grid-row: 1; justify-self: center; max-width: none; padding: 14px 250px 0; font-size: 38px; text-align: center; }
   .top { grid-column: 2 / 7; grid-row: 1; align-self: start; justify-self: end; padding: 10px 0 0; font-size: 15px; white-space: nowrap; }
-  .stat { font-size: 12.5px; }
   .pane { padding: 40px 0 0; grid-row: 2; }
   .left { grid-column: 2; }
   .right { grid-column: 6; }
@@ -165,7 +166,7 @@ textarea:focus-visible { outline: 0; border-color: var(--light); }
   .tower::after { display: none; }
   .scene.fan .beams { z-index: 2; }
 
-  .foot { grid-column: 4; grid-row: 2 / 4; align-self: end; padding: 0 16px; color: var(--paper); }
+  .foot { grid-column: 4; grid-row: 2 / 4; align-self: end; padding: 0 16px 8px; color: var(--paper); }
   .cap { min-height: 0; padding: 0 4px 12px; font-size: 14px; text-align: center; justify-content: center; }
   .cap .num { color: var(--paper); font-size: 13px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
   .cap .num b { color: var(--paper); }
@@ -177,9 +178,8 @@ textarea:focus-visible { outline: 0; border-color: var(--light); }
   .cap .paint .gone { font-size: 42px; }
   /* The door at the tower's foot. */
   .door { flex-direction: column; flex-wrap: nowrap; gap: 0; border: 0; background: var(--paper); color: var(--ink); border-radius: 94px 94px 0 0; padding: 24px 10px 6px; }
-  .door button { font-size: 14px; min-height: 38px; }
+  .door button { font-size: 14px; min-height: 44px; }
   .go { align-self: stretch; text-align: center; padding: 0 6px; }
-  .vow { grid-column: 2 / 3; grid-row: 3; padding: 6px 0 6px; font-size: 13.5px; }
   textarea { padding: 16px 18px; }
 }
 @media (min-width: 900px) and (max-height: 700px) {
@@ -198,6 +198,10 @@ details > * + * { margin-top: 10px; }
 .fold li:first-child { border-top: 0; }
 .head { display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: space-between; }
 .head span { color: var(--dim); }
+.proof { font-size: 17px; }
+.whole p { white-space: pre-wrap; color: var(--dim); }
+.back { position: sticky; bottom: 0; padding: 12px 0; background: var(--paper); }
+.back .go { min-height: 48px; font-weight: 700; }
 .quote { display: block; color: var(--dim); padding: 6px 0; min-height: 44px; }
 .quote:not(:disabled) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .quote.mine { color: var(--paper); background: var(--light); padding: 6px 10px; text-decoration: none; }

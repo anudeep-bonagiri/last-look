@@ -4,6 +4,7 @@ import '@fontsource/atkinson-hyperlegible/700.css';
 import './globals.css';
 
 export const metadata = {
+  metadataBase: new URL('https://anudeepb.tech'),
   title: 'Last Look',
   description: 'Paste the instructions and your work, and see what they asked for that you left out.',
 };

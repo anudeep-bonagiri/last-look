@@ -15,12 +15,15 @@ export default function Wrong() {
       </header>
       <section className="tally">
         <h1>It caught {res.caught} of {res.pairs} things I took out</h1>
-        <p>I made up {res.pairs} assignments with complete work, then removed one required thing from each. Each pair was read once, on {day}.</p>
-        <p>With nothing removed, it found that same thing {res.foundWhenThere} of {res.pairs} times{alarms.length ? `, and wrongly called ${alarms.length} other ${alarms.length === 1 ? 'thing' : 'things'} missing.` : ', and called nothing else missing.'}</p>
-        <p className="soft">This is a small test on short, made-up texts. Real briefs are longer and messier, so read your own rows.</p>
+        <p>{alarms.length ? `It also wrongly called ${alarms.length} other ${alarms.length === 1 ? 'thing' : 'things'} missing in the complete work.` : 'With nothing removed it called nothing else missing.'}</p>
+        <p className="soft">A small test on short, made-up texts.</p>
+        <details>
+          <summary>How I tested it</summary>
+          <p>I made up {res.pairs} assignments with complete work, then removed one required thing from each. Each pair was read once, on {day}. With nothing removed, it found that same thing {res.foundWhenThere} of {res.pairs} times. Real briefs are longer and messier, so read your own rows.</p>
+        </details>
       </section>
-      <section>
-        <h2>What was taken out</h2>
+      <details>
+        <summary>See all {res.pairs}</summary>
         <ul className="cases">
           {res.results.map((r) => (
             <li key={r.name}>
@@ -36,7 +39,8 @@ export default function Wrong() {
             {alarms.map((a) => <li key={a.name + a.q}><b>{a.name}</b><q>{a.q}</q><span>Called missing in complete work</span></li>)}
           </ul>
         </>}
-      </section>
+        <p><Link className="go" href="/">Turn the lamp</Link></p>
+      </details>
     </main>
   );
 }

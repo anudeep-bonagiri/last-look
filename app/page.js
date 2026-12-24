@@ -15,8 +15,8 @@ const MAX_CHARS = 20000;
 const MISSING = ['not_found', 'over', 'under'];
 const FOUND = ['covered', 'ok'];
 const SAMPLES = {
-  hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE, tag: 'your work (a draft, saved example)', asked: 'the instructions (section 1 only)' },
-  assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE, tag: 'your work (made-up example)' },
+  hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE, tag: 'draft write-up (saved run)', asked: 'the rules (section 1 only)' },
+  assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE, tag: 'sample essay' },
 };
 const DETENT = 56; // pixels of drag for one requirement
 const SWEEP = 1400; // the search for a missing line, top to bottom
@@ -107,6 +107,10 @@ export default function Page() {
   const [mode, setMode] = useState('light'); // light: the lamp over both texts. edit: the two boxes.
   const [i, setI] = useState(() => autoOrder(steppable(first))[0]);
   const [hand, setHand] = useState(false); // false: the lamp runs by itself
+  const [live, setLive] = useState(false); // true once the server says it can read your own texts
+  useEffect(() => {
+    fetch('/api/check').then((r) => r.json()).then((d) => setLive(d.live === true)).catch(() => {});
+  }, []);
   const [swept, setSwept] = useState(false);
   const [fresh, setFresh] = useState([]); // rows covered now that were missing in the check before
   const [run, setRun] = useState(0);
@@ -503,7 +507,7 @@ export default function Page() {
   }, []);
 
   function down(ev) {
-    if (!light || busy || ev.button > 0 || ev.target.closest('button, a, input, textarea, label, .foot, .vow, .slate')) return;
+    if (!light || busy || ev.button > 0 || ev.target.closest('button, a, input, textarea, label, .foot, .slate')) return;
     drag.current = { y: ev.clientY, from: ev.clientY, moved: false };
     ev.currentTarget.setPointerCapture?.(ev.pointerId);
   }
@@ -638,9 +642,8 @@ export default function Page() {
         onPointerUp={up}
         onPointerCancel={up}
       >
-        <h1>Find the must you missed before you submit</h1>
+        <h1>Find what you missed before you submit</h1>
         <nav className="top">
-          <Link href="/how-often-wrong">How often is it wrong?<span className="stat">Caught {acc.caught} of {acc.pairs}, {acc.falseAlarms} false {acc.falseAlarms === 1 ? 'alarm' : 'alarms'}</span></Link>
           <button type="button" className="horn" aria-pressed={sound} aria-label={sound ? 'Sound is on. Turn it off' : 'Sound is off. Turn it on'} onClick={toggleSound}>
             <Horn on={sound} />
           </button>
@@ -680,13 +683,13 @@ export default function Page() {
                       <div ref={slateRef} className={`slate ${right}`} key={row.id}>
                         {row.status === 'not_found' && (
                           <>
-                            <b className="big">not found</b>
-                            <p>{row.requirement}. No line in your work was found for this. It is a {row.must ? 'must' : 'should, not a must'}.</p>
-                            <form onSubmit={(e) => { e.preventDefault(); if (canCheck) check(); }}>
+                            <b className="big">Not found</b>
+                            <p>{row.requirement.replace(/\.$/, '')}. {row.must ? 'This is a must.' : 'This is a should.'}</p>
+                            {live && <form onSubmit={(e) => { e.preventDefault(); if (canCheck) check(); }}>
                               <label htmlFor="line">Add your own line, then press Check</label>
                               <input id="line" value={line} maxLength={600} autoComplete="off" spellCheck="false"
                                 onFocus={() => setHand(true)} onChange={(e) => setLine(e.target.value)} placeholder="Type the line you left out" />
-                            </form>
+                            </form>}
                           </>
                         )}
                         {row.status === 'tick' && (
@@ -701,7 +704,7 @@ export default function Page() {
                         {row.kind === 'count' && row.status !== 'tick' && (
                           <>
                             <b className="big">{row.requirement}</b>
-                            <p>{said(row)[0].toUpperCase() + said(row).slice(1)}. {row.note}</p>
+                            <p>{said(row)[0].toUpperCase() + said(row).slice(1)}. Counted in code.</p>
                           </>
                         )}
                       </div>
@@ -734,29 +737,29 @@ export default function Page() {
             {error ? <p role="alert">{error}</p>
               : busy ? <p role="status">Reading both texts. This usually takes about ten seconds.</p>
                 : !light ? <p>Paste both texts, then press Check.</p>
-                  : !steps.length ? <p><b className="paint">{read ? 'Nothing here to check' : 'Claude is not connected'}</b></p>
+                  : !steps.length ? <p><b className="paint">{read ? 'Nothing here to check' : 'The check could not run'}</b></p>
                     : (
                       <p>
                         <b className="paint">{read
                           ? <><span>{steps.length} {steps.length === 1 ? 'thing' : 'things'} asked.</span> <span className="gone">{gone ? `${gone} missing.` : 'Nothing missing.'}</span></>
-                          : 'Claude is not connected'}</b>
+                          : 'The check could not run'}</b>
                         {fan ? read && <span className="num">{gone > 0 && !sum.mustsMissing ? `${said3.missing}. ` : said3.kind && `${said3.kind} `}{said3.rest}{sample && ' Saved example.'}</span>
-                          : <span className="num"><b>{row.requirement.replace(/\.$/, '')}</b>: {said(row)}.</span>}
-                        <span className="hint"><span className="wide">Scroll to turn the lamp.</span><span className="narrow">Drag to turn the lamp.</span></span>
+                          : !slate && <span className="num"><b>{row.requirement.replace(/\.$/, '')}</b>: {said(row)}.</span>}
+                        {!hand && <span className="hint"><span className="wide">Scroll to turn the lamp.</span><span className="narrow">Drag to turn the lamp.</span></span>}
                       </p>
                     )}
           </div>
           <div className="door">
-            {light && !canCheck && <button type="button" className="go" disabled={busy} onClick={pasteOwn}>{sample || !result ? 'Paste your own' : 'Change your texts'}</button>}
+            {light && !canCheck && live && <button type="button" className="go" disabled={busy} onClick={pasteOwn}>{sample || !result ? 'Check your own work' : 'Change your texts'}</button>}
             {(canCheck || !light) && <button type="button" className="go" disabled={!canCheck} onClick={check}>Check</button>}
-            {(sample !== 'hackathon' || !light) && <button type="button" className="plain" disabled={busy} onClick={() => trySample('hackathon')}>Try it on this hackathon</button>}
-            {(sample !== 'assignment' || !light) && <button type="button" className="plain" disabled={busy} onClick={() => trySample('assignment')}>Try a class assignment</button>}
+            {light && sample === 'assignment' && <button type="button" className={live || !light ? 'plain' : 'go'} disabled={busy} onClick={() => trySample('hackathon')}>Try it on this hackathon</button>}
+            {!(light && sample === 'assignment') && <button type="button" className={live || !light ? 'plain' : 'go'} disabled={busy} onClick={() => trySample('assignment')}>{sample ? 'Try a class assignment' : 'Back to the sample'}</button>}
           </div>
         </div>
-        <p className="vow"><a href="#rows">See the full list</a></p>
       </section>
 
       <section id="rows" className="fold" key={run}>
+        <p className="proof">Tested on {acc.pairs} made-up assignments: caught {acc.caught} of {acc.pairs}, {acc.falseAlarms} false {acc.falseAlarms === 1 ? 'alarm' : 'alarms'}. <Link href="/how-often-wrong">How often is it wrong?</Link></p>
         {result && (
           <>
             {result.savedAt && sample && <p>Saved example, run on {when(result.savedAt)}. {SAMPLES[sample].note}</p>}
@@ -776,8 +779,8 @@ export default function Page() {
               </details>
             )}
             {done.length > 0 && (
-              <details open>
-                <summary>Found</summary>
+              <details>
+                <summary>Found ({done.length})</summary>
                 <ul className="done">
                   {done.map((r) => (
                     <li key={r.id} className={fresh.includes(r.id) ? 'fresh' : ''}>
@@ -794,7 +797,7 @@ export default function Page() {
               </details>
             )}
             {toTick.length > 0 && (
-              <details open={toTick.length < 6}>
+              <details>
                 <summary>Only you can tell ({toTick.length})</summary>
                 {[...new Set(toTick.map((r) => r.note))].map((why) => (
                   <div className="why" key={why}>
@@ -822,9 +825,17 @@ export default function Page() {
           </>
         )}
         <details>
+          <summary>Read both texts</summary>
+          <div className="pair whole">
+            <p><b>The instructions</b>{'\n\n'}{instructions}</p>
+            <p><b>Your work</b>{'\n\n'}{work}</p>
+          </div>
+        </details>
+        <details>
           <summary>How the light decides</summary>
           <p className="soft">Claude lists what the instructions ask for and proposes a line from your work for each. A row is lit only when that line is found word for word in your text. That check is plain code. What cannot be proved that way is not guessed. It is handed back to you with the reason. It means the line is there, not that it is good. Limits you can count, like words or sources, are counted in code. A video, a link or a judgement becomes a box you tick yourself.</p>
         </details>
+        <p className="back"><button type="button" className="go" onClick={() => window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' })}>Turn the lamp</button></p>
       </section>
     </main>
   );
