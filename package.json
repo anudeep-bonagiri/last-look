@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "test": "node --test test/*.test.mjs",
-    "spike": "node spike/spike.mjs"
+    "spike": "node spike/spike.mjs",
+    "save-samples": "node --env-file=.env.local spike/save-samples.mjs",
+    "accuracy": "node --env-file=.env.local accuracy/run.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",
