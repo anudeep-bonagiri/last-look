@@ -8,6 +8,8 @@ Live: https://anudeepb.tech/hackathon/dev-winter
 
 ![The first screen. The lamp lights the rule "List at least 3 sources" and the card in the essay reads "Sources: 2. Needs at least 3." The tower reads "13 things asked. 3 missing."](media/first-screen.png)
 
+![Typing the missing line and running a live check](docs/media/live-check.gif)
+
 This file describes only what runs today.
 
 ## What runs today
