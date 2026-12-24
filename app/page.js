@@ -13,8 +13,8 @@ const MAX_CHARS = 20000;
 const MISSING = ['not_found', 'over', 'under'];
 const FOUND = ['covered', 'ok'];
 const SAMPLES = {
-  hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE, tag: 'your work (a draft, saved run)' },
-  assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE, tag: 'your work (made up, saved run)' },
+  hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE, tag: 'your work (a draft, saved example)' },
+  assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE, tag: 'your work (made up, saved example)' },
 };
 const DETENT = 56; // pixels of drag for one requirement
 const SWEEP = 1400; // the search for a missing line, top to bottom
@@ -66,12 +66,28 @@ function boxOf(root, span, from) {
   return { l: box.l - f.left, r: box.r - f.left, t: box.t - f.top, b: box.b - f.top };
 }
 
-const first = saved.hackathon;
+// The page opens on the class assignment: its first catch is counted in code.
+const FIRST = 'assignment';
+const first = saved[FIRST];
+
+// The whole result as one sentence: "4 missing (all musts). 8 found. 5 only you can tell."
+function tally(sum) {
+  const { mustsMissing: m, shouldsMissing: s } = sum;
+  const n = m + s;
+  const kind = !s ? (n === 1 ? 'a must' : 'all musts')
+    : !m ? (n === 1 ? 'a should' : 'all shoulds')
+      : `${m} ${m === 1 ? 'must' : 'musts'}, ${s} ${s === 1 ? 'should' : 'shoulds'}`;
+  return {
+    missing: n ? `${n} missing` : 'Nothing missing',
+    kind: n ? `(${kind})` : '',
+    rest: `${sum.found} found.${sum.toTick ? ` ${sum.toTick} only you can tell.` : ''}`,
+  };
+}
 
 export default function Page() {
-  const [instructions, setInstructions] = useState(HACKATHON_RULES);
-  const [work, setWork] = useState(DRAFT_WRITEUP);
-  const [sample, setSample] = useState('hackathon');
+  const [instructions, setInstructions] = useState(SAMPLES[FIRST].instructions);
+  const [work, setWork] = useState(SAMPLES[FIRST].work);
+  const [sample, setSample] = useState(FIRST);
   const [result, setResult] = useState(first);
   const [mode, setMode] = useState('light'); // light: the lamp over both texts. edit: the two boxes.
   const [i, setI] = useState(() => autoOrder(steppable(first))[0]);
@@ -136,8 +152,7 @@ export default function Page() {
     .sort((a, b) => fresh.includes(b.id) - fresh.includes(a.id));
   const aside = result?.rows.filter((r) => r.status === 'no_source') || [];
   const untick = toTick.filter((r) => !isTicked(r)).length;
-  const count = !missing.length ? 'nothing missing'
-    : `${missing.length} ${missing.every((r) => r.status === 'not_found') ? 'not found' : 'missing'}`;
+  const said3 = sum ? tally(sum) : null;
   const shut = !busy && (!light || !steps.length || (fan && !missing.length && !untick));
   const mood = shut && fan ? 'shut' : right === 'mark' ? 'smile' : right === 'hollow' ? 'flat' : 'rest';
 
@@ -195,7 +210,8 @@ export default function Page() {
         const a = clamp(T.t, V.t, V.b);
         const b = clamp(T.b, V.t, V.b);
         if (b - a < 2) return null;
-        return { fix: side === 'l' ? T.r + (tight ? 0 : 8) : T.l - (tight ? 0 : 8), a, b };
+        // The wedge stops at the edge of the column, so it never crosses words that are not the quote.
+        return { fix: side === 'l' ? Math.max(T.r, V.r) + (tight ? 0 : 8) : Math.min(T.l, V.l) - (tight ? 0 : 8), a, b };
       }
       return { fix: side === 'l' ? V.b + 5 : (tight ? T.t : V.t - 5), a: T.l, b: T.r };
     };
@@ -645,7 +661,7 @@ export default function Page() {
                     {row.status === 'not_found' && (
                       <>
                         <b className="big">not found</b>
-                        <p>{row.requirement}. This one is a {row.must ? 'must' : 'should'}.</p>
+                        <p>{row.requirement}. No line in your work was found for this. It is a {row.must ? 'must' : 'should'}.</p>
                         <form onSubmit={(e) => { e.preventDefault(); if (canCheck) check(); }}>
                           <label htmlFor="line">Add your own line, then press Check</label>
                           <input id="line" value={line} maxLength={600} autoComplete="off" spellCheck="false"
@@ -691,7 +707,7 @@ export default function Page() {
               : busy ? <p role="status">Reading both texts. This usually takes about ten seconds.</p>
                 : !light ? <p>Paste both texts, then press Check.</p>
                   : !steps.length ? <p><b className="paint">{read ? 'Nothing here to check' : 'Claude is not connected'}</b></p>
-                    : fan ? <p><b className="paint">{read ? count : 'Claude is not connected'}</b>{untick > 0 && <span> {untick} to tick yourself</span>}</p>
+                    : fan ? <p><b className="paint">{read ? said3.missing : 'Claude is not connected'}</b>{read && <span> {said3.kind} {said3.rest}{sample && ' Saved example.'}</span>}</p>
                       : <p><span className="num">{i + 1} of {steps.length}, a {row.must ? 'must' : 'should'}, {said(row)}</span> <b>{row.requirement}</b></p>}
           </div>
           <div className="door">
@@ -701,14 +717,14 @@ export default function Page() {
             {(sample !== 'assignment' || !light) && <button type="button" className="plain" disabled={busy} onClick={() => trySample('assignment')}>Try a class assignment</button>}
           </div>
         </div>
-        <p className="vow">It only points. It never writes, fixes or grades. <a href="#rows">Every row as a list</a></p>
+        <p className="vow">It lights only what it can prove and hands the rest back to you. It never writes, fixes or grades. <a href="#rows">Every row as a list</a></p>
       </section>
 
       <section id="rows" className="fold" key={run}>
         {result && (
           <>
-            <h2 className="paint">{read ? <>{count}. {sum.found} found. {sum.toTick > 0 && `${sum.toTick} to tick yourself.`}</> : result.message}</h2>
-            {result.savedAt && sample && <p className="soft">Saved from a real run on {when(result.savedAt)}. No call to Claude is made for a sample. {SAMPLES[sample].note}</p>}
+            <h2 className="paint">{read ? `${said3.missing}${said3.kind && ` ${said3.kind}`}. ${said3.rest}` : result.message}</h2>
+            {result.savedAt && sample && <p className="soft"><b>Saved example.</b> Saved from a real run on {when(result.savedAt)}. No call to Claude is made for a sample. {SAMPLES[sample].note}</p>}
             {result.seconds != null && !result.savedAt && <p className="soft">Read live in {result.seconds} seconds.</p>}
             {missing.length > 0 && (
               <details open>
@@ -771,7 +787,7 @@ export default function Page() {
         )}
         <details>
           <summary>How the light decides</summary>
-          <p className="soft">A row is lit only when its quote is found word for word in your text. That check is plain code. It means the line is there, not that it is good. Limits you can count, like words or sources, are counted in code. A video, a link or a judgement becomes a box you tick yourself.</p>
+          <p className="soft">Claude lists what the instructions ask for and proposes a line from your work for each. A row is lit only when that line is found word for word in your text. That check is plain code. What cannot be proved that way is not guessed. It is handed back to you with the reason. It means the line is there, not that it is good. Limits you can count, like words or sources, are counted in code. A video, a link or a judgement becomes a box you tick yourself.</p>
         </details>
       </section>
     </main>

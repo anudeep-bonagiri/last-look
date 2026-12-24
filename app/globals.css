@@ -116,8 +116,8 @@ h1 .ln { display: block; }
 .go:disabled { background: none; color: var(--dim); box-shadow: inset 0 0 0 2px var(--dim); }
 .go:active:not(:disabled) { transform: scale(.97); }
 .plain { text-decoration: underline; text-underline-offset: 4px; }
-.vow { grid-row: 6; position: relative; z-index: 4; padding: 0 16px 2px; font-size: 12.5px; color: var(--dim); cursor: auto; }
-.vow a { display: inline-block; color: var(--ink); white-space: nowrap; padding: 11px 0; }
+.vow { grid-row: 6; position: relative; z-index: 4; padding: 8px 16px 10px; font-size: 12.5px; line-height: 1.45; color: var(--dim); cursor: auto; }
+.vow a { display: inline-block; color: var(--ink); white-space: nowrap; padding: 11px 0; margin: -11px 0; }
 
 /* Paste your own: the two seas become the two boxes, in place. */
 textarea { display: block; width: 100%; height: 100%; resize: none; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 0; user-select: text; -webkit-user-select: text; }
