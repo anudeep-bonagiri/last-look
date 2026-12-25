@@ -14,6 +14,7 @@ import real from '../accuracy/real/summary.json';
 const MAX_CHARS = 20000;
 const MISSING = ['not_found', 'over', 'under'];
 const FOUND = ['covered', 'ok'];
+const DOUBT = [...MISSING, 'again']; // again: a line was found, and the second reader is not convinced
 const SAMPLES = {
   hackathon: { instructions: HACKATHON_RULES, work: DRAFT_WRITEUP, note: HACKATHON_RULES_NOTE, tag: 'draft write-up (saved run)', asked: 'the rules (section 1 only)' },
   assignment: { instructions: ASSIGNMENT, work: ESSAY, note: ASSIGNMENT_NOTE, tag: 'sample essay' },
@@ -37,6 +38,7 @@ const said = (r) =>
     : r.status === 'ok' ? 'inside the limit'
       : r.status === 'over' ? 'over the limit'
         : r.status === 'under' ? 'too few'
+          : r.status === 'again' ? 'look again'
           : r.status === 'tick' ? `only you can tell: ${WHY[r.kind] || 'tick it yourself'}` : 'not found';
 
 // The lamp steps through everything missing first, then the rest. It opens on
@@ -47,7 +49,8 @@ function autoOrder(steps) {
   const missing = idx.filter((n) => MISSING.includes(steps[n].status))
     .sort((a, b) => (steps[a].status === 'over') - (steps[b].status === 'over'));
   const ticks = idx.filter((n) => steps[n].status === 'tick');
-  return [...missing, ...found, ...ticks, steps.length];
+  const again = idx.filter((n) => steps[n].status === 'again');
+  return [...missing, ...again, ...found, ...ticks, steps.length];
 }
 
 // Where in the work the card for a row with no line goes, so it never covers the
@@ -92,15 +95,15 @@ const first = saved[FIRST];
 // The whole result as one sentence: "3 missing (all musts). 7 found. 3 only you can tell."
 // or "No musts missing. 1 should left out. 1 found. 9 only you can tell."
 function tally(sum) {
-  const { mustsMissing: m, shouldsMissing: s } = sum;
+  const { mustsMissing: m, shouldsMissing: s, again = 0 } = sum;
   const n = m + s;
   const kind = !s ? (n === 1 ? 'a must' : 'all musts')
     : !m ? (n === 1 ? 'a should' : 'all shoulds')
       : `${m} ${m === 1 ? 'must' : 'musts'}, ${s} ${s === 1 ? 'should' : 'shoulds'}`;
-  const rest = `${sum.found} found.${sum.toTick ? ` ${sum.toTick} only you can tell.` : ''}`;
+  const rest = `${again ? `${again} to look at again. ` : ''}${sum.found} found.${sum.toTick ? ` ${sum.toTick} only you can tell.` : ''}`;
   // Only shoulds left out: say first that no must is missing.
   if (n && !m) return { missing: 'No musts missing', kind: '', rest: `${s} ${s === 1 ? 'should' : 'shoulds'} left out. ${rest}` };
-  return { missing: n ? `${n} missing` : 'Nothing missing', kind: n ? `(${kind})` : '', rest };
+  return { missing: n ? `${n} missing` : again ? 'Look again' : 'Nothing missing', kind: n ? `(${kind})` : '', rest };
 }
 
 export default function Page() {
@@ -161,7 +164,8 @@ export default function Page() {
   const isTicked = (r) => !!ticked[r.id];
   const right = busy ? 'turn'
     : !row ? 'none'
-      : row.work ? 'mark'
+      : row.status === 'again' ? 'hollow'
+        : row.work ? 'mark'
         : row.status === 'not_found' ? (swept ? 'hollow' : 'sweep')
           : row.status === 'tick' ? (isTicked(row) ? 'lit' : 'blink')
             : row.status === 'ok' ? 'lit' : 'hollow';
@@ -170,6 +174,7 @@ export default function Page() {
   const sum = result?.summary;
   const read = result?.claude === 'connected';
   const missing = result?.rows.filter((r) => MISSING.includes(r.status)) || [];
+  const again = result?.rows.filter((r) => r.status === 'again') || [];
   const toTick = result?.rows.filter((r) => r.status === 'tick') || [];
   const done = (result?.rows.filter((r) => FOUND.includes(r.status)) || [])
     .sort((a, b) => fresh.includes(b.id) - fresh.includes(a.id));
@@ -178,17 +183,17 @@ export default function Page() {
   const said3 = sum ? tally(sum) : null;
   const gone = sum ? sum.mustsMissing + sum.shouldsMissing : 0;
   const slot = slate ? placeOf(row, work) : 0;
-  const shut = !busy && (!light || !steps.length || (fan && !missing.length && !untick));
+  const shut = !busy && (!light || !steps.length || (fan && !missing.length && !again.length && !untick));
   const mood = shut && fan ? 'shut' : right === 'mark' ? 'smile' : right === 'hollow' ? 'flat' : 'rest';
 
   const spansL = useMemo(() => (
-    fan ? steps.filter((r) => FOUND.includes(r.status) || MISSING.includes(r.status) || ticked[r.id])
-      .map((r) => ({ ...r.instruction, cls: MISSING.includes(r.status) ? 'q miss' : 'q on' }))
+    fan ? steps.filter((r) => FOUND.includes(r.status) || DOUBT.includes(r.status) || ticked[r.id])
+      .map((r) => ({ ...r.instruction, cls: DOUBT.includes(r.status) ? 'q miss' : 'q on' }))
       : row ? [{ ...row.instruction, cls: 'q' }] : []
   ), [fan, steps, row, ticked]);
   const spansR = useMemo(() => (
-    fan ? steps.flatMap((r) => [r.work, ...(r.items || [])]).filter(Boolean).map((w) => ({ ...w, cls: 'q on' }))
-      : row?.work ? [{ ...row.work, cls: 'q' }]
+    fan ? steps.filter((r) => r.status !== 'again').flatMap((r) => [r.work, ...(r.items || [])]).filter(Boolean).map((w) => ({ ...w, cls: 'q on' }))
+      : row?.work ? [{ ...row.work, cls: row.status === 'again' ? 'q on' : 'q' }]
         : (row?.items || []).map((w) => ({ ...w, cls: 'q on' }))
   ), [fan, steps, row]);
   const none = useMemo(() => [], []);
@@ -410,10 +415,10 @@ export default function Page() {
       };
       for (const r of steps) {
         const lit = FOUND.includes(r.status) || ticked[r.id];
-        const miss = MISSING.includes(r.status);
+        const miss = DOUBT.includes(r.status);
         if (!lit && !miss) continue;
         add('l', L, slideL.current, r.instruction, miss);
-        for (const w of [r.work, ...(r.items || [])]) if (w) add('r', R, slideR.current, w, false);
+        if (r.status !== 'again') for (const w of [r.work, ...(r.items || [])]) if (w) add('r', R, slideR.current, w, false);
       }
       for (const side of ['l', 'r']) {
         const mine = rays.filter((r) => r.side === side);
@@ -551,7 +556,7 @@ export default function Page() {
   // ---- the check ---------------------------------------------------------
 
   function land(data, before, own) {
-    const was = (before?.rows || []).filter((r) => MISSING.includes(r.status));
+    const was = (before?.rows || []).filter((r) => DOUBT.includes(r.status));
     const now = data.rows.filter((r) => FOUND.includes(r.status) && was.some((w) => overlaps(w.instruction, r.instruction))).map((r) => r.id);
     const st = steppable(data);
     sweptIds.current = new Set();
@@ -703,6 +708,18 @@ export default function Page() {
                           <>
                             <b className="big">Not found</b>
                             <p>{row.requirement.replace(/\.$/, '')}. {row.must ? 'This is a must.' : 'This is a should.'}</p>
+                          </>
+                        )}
+                        {row.status === 'again' && (
+                          <>
+                            <b className="big">Look again</b>
+                            <p>{row.requirement.replace(/\.$/, '')}.</p>
+                            <p><b>Second reader:</b> {row.second}</p>
+                            {(row.work || row.closest) && <p><b>{row.work ? 'The line I found:' : 'Closest line:'}</b> <q>{short((row.work || row.closest).text, 160)}</q></p>}
+                          </>
+                        )}
+                        {['not_found', 'again'].includes(row.status) && (
+                          <>
                             {live && <form onSubmit={(e) => { e.preventDefault(); if (canCheck) check(); }}>
                               <label htmlFor="line">Add your own line, then press Check</label>
                               <input id="line" value={line} maxLength={600} autoComplete="off" spellCheck="false"
@@ -767,7 +784,7 @@ export default function Page() {
                     : (
                       <p>
                         <b className="paint">{read
-                          ? <><span>{steps.length} {steps.length === 1 ? 'thing' : 'things'} asked.</span> <span className="gone">{gone ? `${gone} missing.` : 'Nothing missing.'}</span></>
+                          ? <><span>{steps.length} {steps.length === 1 ? 'thing' : 'things'} asked.</span> <span className="gone">{gone ? `${gone} missing.` : !again.length && 'Nothing missing.'}</span>{again.length > 0 && <> <span>Look again at {again.length}.</span></>}</>
                           : 'The check could not run'}</b>
                         {fan ? read && <span className="num">{gone > 0 && !sum.mustsMissing ? `${said3.missing}. ` : said3.kind && `${said3.kind} `}{said3.rest}{sample && ' Saved example.'}</span>
                           : !slate && <span className="num"><b>{row.requirement.replace(/\.$/, '')}</b>: {said(row)}.</span>}
@@ -800,6 +817,21 @@ export default function Page() {
                       <div className="head"><b>{r.requirement}</b><span>{r.must ? 'must' : 'should'}, {said(r)}</span></div>
                       <Asked r={r} />
                       {r.items?.length > 0 && <Each r={r} />}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {again.length > 0 && (
+              <details open>
+                <summary>Look again ({again.length})</summary>
+                <p className="soft">A second reader was asked, &quot;Did I miss anything?&quot; It does not agree with the row, so both are here.</p>
+                <ul className="waiting">
+                  {again.map((r) => (
+                    <li key={r.id}>
+                      <div className="head"><b>{r.requirement}</b><span>{r.second}</span></div>
+                      <Asked r={r} />
+                      {r.work ? <button type="button" className="quote mine" disabled={!light} onClick={() => show(r)}><q>{r.work.text}</q></button> : <Closest r={r} />}
                     </li>
                   ))}
                 </ul>
@@ -861,7 +893,7 @@ export default function Page() {
         </details>
         <details>
           <summary>How the light decides</summary>
-          <p className="soft">Claude lists what the instructions ask for and proposes a line from your work for each. A row is lit only when that line is found word for word in your text. That check is plain code. What cannot be proved that way is not guessed. It is handed back to you with the reason. It means the line is there, not that it is good. Words, paragraphs and a source list are counted in code. When the instructions ask for a number of things, like five measurements, Claude points at each one, and code looks up every quote and counts them. A video, a picture or a judgement becomes a box you tick yourself, with the line that comes closest.</p>
+          <p className="soft">Claude lists what the instructions ask for and proposes a line from your work for each. A row is lit only when that line is found word for word in your text. That check is plain code. A second reader gets the plain question, &quot;Did I miss anything?&quot; When it doubts a row, the row says &quot;Look again&quot; and shows both sides. It cannot change a count, and what it says is dropped when it cannot quote the instructions. What cannot be proved is not guessed. It is handed back to you with the reason. It means the line is there, not that it is good. Words, paragraphs and a source list are counted in code. When the instructions ask for a number of things, like five measurements, Claude points at each one, and code looks up every quote and counts them. A video, a picture or a judgement becomes a box you tick yourself, with the line that comes closest.</p>
         </details>
         <p className="back"><button type="button" className="go" onClick={() => { window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); if (live) pasteOwn(); else trySample(sample === 'hackathon' ? 'assignment' : 'hackathon'); }}>{live ? 'Check your own work' : sample === 'hackathon' ? 'Try a class assignment' : 'Try it on this hackathon'}</button></p>
       </section>
