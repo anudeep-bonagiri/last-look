@@ -145,3 +145,11 @@ test('an answer in the wrong shape is asked for once more, not twice', async () 
   await assert.rejects(askClaude({ key: 'x', instructions: 'a', work: 'b', fetchFn: never.fetchFn }), (e) => e.code === 'shape');
   assert.equal(never.calls(), 2);
 });
+
+test('a link asked for in the same sentence does not touch the other rows', () => {
+  const instructions = 'README.md (setup instructions, tech stack, demo link).';
+  const row = (requirement, work_quote) => ({ requirement, must: true, kind: 'text', instruction_quote: instructions, work_quote });
+  const rows = buildRows({ instructions, work: 'Run npm install.\nBuilt with Postgres.\nThe demo is online.', modelRows: [row('Gives the setup instructions', 'Run npm install.'), row('Gives the demo link', 'The demo is online.')] });
+  const by = (r) => rows.find((x) => x.requirement === r).status;
+  assert.deepEqual([by('Gives the setup instructions'), by('Gives the demo link')], ['covered', 'tick']);
+});
