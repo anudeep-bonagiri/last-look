@@ -12,6 +12,8 @@ Live: https://anudeepb.tech/hackathon/dev-winter
 
 This file describes only what runs today.
 
+![Chatbot answers that showed the real line: 7 of 58. Last Look: 160 of 160. The chatbot finds a little more, 28 gaps to our 26](docs/media/ours-vs-theirs.png)
+
 ## What runs today
 
 - One screen with two boxes: the instructions on the left, your work on the right. Check sends both to Claude twice at the same time: once for the rows, once for a second reader.
