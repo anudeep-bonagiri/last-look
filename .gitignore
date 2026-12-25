@@ -32,3 +32,5 @@ docs/look.json
 docs/steps.json
 docs/inspo/
 docs/style.json
+# the published briefs used in the accuracy test, as copied from their pages, and the full answers. Not ours to publish.
+accuracy/real/pages/

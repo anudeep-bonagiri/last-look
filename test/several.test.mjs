@@ -82,6 +82,7 @@ test('sources of error and quotes in the body are not the source list', () => {
 test('a title, headings and the source list are not paragraphs', () => {
   const work = 'My Town\n\nThe river came first.\n\nWhat it cost\n\nThe mill closed.\n\nWorks Cited\n\nSmith, J. The river.\n\nLee, K. The town.';
   assert.equal(countBodyParagraphs(work), 2);
+  assert.equal(countBodyParagraphs(work.replace('My Town', 'Is My Town Worth It?')), 2);
   assert.equal(countRows('Write at least three paragraphs.', work)[0].status, 'under');
 });
 
@@ -120,4 +121,10 @@ test('the three new fields come through only when they have the right shape', ()
   const parse = (r) => parseRows({ content: [{ type: 'text', text: JSON.stringify({ rows: [r] }) }] })[0];
   assert.deepEqual(parse({ ...row, needed: 3, items: ['a', 4], closest_quote: null }), { ...row, needed: 3, items: ['a'], closest_quote: null });
   assert.deepEqual(parse({ ...row, needed: 'x', items: 'y', closest_quote: 7 }), row);
+});
+
+test('a work that is only an abstract is counted as that abstract, without its title', () => {
+  const [row] = countRows('The abstract should be no longer than 8 words.', 'Shade and the Bus Stop\n\nPeople wait in the sun at most stops in town.');
+  assert.deepEqual([row.status, row.count], ['over', 10]);
+  assert.equal(countRows('The abstract should be no longer than 8 words.', 'One paragraph is here.\n\nAnd another one is here.')[0].status, 'tick');
 });
