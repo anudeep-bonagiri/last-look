@@ -68,7 +68,8 @@ export function quotesIn(line) {
   return got.flatMap((q) => q.split(/\.\.\.|\u2026/)).map((q) => q.replace(/\*+/g, '').trim().replace(/[.,;:!?]+$/, '')).filter((q) => q.length >= MIN_QUOTE_CHARS);
 }
 
-if (process.argv[2] === 'run') await run();
+const direct = process.argv[1]?.endsWith('chatbot.mjs');
+if (direct && process.argv[2] === 'run') await run();
 
 // Puts the marks of both readers and the quote check together. pages/reader1.json and pages/reader2.json hold the marks as they came.
 function score() {
@@ -120,4 +121,4 @@ function score() {
   console.log({ lastLook }, a, b);
   for (const bot of Object.values(bots)) { console.log(bot.model, 'not named:', bot.gaps.filter((g) => !g.named).map((g) => `${g.brief}: ${g.what}`).join('; ')); console.log('wrong:', bot.claims.filter((c) => c.marks.includes('there')).map((c) => `${c.brief} ${c.work}: ${c.what} [${c.marks}]`).join('; ')); }
 }
-if (process.argv[2] === 'score') score();
+if (direct && process.argv[2] === 'score') score();
