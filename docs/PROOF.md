@@ -123,3 +123,36 @@ run 3: 6.6 s, model claude-sonnet-5-6, 9 rows. primary area row: covered
 typed line: "Primary area: Education & Learning Innovation."
 row covered in 3 of 3 live runs
 ```
+
+## 2026-12-24 20:17 PASS command: `node spike/demo-line.mjs 3`
+Commit: 05868cd
+Exit 0 in 21 s
+```
+run 1: 6.9 s, model claude-sonnet-5-6, 10 rows. primary area row: covered
+    rule quote: "They should focus on one primary area or combine multiple fields where appropriate."
+    work quote found by code: "Primary area: Education & Learning Innovation."
+run 2: 7.3 s, model claude-sonnet-5-6, 10 rows. primary area row: covered
+    rule quote: "They should focus on one primary area or combine multiple fields where appropriate."
+    work quote found by code: "Primary area: Education & Learning Innovation."
+run 3: 7.2 s, model claude-sonnet-5-6, 10 rows. primary area row: covered
+    rule quote: "They should focus on one primary area or combine multiple fields where appropriate."
+    work quote found by code: "Primary area: Education & Learning Innovation."
+typed line: "Primary area: Education & Learning Innovation."
+row covered in 3 of 3 live runs
+```
+
+## 2026-12-24 20:17 PASS command: `node spike/short-counts.mjs 3`
+Commit: 05868cd
+Exit 0 in 11 s
+```
+run 1: 3.9 s, 3 missing
+    Cites at least 2 sources: found 1 of 2: "Smith, Plant Biology, 2020."
+    Table or list of at least 5 measurements: found 4 of 5: "day 1, 2 cm", "Day 3, 4 cm", "Day 5, 7 cm", "Day 7, 9 cm"
+run 2: 3.8 s, 3 missing
+    Cites at least 2 sources: found 1 of 2: "Smith, Plant Biology, 2020."
+    Table or list of at least 5 measurements: found 4 of 5: "day 1, 2 cm", "Day 3, 4 cm", "Day 5, 7 cm", "Day 7, 9 cm"
+run 3: 3.6 s, 3 missing
+    Cites at least 2 sources: found 1 of 2: "Smith, Plant Biology, 2020."
+    Table or list of at least 5 measurements: found 4 of 5: "day 1, 2 cm", "Day 3, 4 cm", "Day 5, 7 cm", "Day 7, 9 cm"
+both short counts called missing in 3 of 3 live runs
+```
