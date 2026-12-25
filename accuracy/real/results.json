@@ -1,0 +1,697 @@
+{
+ "at": "2026-12-25T02:11:15.591Z",
+ "calls": 32,
+ "briefs": 15,
+ "gaps": 39,
+ "caught": 34,
+ "handedBack": 2,
+ "missed": 3,
+ "short": 8,
+ "shortCaught": 8,
+ "calledMissingInComplete": 4,
+ "rowsInComplete": 363,
+ "falseMissing": 3,
+ "trulyAbsent": 1,
+ "falseInGapRuns": 2,
+ "results": [
+  {
+   "id": "uwm",
+   "name": "Research symposium abstract",
+   "who": "University of Wisconsin-Milwaukee",
+   "url": "https://uwm.edu/undergraduate-research/symposium/symposium-abstract-guidelines/",
+   "chars": 2341,
+   "sha256": "7541c864e9970ed67e4ddb17e5a318b0cf3d3be571dc689dfb484dac4918d645",
+   "seconds": [
+    19.4,
+    21.1
+   ],
+   "gaps": [
+    {
+     "what": "the mentor's department",
+     "ask": "email address, and department",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the conclusion",
+     "ask": "Interpret your results",
+     "short": false,
+     "say": "missing",
+     "whenThere": "not listed"
+    }
+   ],
+   "complete": {
+    "rows": 38,
+    "found": 17,
+    "handedBack": 20,
+    "missing": [
+     {
+      "requirement": "Words: 288. Limit: no more than 30.",
+      "ask": "It should be clear, concise and no more than 30 words.",
+      "really": "there"
+     }
+    ]
+   },
+   "others": [
+    {
+     "requirement": "Says how results affect larger issues",
+     "ask": "How do your results impact larger issues?",
+     "really": "absent"
+    },
+    {
+     "requirement": "Words: 287. Limit: no more than 30.",
+     "ask": "It should be clear, concise and no more than 30 words.",
+     "really": "there"
+    }
+   ]
+  },
+  {
+   "id": "uvawise",
+   "name": "Graduate discussion post",
+   "who": "University of Virginia's College at Wise",
+   "url": "https://uvawise.libguides.com/c.php?g=1338336&p=11023456",
+   "chars": 639,
+   "sha256": "6186e553f35fb61eb0e668ec063055237fdd1ca3281843df205929646716c936",
+   "seconds": [
+    8.5,
+    7.7
+   ],
+   "gaps": [
+    {
+     "what": "the second of two in-text citations",
+     "ask": "at least two in-text citations",
+     "short": true,
+     "say": "missing",
+     "count": "1 of 2",
+     "whenThere": "found"
+    },
+    {
+     "what": "the honor pledge",
+     "ask": "The UVA Wise honor pledge should be included",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 15,
+    "found": 11,
+    "handedBack": 4,
+    "missing": []
+   },
+   "others": []
+  },
+  {
+   "id": "lumen",
+   "name": "Social psychology study proposal",
+   "who": "Lumen Learning, on LibreTexts",
+   "url": "https://socialsci.libretexts.org/Courses/Lumen_Learning/Book%3A_Introduction_to_Psychology_(Lumen)/03%3A_Resources-_Course_Assignments/3.12%3A_Assignment-_Social_Psychology",
+   "chars": 2735,
+   "sha256": "d4d0242c4093aa44fd2b4ad45f5136e5720404f7c7505a2963e5e3665bdf8146",
+   "seconds": [
+    15.7,
+    18.2
+   ],
+   "gaps": [
+    {
+     "what": "the second of two journal articles",
+     "ask": "at least TWO peer-reviewed journal articles",
+     "short": true,
+     "say": "missing",
+     "count": "1 of 2",
+     "whenThere": "found"
+    },
+    {
+     "what": "how bias is controlled",
+     "ask": "How will you control against bias?",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the statistical analysis",
+     "ask": "What kind of statistical analysis will you need to do?",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 29,
+    "found": 22,
+    "handedBack": 7,
+    "missing": []
+   },
+   "others": []
+  },
+  {
+   "id": "lcs",
+   "name": "School lab report",
+   "who": "Lawrence County Schools Virtual Academy",
+   "url": "https://resources.finalsite.net/images/v1731526180/lcschoolsorg/tgorxyfl1dhypklyuqcd/VirtualAcademyLabReportFormat.pdf",
+   "chars": 6378,
+   "sha256": "175ac2baca73cd8826dbad4063de497ef040d8a00ecb96943358336b01e54b3c",
+   "seconds": [
+    25.5,
+    19.1
+   ],
+   "gaps": [
+    {
+     "what": "the dependent variable",
+     "ask": "Dependent variable (DV)",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the sources of error",
+     "ask": "Identify possible sources of error.",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "how the findings could be used",
+     "ask": "you should explain applications of the experiment",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 46,
+    "found": 35,
+    "handedBack": 10,
+    "missing": [
+     {
+      "requirement": "Explains significant observations from the lab",
+      "ask": "as well as any significant observations that\nyou made during the lab.",
+      "really": "absent"
+     }
+    ]
+   },
+   "others": [
+    {
+     "requirement": "Explains significant observations from the lab",
+     "ask": "as well as any significant observations that\nyou made during the lab.",
+     "really": "absent"
+    },
+    {
+     "requirement": "Estimates how much errors affected the results",
+     "ask": "State these possible sources of error and analyze or estimate how much they may...",
+     "really": "absent"
+    },
+    {
+     "requirement": "Links results to background research",
+     "ask": "This is often where your\nresults are linked to your background research.",
+     "really": "absent"
+    }
+   ]
+  },
+  {
+   "id": "nisod",
+   "name": "Student essay contest",
+   "who": "NISOD and CCCSE",
+   "url": "https://www.nisod.org/membership/student-essay-contest/",
+   "chars": 614,
+   "sha256": "b242d9c18094c7dcb400671149f3266de5556a7b3095821cfa6470e96735dc8a",
+   "seconds": [
+    8.7,
+    8.9
+   ],
+   "gaps": [
+    {
+     "what": "how the encouragement helped reach the goal",
+     "ask": "describe how that encouragement helped you reach your goal",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 18,
+    "found": 5,
+    "handedBack": 13,
+    "missing": []
+   },
+   "others": []
+  },
+  {
+   "id": "occc",
+   "name": "Evaluation essay",
+   "who": "Oklahoma City Community College",
+   "url": "https://libguides.occc.edu/comp1/essay3",
+   "chars": 1533,
+   "sha256": "787eb857aefad70a2f37cd573e388d07c0b4d2d75ec1e9643547ef669c4f3304",
+   "seconds": [
+    13.1,
+    13.5
+   ],
+   "gaps": [
+    {
+     "what": "the quote from the third source",
+     "ask": "Quotes from at least three sources",
+     "short": true,
+     "say": "missing",
+     "count": "2 of 3",
+     "whenThere": "found"
+    },
+    {
+     "what": "the third source in the list",
+     "ask": "A minimum of three scholarly and/or college-level research sources",
+     "short": true,
+     "say": "missing",
+     "count": "2 of 3",
+     "whenThere": "found"
+    },
+    {
+     "what": "the sixth paragraph",
+     "ask": "six paragraphs minimum",
+     "short": true,
+     "say": "missing",
+     "count": "Paragraphs: 5. Needs at least 6.",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 19,
+    "found": 13,
+    "handedBack": 6,
+    "missing": []
+   },
+   "others": [
+    {
+     "requirement": "Sources: 2. Needs at least 3.",
+     "ask": "- A Works Cited page with a minimum of three sources used in the...",
+     "really": "absent"
+    }
+   ]
+  },
+  {
+   "id": "iit",
+   "name": "Software project memo and readme",
+   "who": "Illinois Institute of Technology, CS 445",
+   "url": "http://www.cs.iit.edu/~virgil/cs445/mail.spring2020/project/project-deliverables.html",
+   "chars": 1598,
+   "sha256": "72212091287e5937e3d5389de3ca66a829d1554504f8afca5c4ee2695fef2fff",
+   "seconds": [
+    12.7,
+    12.6
+   ],
+   "gaps": [
+    {
+     "what": "the known bugs",
+     "ask": "Known bugs",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the cyclomatic complexity",
+     "ask": "Cyclomatic complexity for your code.",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the hours spent on the submission",
+     "ask": "The number of hours you spent preparing your submission.",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 27,
+    "found": 19,
+    "handedBack": 7,
+    "missing": [
+     {
+      "requirement": "Includes a README file",
+      "ask": "The README file is mandatory.",
+      "really": "there"
+     }
+    ]
+   },
+   "others": [
+    {
+     "requirement": "Includes a README file",
+     "ask": "The README file is mandatory.",
+     "really": "there"
+    }
+   ]
+  },
+  {
+   "id": "cs50",
+   "name": "Python final project readme",
+   "who": "Harvard CS50P",
+   "url": "https://cs50.harvard.edu/python/project/",
+   "chars": 1416,
+   "sha256": "b3c328a419bd053c1c5302fb8e1ffdc8292109a04077e6c8124a79d7b053a49b",
+   "seconds": [
+    8.6,
+    9.6
+   ],
+   "gaps": [
+    {
+     "what": "the address of the video",
+     "ask": "the URL of your video",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "why the design was chosen",
+     "ask": "if you debated certain design choices, explaining why you made them",
+     "short": false,
+     "say": "handed back",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 13,
+    "found": 6,
+    "handedBack": 7,
+    "missing": []
+   },
+   "others": []
+  },
+  {
+   "id": "initia",
+   "name": "Hackathon submission files",
+   "who": "Initia",
+   "url": "https://docs.initia.xyz/hackathon/submission-requirements",
+   "chars": 2514,
+   "sha256": "fd907209d4b542cf30495cc43a572ff41b016e1c5ccfbfe5ae8ae5c065ef2474",
+   "seconds": [
+    20.8,
+    21.8
+   ],
+   "gaps": [
+    {
+     "what": "the third of 3 to 4 steps",
+     "ask": "Provide 3-4 clear steps",
+     "short": true,
+     "say": "missing",
+     "count": "2 of 3",
+     "whenThere": "found"
+    },
+    {
+     "what": "the video address",
+     "ask": "demo_video_url | Public Loom or YouTube URL",
+     "short": false,
+     "say": "handed back",
+     "whenThere": "found"
+    },
+    {
+     "what": "who it is for",
+     "ask": "who it is for",
+     "short": false,
+     "say": "found",
+     "quote": "Tidepool is a small game where players raise sea creatures on the chain and trade them.",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 33,
+    "found": 25,
+    "handedBack": 8,
+    "missing": []
+   },
+   "others": [
+    {
+     "requirement": "JSON gives a public Loom or YouTube demo URL",
+     "ask": "| demo_video_url | Public Loom or YouTube URL for a 1 to 3 minute...",
+     "really": "absent"
+    },
+    {
+     "requirement": "Steps say how to run the frontend",
+     "ask": "for a judge to run your frontend",
+     "really": "absent"
+    }
+   ]
+  },
+  {
+   "id": "amd",
+   "name": "Hackathon, track 1 entry",
+   "who": "AMD AI DevMaster Hackathon",
+   "url": "https://github.com/AMD-DEV-CONTEST/Radeon-hackathon-2026-07/blob/main/README.md",
+   "chars": 772,
+   "sha256": "0b000995d4f5a01f3803c89114b723e4ee041aae8db52d89730fdb036944fa79",
+   "seconds": [
+    13.5,
+    13.8
+   ],
+   "gaps": [
+    {
+     "what": "the target users",
+     "ask": "Target users & application scenarios",
+     "short": false,
+     "say": "found",
+     "quote": "Small museums film their tours but rarely add captions or picture descriptions, because doing it by hand takes about six hours for each hour of film.",
+     "whenThere": "found"
+    },
+    {
+     "what": "how it was adapted for Radeon",
+     "ask": "Adaptation description for AMD Radeon GPU / ROCm",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the dependency list",
+     "ask": "environment configuration, startup guide and dependency list",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 24,
+    "found": 12,
+    "handedBack": 12,
+    "missing": []
+   },
+   "others": []
+  },
+  {
+   "id": "womenai",
+   "name": "Hackathon readme list",
+   "who": "Women in AI Club, AI Innovation Hackathon",
+   "url": "https://womeninairclub.github.io/women-in-ai-research-club/assets/docs/AI_Innovation_Hackathon_2026_Submission_Format.pdf",
+   "chars": 375,
+   "sha256": "d31aaa084335cd2ea54f896fbaaa2679a911ae689543f4a47af37e367b3da140",
+   "seconds": [
+    8,
+    9.4
+   ],
+   "gaps": [
+    {
+     "what": "the dataset information",
+     "ask": "Dataset information",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the limitations",
+     "ask": "Limitations",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the future scope",
+     "ask": "Future scope",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 18,
+    "found": 17,
+    "handedBack": 0,
+    "missing": []
+   },
+   "others": []
+  },
+  {
+   "id": "hackindia",
+   "name": "Hackathon final submission",
+   "who": "HackIndia, Conversation AI Hackathon",
+   "url": "https://hackindia.org/2026/conversation-ai-hackathon-2026",
+   "chars": 570,
+   "sha256": "95f7863acc45c321b40418a4007d0de775736f36730e1dad526ec3d1678cf50f",
+   "seconds": [
+    10.2,
+    16.5
+   ],
+   "gaps": [
+    {
+     "what": "the license of the repo",
+     "ask": "an open-source or commercial-compatible license",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the known limitations",
+     "ask": "any known limitations",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the license terms of outside models",
+     "ask": "including licensing terms",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 17,
+    "found": 11,
+    "handedBack": 6,
+    "missing": []
+   },
+   "others": []
+  },
+  {
+   "id": "space",
+   "name": "Space Apps project page",
+   "who": "NASA Space Apps Challenge",
+   "url": "https://www.spaceappschallenge.org/resources/project-submission-guide/",
+   "chars": 3661,
+   "sha256": "102acfc98c7eb9a8482ae573c2e4d9a342e38390385ad9b555fa09274ea2b077",
+   "seconds": [
+    17.5,
+    15.5
+   ],
+   "gaps": [
+    {
+     "what": "the NASA data used",
+     "ask": "Provide specific details about what NASA data and resources you used.",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "why it is important",
+     "ask": "Why is it important?",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "the tools and languages used",
+     "ask": "What tools, coding languages, hardware, or software did you use",
+     "short": false,
+     "say": "found",
+     "quote": "We used a chatbot to fix errors in our Python code and to shorten the text on the page.",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 31,
+    "found": 24,
+    "handedBack": 6,
+    "missing": [
+     {
+      "requirement": "Lists text used",
+      "ask": "Resources should include any code, text, and images",
+      "really": "there"
+     }
+    ]
+   },
+   "others": [
+    {
+     "requirement": "Uses at least one NASA data or resource",
+     "ask": "To be eligible for a Global Award, you must use at least one NASA...",
+     "really": "absent"
+    }
+   ]
+  },
+  {
+   "id": "ucla",
+   "name": "C++ project report",
+   "who": "UCLA, CS 31",
+   "url": "http://web.cs.ucla.edu/classes/winter05/cs31/hw/hwReqs.html",
+   "chars": 979,
+   "sha256": "5386d0af06563c72ec62c051109d5878fbe34a4af8977be7e0e177681e55edb6",
+   "seconds": [
+    13.6,
+    14.3
+   ],
+   "gaps": [
+    {
+     "what": "the fourth of 4 test runs",
+     "ask": "Input for at least 4 test runs.",
+     "short": true,
+     "say": "missing",
+     "count": "3 of 4",
+     "whenThere": "found"
+    },
+    {
+     "what": "the known bugs",
+     "ask": "list of known bugs in your solution",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    },
+    {
+     "what": "how to quit",
+     "ask": "Specify all sentinels and how to quit.",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 28,
+    "found": 26,
+    "handedBack": 2,
+    "missing": []
+   },
+   "others": []
+  },
+  {
+   "id": "byu",
+   "name": "End of semester reflection",
+   "who": "Brigham Young University, Reflective Writing",
+   "url": "https://reflectivewriting.byu.edu/prompts/",
+   "chars": 233,
+   "sha256": "dca36e2d0cec46d9a3cec6b4aff7a6851be236b392a14d5a6ced112c46d0b521",
+   "seconds": [
+    4.2,
+    4.6
+   ],
+   "gaps": [
+    {
+     "what": "the second of two principles",
+     "ask": "Describe two principles",
+     "short": true,
+     "say": "missing",
+     "count": "1 of 2",
+     "whenThere": "found"
+    },
+    {
+     "what": "how it applies to personal life",
+     "ask": "your personal life",
+     "short": false,
+     "say": "missing",
+     "whenThere": "found"
+    }
+   ],
+   "complete": {
+    "rows": 7,
+    "found": 6,
+    "handedBack": 1,
+    "missing": []
+   },
+   "others": []
+  }
+ ]
+}

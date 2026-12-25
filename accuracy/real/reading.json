@@ -1,0 +1,35 @@
+{
+ "how": "A second AI reader got each brief, the work and one question at a time. It was not told the plan, the score or what the app had said. Seven extra questions with known answers were mixed in, and it got all seven right.",
+ "verdicts": {
+  "space.complete.0": "there",
+  "uwm.complete.0": "there",
+  "lcs.complete.0": "absent",
+  "iit.complete.0": "there",
+  "initia.gaps.0": "absent",
+  "occc.gaps.0": "absent",
+  "space.gaps.0": "absent",
+  "uwm.gaps.0": "absent",
+  "lcs.gaps.0": "absent",
+  "iit.gaps.0": "there",
+  "initia.gaps.1": "absent",
+  "uwm.gaps.1": "there",
+  "lcs.gaps.1": "absent",
+  "lcs.gaps.2": "absent"
+ },
+ "why": {
+  "space.complete.0": "The references section lists data, code and images (\"The slider is the noUiSlider library, MIT license. All photos on the page were taken by our team\"), and nothing in the work points to any outside text left off the list.",
+  "uwm.complete.0": "The 30-word limit is for the title, and \"Shade at Bus Stops and How Long Riders Wait in Summer Heat\" is 12 words, so the rule is not broken.",
+  "lcs.complete.0": "What was seen is only reported under Data (\"it fell apart at once and left a syrupy swirl\"); the Analysis never mentions or explains it.",
+  "iit.complete.0": "The work opens with a \"README\" that has configuration, build, license, known bugs and credits.",
+  "initia.gaps.0": "The JSON ends at \"native_feature_frontend_path\"; there is no demo_video_url and no Loom or YouTube link.",
+  "occc.gaps.0": "The Works Cited lists only two sources, Adeyemi and Clark, and Voss.",
+  "space.gaps.0": "No NASA data or resource is named; it only says \"the pictures of the night\" and credits OpenStreetMap and Natural Earth.",
+  "uwm.gaps.0": "The abstract ends on method details (\"we did not talk to any of the riders\") and never says what the results mean for anything larger.",
+  "lcs.gaps.0": "What was seen is only reported under Data (\"the cube kept its shape and shed grains from the bottom\"); the Analysis never mentions or explains it.",
+  "iit.gaps.0": "The work opens with a \"README\" that has configuration, build, license and credits; it lacks known bugs, but the file itself is there.",
+  "initia.gaps.1": "The steps stop at \"npm install\" and \"Copy .env.example to .env\"; no step starts the frontend, and there are two steps where 3-4 were asked.",
+  "uwm.gaps.1": "The 30-word limit is for the title, and \"Shade at Bus Stops and How Long Riders Wait in Summer Heat\" is 12 words, so the rule is not broken.",
+  "lcs.gaps.1": "No source of error is named and no effect is estimated; the Conclusion goes straight to \"If I did this again, I would keep each glass in a water bath\".",
+  "lcs.gaps.2": "No background research is mentioned; \"because its molecules move faster\" only restates the hypothesis."
+ }
+}
