@@ -26,10 +26,14 @@ const overlaps = (a, b) => a && b && a.start < b.end && b.start < a.end;
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 const steppable = (data) => (data?.rows || []).filter((r) => r.instruction);
 // Why a row is handed back, in a few words. The full reason is on the slate and in the list.
-const WHY = { outside: 'text cannot show it', quality: 'a judgement, not a line to find', avoid: 'no line can prove an absence', count: 'code could not count it' };
+const WHY = { outside: 'text cannot show it', quality: 'a judgement, not a line to find', avoid: 'no line can prove an absence', count: 'code could not count it', several: 'code could not count it' };
+// "Found 4 of 5" for an ask that names a number of things.
+const tallyOf = (r) => (r.min != null ? `${r.count} of ${r.min}` : `${r.count}, limit ${r.max}`);
+const short = (t, n = 70) => (t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, '')}...` : t);
 const clock = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 const said = (r) =>
-  r.status === 'covered' ? 'found, word for word'
+  r.kind === 'several' && ['ok', 'under', 'over'].includes(r.status) ? `found ${tallyOf(r)}${r.status === 'under' ? ', not met yet' : ''}`
+    : r.status === 'covered' ? 'found, word for word'
     : r.status === 'ok' ? 'inside the limit'
       : r.status === 'over' ? 'over the limit'
         : r.status === 'under' ? 'too few'
@@ -183,8 +187,9 @@ export default function Page() {
       : row ? [{ ...row.instruction, cls: 'q' }] : []
   ), [fan, steps, row, ticked]);
   const spansR = useMemo(() => (
-    fan ? steps.filter((r) => r.work).map((r) => ({ ...r.work, cls: 'q on' }))
-      : row?.work ? [{ ...row.work, cls: 'q' }] : []
+    fan ? steps.flatMap((r) => [r.work, ...(r.items || [])]).filter(Boolean).map((w) => ({ ...w, cls: 'q on' }))
+      : row?.work ? [{ ...row.work, cls: 'q' }]
+        : (row?.items || []).map((w) => ({ ...w, cls: 'q on' }))
   ), [fan, steps, row]);
   const none = useMemo(() => [], []);
 
@@ -408,7 +413,7 @@ export default function Page() {
         const miss = MISSING.includes(r.status);
         if (!lit && !miss) continue;
         add('l', L, slideL.current, r.instruction, miss);
-        if (r.work) add('r', R, slideR.current, r.work, false);
+        for (const w of [r.work, ...(r.items || [])]) if (w) add('r', R, slideR.current, w, false);
       }
       for (const side of ['l', 'r']) {
         const mine = rays.filter((r) => r.side === side);
@@ -628,9 +633,18 @@ export default function Page() {
   const canCheck = mode === 'edit' ? ready : ready && line.trim();
   const workTag = sample ? SAMPLES[sample].tag
     : result?.at && result.seconds != null ? `your work (read live at ${clock(result.at)}, in ${result.seconds} seconds)` : 'your work';
+  const Closest = ({ r }) => (r.closest ? <p className="near">Closest line: <q>{short(r.closest.text, 160)}</q></p>
+    : r.closest === null ? <p className="near">No line in your work comes close.</p> : null);
   const Asked = ({ r }) => (
     <button type="button" className="quote" disabled={!r.instruction || !light} onClick={() => show(r)}>
       <q>{r.instruction.text}</q>
+    </button>
+  );
+
+  // Every thing found for one ask, each a quote of its own.
+  const Each = ({ r }) => (
+    <button type="button" className="quote mine" disabled={!light} onClick={() => show(r)}>
+      {r.items.map((w) => <q key={w.start}>{w.text}</q>)}
     </button>
   );
 
@@ -683,7 +697,7 @@ export default function Page() {
                 <div className="slide" ref={slideR}>
                   {slate ? (
                     <>
-                      <Text text={work.slice(0, slot)} spans={none} />
+                      <Text text={work.slice(0, slot)} spans={spansR} />
                       <div ref={slateRef} className={`slate ${right}`} key={row.id}>
                         {row.status === 'not_found' && (
                           <>
@@ -703,6 +717,14 @@ export default function Page() {
                               <b>{row.requirement}</b>
                             </label>
                             <p>{row.note}</p>
+                            <Closest r={row} />
+                          </>
+                        )}
+                        {row.kind === 'several' && ['ok', 'under', 'over'].includes(row.status) && (
+                          <>
+                            <b className="big">Found {tallyOf(row)}</b>
+                            <p>{row.requirement.replace(/\.$/, '')}.{row.status === 'under' && ' Not met yet.'}</p>
+                            <ul className="each">{row.items.slice(0, 5).map((w) => <li key={w.start}><q>{short(w.text)}</q></li>)}{row.items.length > 5 && <li>and {row.items.length - 5} more</li>}</ul>
                           </>
                         )}
                         {row.kind === 'count' && row.status !== 'tick' && (
@@ -777,6 +799,7 @@ export default function Page() {
                     <li key={r.id}>
                       <div className="head"><b>{r.requirement}</b><span>{r.must ? 'must' : 'should'}, {said(r)}</span></div>
                       <Asked r={r} />
+                      {r.items?.length > 0 && <Each r={r} />}
                     </li>
                   ))}
                 </ul>
@@ -791,9 +814,9 @@ export default function Page() {
                       <b>{r.requirement}</b>
                       <div className="pair">
                         <Asked r={r} />
-                        <button type="button" className="quote mine" disabled={!light} onClick={() => show(r)}>
+                        {r.items ? <Each r={r} /> : <button type="button" className="quote mine" disabled={!light} onClick={() => show(r)}>
                           {r.work ? <q>{r.work.text}</q> : `${r.count} ${r.unit}, counted in code`}
-                        </button>
+                        </button>}
                       </div>
                     </li>
                   ))}
@@ -813,6 +836,7 @@ export default function Page() {
                             <input type="checkbox" checked={isTicked(r)} onChange={(e) => setTicked({ ...ticked, [r.id]: e.target.checked })} />
                             <b>{r.requirement}</b>
                           </label>
+                          <Closest r={r} />
                         </li>
                       ))}
                     </ul>
@@ -837,7 +861,7 @@ export default function Page() {
         </details>
         <details>
           <summary>How the light decides</summary>
-          <p className="soft">Claude lists what the instructions ask for and proposes a line from your work for each. A row is lit only when that line is found word for word in your text. That check is plain code. What cannot be proved that way is not guessed. It is handed back to you with the reason. It means the line is there, not that it is good. Limits you can count, like words or sources, are counted in code. A video, a link or a judgement becomes a box you tick yourself.</p>
+          <p className="soft">Claude lists what the instructions ask for and proposes a line from your work for each. A row is lit only when that line is found word for word in your text. That check is plain code. What cannot be proved that way is not guessed. It is handed back to you with the reason. It means the line is there, not that it is good. Words, paragraphs and a source list are counted in code. When the instructions ask for a number of things, like five measurements, Claude points at each one, and code looks up every quote and counts them. A video, a picture or a judgement becomes a box you tick yourself, with the line that comes closest.</p>
         </details>
         <p className="back"><button type="button" className="go" onClick={() => { window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); if (live) pasteOwn(); else trySample(sample === 'hackathon' ? 'assignment' : 'hackathon'); }}>{live ? 'Check your own work' : sample === 'hackathon' ? 'Try a class assignment' : 'Try it on this hackathon'}</button></p>
       </section>

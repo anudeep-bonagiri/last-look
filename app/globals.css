@@ -67,6 +67,11 @@ a { color: inherit; text-underline-offset: 4px; }
 .slate p { font-size: 14px; line-height: 1.35; margin-top: 3px; }
 .slate .big { display: block; font-size: 26px; }
 .slate.lit, .scene:not([data-blink="off"]) .slate.blink { background: var(--light); color: var(--paper); border-color: var(--light); }
+.slate .near, .ticks .near { opacity: .85; }
+.each { list-style: none; margin: 6px 0 0; padding: 0; font-size: 14px; line-height: 1.35; }
+.each li + li { margin-top: 3px; }
+.quote.mine q + q { display: block; margin-top: 4px; }
+.ticks .near { color: var(--dim); padding: 0 0 8px 26px; }
 .slate form { margin-top: 6px; }
 .slate form label { display: block; font-size: 13px; font-weight: 700; }
 .slate input:not([type]) { width: 100%; margin-top: 0; padding: 6px 2px 5px; font: inherit; font-size: 16px; color: var(--ink); background: none; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; caret-color: var(--light); }
