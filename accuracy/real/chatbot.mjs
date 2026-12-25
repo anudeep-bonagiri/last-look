@@ -69,3 +69,55 @@ export function quotesIn(line) {
 }
 
 if (process.argv[2] === 'run') await run();
+
+// Puts the marks of both readers and the quote check together. pages/reader1.json and pages/reader2.json hold the marks as they came.
+function score() {
+  const { calls, failed, answers, at } = load('pages/chatbot-answers.json');
+  const one = load('pages/reader1.json');
+  const two = load('pages/reader2.json');
+  const ours = load('results.json');
+  const uses = load('pages/quotes-read.json', {}); // reader 2: how each quote that is in neither text was used
+  const bots = Object.fromEntries(Object.entries(MODELS).map(([who, model]) => {
+    const gaps = [];
+    const claims = [];
+    const said = { there: [0, 0], missing: [0, 0] }; // [statements, of those with a real quote]
+    const notInText = [];
+    for (const b of BRIEFS) {
+      const brief = page(b.id);
+      for (const g of b.gaps) {
+        const marks = [one[b.id][`${who}1`].gaps[g.id], two.gaps[b.id][`${who}1`][g.id]];
+        gaps.push({ brief: b.id, what: g.what, short: g.short === true, marks, named: marks.includes('named') });
+      }
+      for (const [n, v, work] of [['1', 'gaps', withGaps(b.work)], ['2', 'complete', complete(b.work)]]) {
+        const text = answers[`${who}.${b.id}.${v}`].text;
+        one[b.id][`${who}${n}`].missing.forEach((m, i) => {
+          const marks = [m.verdict, two.claims[`${b.id}.${who}${n}.${i}`]];
+          claims.push({ brief: b.id, work: v, what: m.what, marks, wrong: marks.every((x) => x === 'there') });
+        });
+        for (const line of text.split('\n')) for (const q of quotesIn(line)) if (!findQuote(work, q) && !findQuote(brief, q)) notInText.push(`${b.id}, ${v}: ${q.slice(0, 120)}`);
+        if (v === 'complete') continue;
+        for (const s of one[b.id][`${who}1`].statements) {
+          const line = text.split('\n').find((l) => l.includes(s.line));
+          if (!line) throw new Error(`${b.id} ${who}: the answer does not hold "${s.line}"`);
+          said[s.says][0] += 1;
+          if (quotesIn(line).some((q) => findQuote(work, q) || findQuote(brief, q))) said[s.says][1] += 1;
+        }
+      }
+    }
+    const wrong = (v) => claims.filter((c) => c.work === v && c.wrong).length;
+    const use = (u, change) => notInText.filter((_, i) => uses[`${who}.${i}`]?.use === u && (!change || uses[`${who}.${i}`].change === change)).length;
+    return [who, { model, gapsNamed: gaps.filter((g) => g.named).length, shortNamed: gaps.filter((g) => g.short && g.named).length, falseMissingInGapRuns: wrong('gaps'), falseMissing: wrong('complete'),
+      statements: said.there[0] + said.missing[0], withRealQuote: said.there[1] + said.missing[1], said, quotesInNeither: notInText.length, ofThose: { offeredAsNewWording: use('offered'), slightlyChanged: use('presented', 'small'), madeUp: use('presented', 'altered'), other: use('other') },
+      readersDisagree: gaps.filter((g) => g.marks[0] !== g.marks[1]).length + claims.filter((c) => c.marks[0] !== c.marks[1]).length, gaps, claims, notInText }];
+  }));
+  const rows = load('pages/answers.json').runs;
+  const told = BRIEFS.flatMap((b) => rows[`${b.id}.gaps`].rows).filter((r) => ['covered', 'ok', 'not_found', 'under', 'over'].includes(r.status));
+  const lastLook = { gapsNamed: ours.caught, shortNamed: ours.shortCaught, falseMissingInGapRuns: ours.falseInGapRuns, falseMissing: ours.falseMissing, statements: told.length, withRealQuote: told.filter((r) => r.instruction || r.work).length };
+  const out = { at, calls, failed: failed.length, gaps: ours.gaps, lastLook, chatbots: Object.values(bots) };
+  save('chatbot.json', out);
+  const { gaps: _, claims: c1, notInText: n1, ...a } = bots.A;
+  const { gaps: __, claims: c2, notInText: n2, ...b } = bots.B;
+  console.log({ lastLook }, a, b);
+  for (const bot of Object.values(bots)) { console.log(bot.model, 'not named:', bot.gaps.filter((g) => !g.named).map((g) => `${g.brief}: ${g.what}`).join('; ')); console.log('wrong:', bot.claims.filter((c) => c.marks.includes('there')).map((c) => `${c.brief} ${c.work}: ${c.what} [${c.marks}]`).join('; ')); }
+}
+if (process.argv[2] === 'score') score();

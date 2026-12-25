@@ -43,6 +43,20 @@ A fourth thing called missing in complete work really was missing. A separate AI
 
 Two things changed after that run and are not in its numbers: a title limit is no longer counted over the whole text, and a broken answer is asked for once more.
 
+**Against just asking a chatbot.** Both chatbots found more gaps than Last Look. On December 24, 2026, two of them got the same 15 briefs and the same work, with one plain question: "Here are the instructions and my work. Did I miss anything?" One try each, 60 calls.
+
+| | Last Look | `claude-sonnet-5-6` | `gemini-3.8-flash` |
+|---|---|---|---|
+| Gaps named, of 39 | 34 | 38 | 38 |
+| Counts that fall short, of 8 | 8 | 8 | 8 |
+| Wrongly called missing, complete work | 3 | 0 | 0 |
+| Wrongly called missing, work with gaps | 2 | 0 | 1 |
+| Statements with a real quote | 244 of 244 | 12 of 64 | 11 of 57 |
+
+`claude-sonnet-5-6` is the model Last Look uses. The last line is true of Last Look by design: a row with no quote is dropped. Neither chatbot made up a quote. So a chatbot is the better way to hear what is missing, and Last Look is the way to see, line by line, what is covered and where.
+
+[The plan](accuracy/real/CHATBOT_PLAN.md) was committed before the first call. Two AI readers scored the answers without knowing which chatbot wrote them, and where they disagreed the chatbot got the point. No person scored it. Last Look's numbers are from its earlier run and stricter rules. Every mark is in [`chatbot.json`](accuracy/real/chatbot.json).
+
 **On 10 made-up assignments.** `npm run accuracy` runs each one once with one required thing removed and once complete. On December 24, 2026 it caught 10 of 10 removed things and wrongly called 1 other thing missing in the complete work, the same as on December 23 before the counting was added. The pairs are in `accuracy/pairs.mjs` and every answer is in `accuracy/results.json`.
 
 ## Where Claude is used

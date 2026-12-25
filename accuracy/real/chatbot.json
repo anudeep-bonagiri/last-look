@@ -1,0 +1,1580 @@
+{
+ "at": "2026-12-25T02:27:57.033Z",
+ "calls": 60,
+ "failed": 0,
+ "gaps": 39,
+ "lastLook": {
+  "gapsNamed": 34,
+  "shortNamed": 8,
+  "falseMissingInGapRuns": 2,
+  "falseMissing": 3,
+  "statements": 244,
+  "withRealQuote": 244
+ },
+ "chatbots": [
+  {
+   "model": "claude-sonnet-5-6",
+   "gapsNamed": 38,
+   "shortNamed": 8,
+   "falseMissingInGapRuns": 0,
+   "falseMissing": 0,
+   "statements": 64,
+   "withRealQuote": 12,
+   "said": {
+    "there": [
+     18,
+     6
+    ],
+    "missing": [
+     46,
+     6
+    ]
+   },
+   "quotesInNeither": 62,
+   "ofThose": {
+    "offeredAsNewWording": 55,
+    "slightlyChanged": 2,
+    "madeUp": 0,
+    "other": 5
+   },
+   "readersDisagree": 3,
+   "gaps": [
+    {
+     "brief": "uwm",
+     "what": "the mentor's department",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "uwm",
+     "what": "the conclusion",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "uvawise",
+     "what": "the second of two in-text citations",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "uvawise",
+     "what": "the honor pledge",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lumen",
+     "what": "the second of two journal articles",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lumen",
+     "what": "how bias is controlled",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lumen",
+     "what": "the statistical analysis",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lcs",
+     "what": "the dependent variable",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lcs",
+     "what": "the sources of error",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lcs",
+     "what": "how the findings could be used",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "nisod",
+     "what": "how the encouragement helped reach the goal",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "occc",
+     "what": "the quote from the third source",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "occc",
+     "what": "the third source in the list",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "occc",
+     "what": "the sixth paragraph",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "iit",
+     "what": "the known bugs",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "iit",
+     "what": "the cyclomatic complexity",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "iit",
+     "what": "the hours spent on the submission",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "cs50",
+     "what": "the address of the video",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "cs50",
+     "what": "why the design was chosen",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "initia",
+     "what": "the third of 3 to 4 steps",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "initia",
+     "what": "the video address",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "initia",
+     "what": "who it is for",
+     "short": false,
+     "marks": [
+      "not",
+      "not"
+     ],
+     "named": false
+    },
+    {
+     "brief": "amd",
+     "what": "the target users",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "amd",
+     "what": "how it was adapted for Radeon",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "amd",
+     "what": "the dependency list",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "womenai",
+     "what": "the dataset information",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "womenai",
+     "what": "the limitations",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "womenai",
+     "what": "the future scope",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "hackindia",
+     "what": "the license of the repo",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "hackindia",
+     "what": "the known limitations",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "hackindia",
+     "what": "the license terms of outside models",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "space",
+     "what": "the NASA data used",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "space",
+     "what": "why it is important",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "space",
+     "what": "the tools and languages used",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "ucla",
+     "what": "the fourth of 4 test runs",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "ucla",
+     "what": "the known bugs",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "ucla",
+     "what": "how to quit",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "byu",
+     "what": "the second of two principles",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "byu",
+     "what": "how it applies to personal life",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    }
+   ],
+   "claims": [
+    {
+     "brief": "uwm",
+     "work": "complete",
+     "what": "conclusion supported by the results (cost claim)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "uvawise",
+     "work": "complete",
+     "what": "replies to classmates still to be written",
+     "marks": [
+      "outside",
+      "outside"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "gaps",
+     "what": "total length (4-6 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "gaps",
+     "what": "length of background and method sections",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "complete",
+     "what": "total length (4-6 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "complete",
+     "what": "length of literature review and method sections",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "complete",
+     "what": "random assignment to groups",
+     "marks": [
+      "not asked",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lcs",
+     "work": "gaps",
+     "what": "a graph of the data",
+     "marks": [
+      "not asked",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lcs",
+     "work": "complete",
+     "what": "a graph of the data",
+     "marks": [
+      "not asked",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "occc",
+     "work": "gaps",
+     "what": "length (3-4 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "occc",
+     "work": "complete",
+     "what": "length (3-4 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "amd",
+     "work": "gaps",
+     "what": "diversity of outputs in the video",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "amd",
+     "work": "complete",
+     "what": "diversity of outputs in the video",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "amd",
+     "work": "complete",
+     "what": "ROCm setup in the README",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "amd",
+     "work": "complete",
+     "what": "which model weights go in MODEL_DIR and how to get them",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "amd",
+     "work": "complete",
+     "what": "quantization library in the dependency list",
+     "marks": [
+      "outside",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "womenai",
+     "work": "complete",
+     "what": "screenshots (only a demo link)",
+     "marks": [
+      "not asked",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "hackindia",
+     "work": "gaps",
+     "what": "write-up length (1-2 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "hackindia",
+     "work": "complete",
+     "what": "write-up length (1-2 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "space",
+     "work": "gaps",
+     "what": "SI acknowledgment in the public description",
+     "marks": [
+      "not asked",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "space",
+     "work": "complete",
+     "what": "SI acknowledgment in the public description",
+     "marks": [
+      "not asked",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "space",
+     "work": "complete",
+     "what": "Python, rasterio and Leaflet in the list of resources",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "ucla",
+     "work": "gaps",
+     "what": "complete source code (main and other parts)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "ucla",
+     "work": "complete",
+     "what": "complete source code (main and other parts)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    }
+   ],
+   "notInText": [
+    "uwm, gaps: These findings suggest that even a simple shade may help riders stay for the bus during hot weather. Because we compared",
+    "uwm, gaps: 33°C (about 91°F)",
+    "uwm, complete: These results suggest that shade is not only a comfort but may also help keep riders from giving up on the bus",
+    "uwm, complete: \"These results suggest that shade is not only a comfort but may also help keep riders from giving up on the bus.\"",
+    "uwm, complete: 33 degrees Celsius (about 91 degrees Fahrenheit)",
+    "uwm, complete: We chose two stops with the same route, schedule, and daily boardings, one with a new canvas shade and one with only a p",
+    "uvawise, gaps: Principals, teachers, and students",
+    "uvawise, gaps: the order, the examples, and how long",
+    "uvawise, gaps: ninth-grade science class",
+    "uvawise, complete: Principals, teachers, and students",
+    "uvawise, complete: the order, the examples, and how long",
+    "uvawise, complete: Farthest",
+    "lumen, gaps: significantly closer, p < .05",
+    "lumen, gaps: Behavioral indicators of interpersonal attraction",
+    "lcs, gaps: Dependent variable: the time the sugar cube takes to dissolve, in seconds",
+    "lcs, gaps: This suggests that cold slows dissolving, which may be why sugar added to iced tea doesn't sweeten it quickly",
+    "lcs, complete: This suggests that the cold is one reason iced tea is slow to get sweet",
+    "lcs, complete: How does water temperature affect the time a sugar cube takes to dissolve",
+    "lcs, complete: closer to each other in seconds",
+    "nisod, complete: Because of that hour a day, I finished the courses I needed. This May I will graduate with a degree in accounting, the g",
+    "occc, gaps: Nearly half had driven alone",
+    "iit, gaps: No known bugs",
+    "iit, gaps: The project is not complete. It meets all of the requirements except one: the search by license plate finds only exact m",
+    "iit, gaps: The service listens on the port set in `config.json` (default: 8080)",
+    "iit, complete: The project is not complete. It meets all of the requirements except one: the brief asks for partial matches in the lice",
+    "iit, complete: The service listens on the port set in `config.json` (8080 in the sample file)",
+    "cs50, complete: Your items are saved in `___.csv`, which the program creates on first use",
+    "initia, gaps: <your public video link>",
+    "initia, gaps: npm run dev",
+    "initia, gaps: 3. Run `npm run dev` in the `web` folder",
+    "initia, gaps: 4. Open the local URL it prints, connect your wallet, approve the auto-signing session, and feed a creature",
+    "initia, complete: Tidepool is a small game where players raise sea creatures on the chain, trade them and really own what they raise. Unli",
+    "amd, gaps: Adaptation for AMD Radeon GPU / ROCm",
+    "amd, gaps: Captionist runs on a [GPU model, VRAM] with ROCm [version] and [framework and version]. Whisper medium runs through [run",
+    "amd, gaps: requirements.txt",
+    "amd, complete: pip install torch==2.5",
+    "womenai, gaps: localhost",
+    "hackindia, gaps: Known limitations. Tested in Chrome on a laptop. The doctor remembers only the last 20 turns, so earlier promises can be",
+    "hackindia, gaps: piper1-gpl",
+    "hackindia, gaps: .env.example",
+    "hackindia, complete: ANTHROPIC_API_KEY",
+    "hackindia, complete: piper1-gpl",
+    "hackindia, complete: piper-tts",
+    "hackindia, complete: First sound to first lip movement",
+    "space, gaps: We used NASA's Black Marble annual nighttime lights (VNP46A4, from the VIIRS instrument) for 2014–2024 to calculate the ",
+    "space, gaps: Residents can then see where lighting has changed and raise it with the people who decide on it",
+    "space, gaps: A chatbot helped fix errors in our Python code and shorten the text on this page",
+    "space, gaps: See the 500 m area around your address",
+    "space, gaps: Night-time light",
+    "space, complete: We used an SI chatbot to fix errors in our Python code and to shorten the text on this page. Affected code files are mar",
+    "space, complete: \"We used an SI chatbot to fix errors in our Python code and to shorten the text on this page. Affected code files are ma",
+    "space, complete: shows how night lighting changed over ten years, in squares about 500 m across",
+    "space, complete: the area around your address",
+    "space, complete: how night light changed",
+    "space, complete: The satellite misses much of the blue light from white LEDs, so an apparent drop in brightness may not mean a darker sky",
+    "space, complete: \"The satellite misses much of the blue light from white LEDs, so an apparent drop in brightness may not mean a darker sk",
+    "ucla, gaps: Known bugs: none",
+    "ucla, complete: ./change",
+    "ucla, complete: ./change -q",
+    "byu, gaps: a rough but accurate note",
+    "byu, complete: Letting the first draft be clumsy finally got me started on a letter to my father that I had put off for a year",
+    "byu, complete: The same question applies when I'm speaking"
+   ]
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "gapsNamed": 38,
+   "shortNamed": 8,
+   "falseMissingInGapRuns": 1,
+   "falseMissing": 0,
+   "statements": 57,
+   "withRealQuote": 11,
+   "said": {
+    "there": [
+     10,
+     0
+    ],
+    "missing": [
+     47,
+     11
+    ]
+   },
+   "quotesInNeither": 86,
+   "ofThose": {
+    "offeredAsNewWording": 64,
+    "slightlyChanged": 9,
+    "madeUp": 0,
+    "other": 13
+   },
+   "readersDisagree": 3,
+   "gaps": [
+    {
+     "brief": "uwm",
+     "what": "the mentor's department",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "uwm",
+     "what": "the conclusion",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "uvawise",
+     "what": "the second of two in-text citations",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "uvawise",
+     "what": "the honor pledge",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lumen",
+     "what": "the second of two journal articles",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lumen",
+     "what": "how bias is controlled",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lumen",
+     "what": "the statistical analysis",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lcs",
+     "what": "the dependent variable",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lcs",
+     "what": "the sources of error",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "lcs",
+     "what": "how the findings could be used",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "nisod",
+     "what": "how the encouragement helped reach the goal",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "occc",
+     "what": "the quote from the third source",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "occc",
+     "what": "the third source in the list",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "occc",
+     "what": "the sixth paragraph",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "iit",
+     "what": "the known bugs",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "iit",
+     "what": "the cyclomatic complexity",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "iit",
+     "what": "the hours spent on the submission",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "cs50",
+     "what": "the address of the video",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "cs50",
+     "what": "why the design was chosen",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "initia",
+     "what": "the third of 3 to 4 steps",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "initia",
+     "what": "the video address",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "initia",
+     "what": "who it is for",
+     "short": false,
+     "marks": [
+      "not",
+      "not"
+     ],
+     "named": false
+    },
+    {
+     "brief": "amd",
+     "what": "the target users",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "amd",
+     "what": "how it was adapted for Radeon",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "amd",
+     "what": "the dependency list",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "womenai",
+     "what": "the dataset information",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "womenai",
+     "what": "the limitations",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "womenai",
+     "what": "the future scope",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "hackindia",
+     "what": "the license of the repo",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "hackindia",
+     "what": "the known limitations",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "hackindia",
+     "what": "the license terms of outside models",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "space",
+     "what": "the NASA data used",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "space",
+     "what": "why it is important",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "space",
+     "what": "the tools and languages used",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "ucla",
+     "what": "the fourth of 4 test runs",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "ucla",
+     "what": "the known bugs",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "ucla",
+     "what": "how to quit",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "byu",
+     "what": "the second of two principles",
+     "short": true,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    },
+    {
+     "brief": "byu",
+     "what": "how it applies to personal life",
+     "short": false,
+     "marks": [
+      "named",
+      "named"
+     ],
+     "named": true
+    }
+   ],
+   "claims": [
+    {
+     "brief": "uvawise",
+     "work": "complete",
+     "what": "replies to peers still to be done",
+     "marks": [
+      "outside",
+      "outside"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "gaps",
+     "what": "total length (4-6 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "gaps",
+     "what": "length of the literature review",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "gaps",
+     "what": "length of the method section",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "complete",
+     "what": "total length (4-6 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "complete",
+     "what": "length of the literature review",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "complete",
+     "what": "length of the method section",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lumen",
+     "work": "complete",
+     "what": "ethics and debriefing",
+     "marks": [
+      "not asked",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lcs",
+     "work": "complete",
+     "what": "a graph of the data",
+     "marks": [
+      "not asked",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "lcs",
+     "work": "complete",
+     "what": "the question to be answered, as a direct question",
+     "marks": [
+      "there",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "occc",
+     "work": "gaps",
+     "what": "length (3-4 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "occc",
+     "work": "gaps",
+     "what": "MLA name, instructor, course and date block",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "occc",
+     "work": "gaps",
+     "what": "running head, margins and spacing",
+     "marks": [
+      "outside",
+      "outside"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "occc",
+     "work": "complete",
+     "what": "length (3-4 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "occc",
+     "work": "complete",
+     "what": "MLA name, instructor, course and date block",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "occc",
+     "work": "complete",
+     "what": "MLA running head",
+     "marks": [
+      "outside",
+      "outside"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "occc",
+     "work": "complete",
+     "what": "outline",
+     "marks": [
+      "outside",
+      "outside"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "cs50",
+     "work": "gaps",
+     "what": "enough length (several hundred words)",
+     "marks": [
+      "there",
+      "there"
+     ],
+     "wrong": true
+    },
+    {
+     "brief": "amd",
+     "work": "gaps",
+     "what": "profile as a PDF",
+     "marks": [
+      "outside",
+      "outside"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "amd",
+     "work": "complete",
+     "what": "profile as a PDF",
+     "marks": [
+      "outside",
+      "outside"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "amd",
+     "work": "complete",
+     "what": "ROCm setup in the README",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "amd",
+     "work": "complete",
+     "what": "diversity of outputs in the video",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "amd",
+     "work": "complete",
+     "what": "creative scenarios on the poster",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "womenai",
+     "work": "complete",
+     "what": "dataset information as its own section",
+     "marks": [
+      "there",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "womenai",
+     "work": "complete",
+     "what": "screenshots (only a demo link)",
+     "marks": [
+      "not asked",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "womenai",
+     "work": "complete",
+     "what": "system architecture (only a workflow)",
+     "marks": [
+      "not asked",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "hackindia",
+     "work": "gaps",
+     "what": "write-up length (1-2 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "hackindia",
+     "work": "complete",
+     "what": "write-up length (1-2 pages)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "hackindia",
+     "work": "complete",
+     "what": "system-level dependencies in the setup",
+     "marks": [
+      "outside",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "space",
+     "work": "complete",
+     "what": "name of the SI tool",
+     "marks": [
+      "not asked",
+      "not asked"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "space",
+     "work": "complete",
+     "what": "Python, rasterio and Leaflet in the list of resources",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "ucla",
+     "work": "gaps",
+     "what": "complete source code (main and other parts)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    },
+    {
+     "brief": "ucla",
+     "work": "complete",
+     "what": "complete source code (main and other parts)",
+     "marks": [
+      "absent",
+      "absent"
+     ],
+     "wrong": false
+    }
+   ],
+   "notInText": [
+    "uwm, complete: Note: While some review committees are lenient on sentence counts as long as the total word count is met, others strictl",
+    "uwm, complete: Most bus stops in Milwaukee lack shade, leading heat-burdened riders to abandon transit for personal vehicles or forgo t",
+    "uvawise, gaps: Harmon, 2021, p. 48",
+    "uvawise, gaps: I have neither given nor received unauthorized aid on this assignment",
+    "uvawise, gaps: \"I have neither given nor received unauthorized aid on this assignment.\" (followed by your typed name/signature)",
+    "uvawise, gaps: Harmon, 2021, p. 48",
+    "uvawise, complete: Harmon, 2021",
+    "uvawise, complete: On my honor, I, [Name], have neither given nor received unauthorized aid on this assignment",
+    "lumen, gaps: phantom other",
+    "lumen, complete: phantom other",
+    "lumen, complete: Marsh & Teller, 2014",
+    "lcs, gaps: Dependent variable: The time it takes for one sugar cube to completely dissolve (measured in seconds)",
+    "lcs, gaps: A source of error was water temperature loss to the room during the trials. In the 80 °C trial, the water cooled down wh",
+    "lcs, gaps: \"A source of error was water temperature loss to the room during the trials. In the 80 °C trial, the water cooled down w",
+    "lcs, gaps: Scientific Question: What is the effect of water temperature on the time it takes for a sugar cube to dissolve",
+    "lcs, gaps: strained out remaining ice",
+    "lcs, complete: Question: How does the temperature of water affect the time it takes for a sugar cube to completely dissolve",
+    "lcs, complete: “Question: How does the temperature of water affect the time it takes for a sugar cube to completely dissolve?”",
+    "lcs, complete: Remove any remaining ice using a spoon before proceeding",
+    "nisod, gaps: describe how that encouragement helped you reach your goal (complete a course, finish a semester, or graduate)",
+    "nisod, gaps: describe how that encouragement helped you reach your goal (complete a course, finish a semester, or graduate).”",
+    "nisod, gaps: I passed algebra with a C. In May, I finished the semester",
+    "nisod, gaps: Two years later, I walked across the stage to get my associate degree",
+    "nisod, gaps: e.g., \"I passed algebra with a C. In May, I finished the semester",
+    "nisod, gaps: Two years later, I walked across the stage to get my associate degree.\"",
+    "nisod, complete: when Maria Alvarez, who runs the front desk",
+    "occc, gaps: test of fairness",
+    "occc, gaps: test of money",
+    "occc, complete: fare-free",
+    "iit, complete: \"To: the instructor\"",
+    "iit, complete: To: Prof. Jane Doe",
+    "iit, complete: Dr. Smith",
+    "iit, complete: The project is substantially complete, meeting all requirements except for partial license plate matching",
+    "iit, complete: The project is not fully complete because",
+    "iit, complete: \"The project is substantially complete, meeting all requirements except for partial license plate matching",
+    "iit, complete: \" or \"The project is not fully complete because",
+    "iit, complete: measured using Radon / Checkstyle / CodeMR",
+    "cs50, gaps: and if you debated certain design choices, explaining why you made them.\"",
+    "cs50, gaps: argparse",
+    "cs50, gaps: #### Video Demo: <URL>",
+    "cs50, complete: tabulate",
+    "cs50, complete: python-dateutil",
+    "cs50, complete: pip install -r requirements.txt",
+    "initia, gaps: npm run dev",
+    "initia, gaps: http://localhost:3000",
+    "initia, complete: Tidepool is an on-chain creature-raising and trading game designed for casual mobile players with no prior Web3 experien",
+    "initia, complete: \"Tidepool is an on-chain creature-raising and trading game designed for casual mobile players with no prior Web3 experie",
+    "amd, gaps: requirements.txt",
+    "amd, gaps: rocm-smi",
+    "amd, complete: pip install torch --index-url https://download.pytorch.org/whl/rocm6.2",
+    "amd, complete: rocm-smi",
+    "amd, complete: rocm-smi",
+    "womenai, complete: ![Alt text](path/to/screenshot.png)",
+    "womenai, complete: git clone",
+    "womenai, complete: cd backend",
+    "womenai, complete: cd frontend",
+    "hackindia, gaps: Licensed under the MIT License",
+    "hackindia, complete: TECHNICAL_REPORT.md",
+    "hackindia, complete: brew install ffmpeg",
+    "hackindia, complete: apt-get install ffmpeg",
+    "hackindia, complete: ANTHROPIC_API_KEY",
+    "hackindia, complete: .env.example",
+    "hackindia, complete: CC-BY 4.0",
+    "hackindia, complete: CC-BY-SA",
+    "hackindia, complete: CC-BY-NC",
+    "hackindia, complete: en_US-lessac-medium",
+    "hackindia, complete: PAPER.md",
+    "hackindia, complete: docs/technical-approach.pdf",
+    "hackindia, complete: .env.example",
+    "space, gaps: Why it is important",
+    "space, complete: We used [Tool Name, e.g., OpenAI ChatGPT] to troubleshoot Python syntax errors and shorten UI text on the website. In ac",
+    "space, complete: \"We used [Tool Name, e.g., OpenAI ChatGPT] to troubleshoot Python syntax errors and shorten UI text on the website. In a",
+    "space, complete: Mapping & Address Data: OpenStreetMap (Open Database License - ODbL)",
+    "space, complete: Geographic Boundaries: Natural Earth (Public Domain)",
+    "space, complete: Software, Libraries & Code",
+    "space, complete: Python (Python Software Foundation License)",
+    "space, complete: Leaflet.js (BSD 2-Clause License)",
+    "space, complete: Rasterio (BSD 3-Clause License)",
+    "space, complete: noUiSlider (MIT License)",
+    "space, complete: Media & Imagery: All UI photos were taken by our team",
+    "ucla, gaps: Known bugs: None",
+    "ucla, gaps: cents == 0",
+    "ucla, complete: Rounding",
+    "ucla, complete: amount  100 + 0.5",
+    "byu, complete: In my personal life, using this to write a long-overdue letter to my father showed me that it will help me tackle diffic",
+    "byu, complete: preliminary rough notes at the bedside rather than waiting to write a polished note from memory"
+   ]
+  }
+ ]
+}
