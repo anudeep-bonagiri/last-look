@@ -2,12 +2,13 @@ import Link from 'next/link';
 import res from '../../accuracy/results.json';
 import real from '../../accuracy/real/results.json';
 import chat from '../../accuracy/real/chatbot.json';
+import again from '../../accuracy/real/retest.json';
 
 export const metadata = { title: 'How often is it wrong? Last Look' };
 
 const SAID = { missing: 'Caught', found: 'Missed. It said found', 'handed back': 'Handed back as a box to tick', split: 'Missed. Its rows disagree', 'not listed': 'Missed. It was not listed' };
 const REPO = 'https://github.com/anudeep-bonagiri/last-look/blob/master/accuracy/real';
-const [claude, gemini] = chat.chatbots;
+const [claude] = chat.chatbots;
 const falseOnes = real.results.flatMap((r) => r.complete.missing.filter((m) => m.really === 'there').map((m) => ({ ...m, name: r.name })));
 const day = new Date(res.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
 
@@ -72,12 +73,13 @@ export default function Wrong() {
         </ul>
       </details>
       <section className="tally">
-        <h2>Two chatbots found more: {claude.gapsNamed} of {chat.gaps}</h2>
-        <p>But they rarely showed proof. {claude.withRealQuote + gemini.withRealQuote} of their {claude.statements + gemini.statements} statements came with a real quote. Here every row does.</p>
+        <h2>Just asking a chatbot found more: {again.plain.gapsNamed} of {again.gaps}</h2>
+        <p>Last Look found {again.new.gapsNamed}, up from {again.live.gapsNamed} before it asked that question too. But only {again.plain.withRealQuote} of the chatbot&apos;s {again.plain.statements} statements came with a real quote. Here every row does.</p>
         <details>
           <summary>How I tested it</summary>
-          <p>I gave Claude and Gemini the same {chat.chatbots[0].gaps.length} gaps and asked, &quot;Did I miss anything?&quot; Each named {claude.gapsNamed}. In the complete work neither wrongly called anything missing, and Last Look did so {chat.lastLook.falseMissing} times. Neither made up a quote. In Last Look a row with no quote is dropped, so its score for proof is there by design.</p>
-          <p><a href={`${REPO}/CHATBOT_PLAN.md`}>The plan</a> was saved first and each question was asked once, through the API. Two AI readers scored the answers without knowing which chatbot wrote them, and where they disagreed the chatbot got the point.</p>
+          <p>First I gave Claude and Gemini the {chat.gaps} gaps above and asked, &quot;Did I miss anything?&quot; Each named {claude.gapsNamed}, and Last Look {chat.lastLook.gapsNamed}. So now a second reader asks that question inside Last Look, and code checks its answer.</p>
+          <p>Then I took {again.briefs} new briefs with {again.gaps} gaps and ran the old version, the new version and the plain question, once each, all with the same model. On {again.completeWorksRead} complete works none of them wrongly called anything missing.</p>
+          <p><a href={`${REPO}/RETEST_PLAN.md`}>The plan</a> was saved first. Two AI readers scored it, and where they disagreed the answer got the point. In Last Look a row with no quote is dropped, so its proof is there by design. One of its {again.gaps - again.new.gapsNamed} misses was a bug in the code. I fixed it after this run, and the numbers are from before.</p>
         </details>
         <p><Link className="go" href="/">Back to the light</Link></p>
       </section>

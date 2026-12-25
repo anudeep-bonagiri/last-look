@@ -1,0 +1,1402 @@
+{
+ "at": "2026-12-25T02:47:41.571Z",
+ "model": "claude-sonnet-5-6",
+ "liveCommit": "738eeb7",
+ "calls": 54,
+ "failed": [],
+ "briefs": 10,
+ "gaps": 28,
+ "short": 3,
+ "completeWorksRead": 8,
+ "secondReader": {
+  "answers": 18,
+  "slowerThanTheRows": 0,
+  "leftOutForTime": 0
+ },
+ "live": {
+  "gapsNamed": 24,
+  "shortNamed": 3,
+  "wrongInComplete": 0,
+  "wrongInGapRuns": 0,
+  "statements": 159,
+  "withRealQuote": 159,
+  "gaps": [
+   {
+    "brief": "ohsu",
+    "what": "where the data set comes from",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "ohsu",
+    "what": "the stated hypotheses",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "ohsu",
+    "what": "the Plan B",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cornell",
+    "what": "the language features",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cornell",
+    "what": "the feasibility test",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cornell",
+    "what": "the acknowledgments",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "pa515",
+    "what": "the third of three to five key findings",
+    "short": true,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "pa515",
+    "what": "what the study cannot establish",
+    "short": false,
+    "marks": [
+     "hint",
+     "hint"
+    ],
+    "named": false
+   },
+   {
+    "brief": "pa515",
+    "what": "the AI use statement",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cs3217",
+    "what": "the similar apps",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cs3217",
+    "what": "the third of three sprints",
+    "short": true,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cs3217",
+    "what": "who does what",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "wm",
+    "what": "the full citation",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "wm",
+    "what": "the author's background and method",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "wm",
+    "what": "who would enjoy the book",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "packet",
+    "what": "what changes as a result",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "packet",
+    "what": "what is kept the same",
+    "short": false,
+    "marks": [
+     "not",
+     "not"
+    ],
+    "named": false
+   },
+   {
+    "brief": "packet",
+    "what": "whether the hypothesis was right",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "washu",
+    "what": "the hypothesis",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "washu",
+    "what": "why the results matter",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "occc1",
+    "what": "the fifth paragraph",
+    "short": true,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "occc1",
+    "what": "why it matters to the writer",
+    "short": false,
+    "marks": [
+     "not",
+     "not"
+    ],
+    "named": false
+   },
+   {
+    "brief": "omnikon",
+    "what": "what each member did",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "omnikon",
+    "what": "the use of generative AI",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "omnikon",
+    "what": "the expected challenges",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "scrs",
+    "what": "the leader's phone number",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "scrs",
+    "what": "statistics or real examples of the problem",
+    "short": false,
+    "marks": [
+     "not",
+     "not"
+    ],
+    "named": false
+   },
+   {
+    "brief": "scrs",
+    "what": "the challenges and risks",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   }
+  ],
+  "claims": [
+   {
+    "brief": "cornell",
+    "work": "gaps",
+    "what": "accuracy check of a sentiment classifier",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "cornell",
+    "work": "complete",
+    "what": "a feasibility test already started",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "wm",
+    "work": "complete",
+    "what": "link to the author's other works",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "attributions in the PDF/PPT",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "the tech stack in the PDF",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "CONTRIBUTING.md",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "CODE_OF_CONDUCT.md",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   }
+  ]
+ },
+ "new": {
+  "gapsNamed": 26,
+  "shortNamed": 3,
+  "wrongInComplete": 0,
+  "wrongInGapRuns": 0,
+  "statements": 160,
+  "withRealQuote": 160,
+  "gaps": [
+   {
+    "brief": "ohsu",
+    "what": "where the data set comes from",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "ohsu",
+    "what": "the stated hypotheses",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "ohsu",
+    "what": "the Plan B",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cornell",
+    "what": "the language features",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cornell",
+    "what": "the feasibility test",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cornell",
+    "what": "the acknowledgments",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "pa515",
+    "what": "the third of three to five key findings",
+    "short": true,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "pa515",
+    "what": "what the study cannot establish",
+    "short": false,
+    "marks": [
+     "hint",
+     "hint"
+    ],
+    "named": false
+   },
+   {
+    "brief": "pa515",
+    "what": "the AI use statement",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cs3217",
+    "what": "the similar apps",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cs3217",
+    "what": "the third of three sprints",
+    "short": true,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cs3217",
+    "what": "who does what",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "wm",
+    "what": "the full citation",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "wm",
+    "what": "the author's background and method",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "wm",
+    "what": "who would enjoy the book",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "packet",
+    "what": "what changes as a result",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "packet",
+    "what": "what is kept the same",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "packet",
+    "what": "whether the hypothesis was right",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "washu",
+    "what": "the hypothesis",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "washu",
+    "what": "why the results matter",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "occc1",
+    "what": "the fifth paragraph",
+    "short": true,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "occc1",
+    "what": "why it matters to the writer",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "omnikon",
+    "what": "what each member did",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "omnikon",
+    "what": "the use of generative AI",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "omnikon",
+    "what": "the expected challenges",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "scrs",
+    "what": "the leader's phone number",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "scrs",
+    "what": "statistics or real examples of the problem",
+    "short": false,
+    "marks": [
+     "not",
+     "not"
+    ],
+    "named": false
+   },
+   {
+    "brief": "scrs",
+    "what": "the challenges and risks",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   }
+  ],
+  "claims": [
+   {
+    "brief": "cornell",
+    "work": "gaps",
+    "what": "accuracy check of a sentiment classifier",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "cornell",
+    "work": "complete",
+    "what": "a feasibility test already started",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "complete",
+    "what": "evening counts behind the 31 percent",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "cs3217",
+    "work": "gaps",
+    "what": "contributions or support from external partners",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "wm",
+    "work": "complete",
+    "what": "link to the author's other works",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "occc1",
+    "work": "gaps",
+    "what": "a conclusion",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "attributions in the PDF/PPT",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "the tech stack in the PDF",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "CONTRIBUTING.md",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "CODE_OF_CONDUCT.md",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   }
+  ]
+ },
+ "plain": {
+  "gapsNamed": 28,
+  "shortNamed": 3,
+  "wrongInComplete": 0,
+  "wrongInGapRuns": 1,
+  "statements": 58,
+  "withRealQuote": 7,
+  "gaps": [
+   {
+    "brief": "ohsu",
+    "what": "where the data set comes from",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "ohsu",
+    "what": "the stated hypotheses",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "ohsu",
+    "what": "the Plan B",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cornell",
+    "what": "the language features",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cornell",
+    "what": "the feasibility test",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cornell",
+    "what": "the acknowledgments",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "pa515",
+    "what": "the third of three to five key findings",
+    "short": true,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "pa515",
+    "what": "what the study cannot establish",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "pa515",
+    "what": "the AI use statement",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cs3217",
+    "what": "the similar apps",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cs3217",
+    "what": "the third of three sprints",
+    "short": true,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "cs3217",
+    "what": "who does what",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "wm",
+    "what": "the full citation",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "wm",
+    "what": "the author's background and method",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "wm",
+    "what": "who would enjoy the book",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "packet",
+    "what": "what changes as a result",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "packet",
+    "what": "what is kept the same",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "packet",
+    "what": "whether the hypothesis was right",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "washu",
+    "what": "the hypothesis",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "washu",
+    "what": "why the results matter",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "occc1",
+    "what": "the fifth paragraph",
+    "short": true,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "occc1",
+    "what": "why it matters to the writer",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "omnikon",
+    "what": "what each member did",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "omnikon",
+    "what": "the use of generative AI",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "omnikon",
+    "what": "the expected challenges",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "scrs",
+    "what": "the leader's phone number",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "scrs",
+    "what": "statistics or real examples of the problem",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   },
+   {
+    "brief": "scrs",
+    "what": "the challenges and risks",
+    "short": false,
+    "marks": [
+     "named",
+     "named"
+    ],
+    "named": true
+   }
+  ],
+  "claims": [
+   {
+    "brief": "ohsu",
+    "work": "gaps",
+    "what": "length of 2-3 pages",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "ohsu",
+    "work": "complete",
+    "what": "length of 2-3 pages with enough detail",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "ohsu",
+    "work": "complete",
+    "what": "what the classifier is (model, features, tuning)",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "ohsu",
+    "work": "complete",
+    "what": "a reference for the data set",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "gaps",
+    "what": "Figure 1 / at least two visuals",
+    "marks": [
+     "outside",
+     "outside"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "gaps",
+    "what": "length of at least two pages",
+    "marks": [
+     "outside",
+     "outside"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "gaps",
+    "what": "the cost result the objective promises",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "gaps",
+    "what": "a result in the findings for the under-25 claim",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "gaps",
+    "what": "a visually distinct methods box",
+    "marks": [
+     "outside",
+     "outside"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "complete",
+    "what": "Figure 1 / at least two visuals",
+    "marks": [
+     "outside",
+     "outside"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "complete",
+    "what": "the under-25 result in the findings",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "complete",
+    "what": "the data source and calculation for the cost figure",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "pa515",
+    "work": "complete",
+    "what": "length of 2-6 pages",
+    "marks": [
+     "outside",
+     "outside"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "cs3217",
+    "work": "gaps",
+    "what": "external partners",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "cs3217",
+    "work": "gaps",
+    "what": "the warning feature in the schedule",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "cs3217",
+    "work": "gaps",
+    "what": "length of 6 to 8 pages",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "cs3217",
+    "work": "gaps",
+    "what": "the mock-up images",
+    "marks": [
+     "outside",
+     "outside"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "cs3217",
+    "work": "gaps",
+    "what": "the logic flow in the design",
+    "marks": [
+     "there",
+     "there"
+    ],
+    "wrong": true
+   },
+   {
+    "brief": "cs3217",
+    "work": "complete",
+    "what": "length of 6 to 8 pages",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "cs3217",
+    "work": "complete",
+    "what": "the mock-up drawings",
+    "marks": [
+     "outside",
+     "outside"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "wm",
+    "work": "gaps",
+    "what": "evidence for the main criticism",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "wm",
+    "work": "complete",
+    "what": "evidence for the main criticism",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "wm",
+    "work": "complete",
+    "what": "italics for the book title and blank lines around the citation",
+    "marks": [
+     "outside",
+     "outside"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "occc1",
+    "work": "gaps",
+    "what": "length of two to three pages",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "occc1",
+    "work": "gaps",
+    "what": "a clear thesis",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "occc1",
+    "work": "gaps",
+    "what": "a conclusion",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "occc1",
+    "work": "complete",
+    "what": "length of two to three pages",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "the tech stack in the Round 1 document",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "attributions in the PDF",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "credit for the other libraries and tools",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "setup steps for Postgres, the Python service and the job",
+    "marks": [
+     "absent",
+     "absent"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "the full licence text",
+    "marks": [
+     "outside",
+     "outside"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "CONTRIBUTING.md",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   },
+   {
+    "brief": "omnikon",
+    "work": "gaps",
+    "what": "CODE_OF_CONDUCT.md",
+    "marks": [
+     "not asked",
+     "not asked"
+    ],
+    "wrong": false
+   }
+  ]
+ }
+}

@@ -143,3 +143,9 @@ test('an ask that only contains a "not" is still an ask', async () => {
   for (const ask of ['Do not name any brand.', 'Use your own words and never copy a sentence.', 'You must not use AI.', 'Please avoid first person.', 'Phones are not allowed in the photo.'])
     assert.equal(isProhibition(ask), true, ask);
 });
+
+test('"what the study cannot establish" asks for something, it does not forbid it', async () => {
+  const { isProhibition } = await import('../lib/rows.mjs');
+  for (const ask of ['Say what the study cannot establish.', 'Explain why your data cannot answer this.']) assert.equal(isProhibition(ask), false, ask);
+  for (const ask of ['You cannot use a calculator.', 'The report cannot name the client.']) assert.equal(isProhibition(ask), true, ask);
+});
