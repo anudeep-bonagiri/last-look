@@ -3,13 +3,13 @@
   "claude": "connected",
   "message": "",
   "model": "claude-sonnet-5-6",
-  "savedAt": "2026-12-24T07:45:16.422Z",
-  "seconds": 8.4,
+  "savedAt": "2026-12-25T02:15:33.352Z",
+  "seconds": 6.9,
   "rows": [
    {
     "id": 1,
     "kind": "text",
-    "requirement": "Focus on one primary area or combine several fields",
+    "requirement": "Names the primary area or combined fields",
     "work": null,
     "note": "",
     "must": false,
@@ -23,21 +23,26 @@
    {
     "id": 2,
     "kind": "quality",
-    "requirement": "Project is original",
+    "requirement": "Submit an original project",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
     "instruction": {
-     "start": 76,
+     "start": 31,
      "end": 114,
-     "text": "expected to submit an original project"
+     "text": "Participants of Dev Winter of Creativity are expected to submit an original project"
+    },
+    "closest": {
+     "start": 187,
+     "end": 245,
+     "text": "Last Look is an original project built for this hackathon."
     },
     "status": "tick"
    },
    {
     "id": 3,
     "kind": "quality",
-    "requirement": "Project demonstrates creativity",
+    "requirement": "Demonstrates creativity",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
@@ -46,12 +51,17 @@
      "end": 143,
      "text": "submit an original project that demonstrates creativity"
     },
+    "closest": {
+     "start": 477,
+     "end": 550,
+     "text": "A row is only lit when its quote is found word for word in your own text."
+    },
     "status": "tick"
    },
    {
     "id": 4,
     "kind": "quality",
-    "requirement": "Project demonstrates innovation",
+    "requirement": "Demonstrates innovation",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
@@ -59,108 +69,123 @@
      "start": 120,
      "end": 210,
      "text": "demonstrates creativity, innovation, problem-solving ability, and practical implementation"
+    },
+    "closest": {
+     "start": 391,
+     "end": 475,
+     "text": "Next to each one it shows the line in your work that covers it, or says \"not found\"."
     },
     "status": "tick"
    },
    {
     "id": 5,
     "kind": "quality",
-    "requirement": "Project demonstrates problem-solving ability",
+    "requirement": "Project is meaningful",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
     "instruction": {
-     "start": 120,
-     "end": 210,
-     "text": "demonstrates creativity, innovation, problem-solving ability, and practical implementation"
+     "start": 496,
+     "end": 562,
+     "text": "encourage participants to transform ideas into meaningful projects"
+    },
+    "closest": {
+     "start": 11,
+     "end": 63,
+     "text": "Students lose marks for things they simply left out."
     },
     "status": "tick"
    },
    {
     "id": 6,
     "kind": "quality",
-    "requirement": "Project demonstrates practical implementation",
+    "requirement": "Work is presented clearly",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
     "must": true,
     "instruction": {
-     "start": 120,
-     "end": 210,
-     "text": "demonstrates creativity, innovation, problem-solving ability, and practical implementation"
+     "start": 567,
+     "end": 635,
+     "text": "present their work in a clear, structured, and understandable manner"
+    },
+    "closest": {
+     "start": 720,
+     "end": 769,
+     "text": "It never writes, fixes or grades. It only points."
     },
     "status": "tick"
    },
    {
     "id": 7,
     "kind": "quality",
-    "requirement": "Turn an idea into a meaningful project",
+    "requirement": "Work is presented in a structured way",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
-    "must": false,
+    "must": true,
     "instruction": {
-     "start": 468,
-     "end": 562,
-     "text": "The primary objective is to encourage participants to transform ideas into meaningful projects"
+     "start": 567,
+     "end": 635,
+     "text": "present their work in a clear, structured, and understandable manner"
+    },
+    "closest": {
+     "start": 246,
+     "end": 306,
+     "text": "You paste the instructions and you paste your finished work."
     },
     "status": "tick"
    },
    {
     "id": 8,
     "kind": "quality",
-    "requirement": "Present the work clearly",
+    "requirement": "Work is understandable",
     "work": null,
     "note": "These are judgements, not lines to find. Tick them yourself.",
-    "must": false,
+    "must": true,
     "instruction": {
-     "start": 567,
+     "start": 591,
      "end": 635,
-     "text": "present their work in a clear, structured, and understandable manner"
+     "text": "clear, structured, and understandable manner"
+    },
+    "closest": {
+     "start": 307,
+     "end": 390,
+     "text": "It lists each thing the instructions ask for, with the exact sentence it came from."
     },
     "status": "tick"
    },
    {
     "id": 9,
-    "kind": "quality",
-    "requirement": "Present the work in a structured way",
-    "work": null,
-    "note": "These are judgements, not lines to find. Tick them yourself.",
-    "must": false,
-    "instruction": {
-     "start": 567,
-     "end": 635,
-     "text": "present their work in a clear, structured, and understandable manner"
-    },
-    "status": "tick"
-   },
-   {
-    "id": 10,
-    "kind": "quality",
-    "requirement": "Present the work understandably",
-    "work": null,
-    "note": "These are judgements, not lines to find. Tick them yourself.",
-    "must": false,
-    "instruction": {
-     "start": 567,
-     "end": 635,
-     "text": "present their work in a clear, structured, and understandable manner"
-    },
-    "status": "tick"
-   },
-   {
-    "id": 11,
     "kind": "text",
-    "requirement": "Submit a project",
+    "requirement": "Names the problem it solves",
     "work": {
-     "start": 187,
-     "end": 245,
-     "text": "Last Look is an original project built for this hackathon."
+     "start": 11,
+     "end": 63,
+     "text": "Students lose marks for things they simply left out."
     },
     "note": "",
     "must": true,
     "instruction": {
-     "start": 31,
-     "end": 114,
-     "text": "Participants of Dev Winter of Creativity are expected to submit an original project"
+     "start": 120,
+     "end": 180,
+     "text": "demonstrates creativity, innovation, problem-solving ability"
+    },
+    "status": "covered"
+   },
+   {
+    "id": 10,
+    "kind": "text",
+    "requirement": "Says what was built and with what",
+    "work": {
+     "start": 771,
+     "end": 828,
+     "text": "Built with Next.js. The reading step uses the Claude API."
+    },
+    "note": "",
+    "must": true,
+    "instruction": {
+     "start": 157,
+     "end": 210,
+     "text": "problem-solving ability, and practical implementation"
     },
     "status": "covered"
    }
@@ -168,8 +193,8 @@
   "summary": {
    "mustsMissing": 0,
    "shouldsMissing": 1,
-   "toTick": 9,
-   "found": 1,
+   "toTick": 7,
+   "found": 2,
    "setAside": 0,
    "headline": "1 missing"
   }

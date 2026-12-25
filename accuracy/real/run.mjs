@@ -92,6 +92,7 @@ if (existsSync(reading)) {
   sum.falseInGapRuns = results.flatMap((r) => r.others).filter((m) => m.really === 'there').length;
 }
 writeFileSync(new URL('results.json', dir), JSON.stringify({ ...sum, results }, null, 1) + '\n');
+writeFileSync(new URL('summary.json', dir), JSON.stringify(sum, null, 1) + '\n'); // the few numbers the first page shows
 for (const r of results) {
   console.log(`\n${r.id} (${r.complete.rows} rows)`);
   for (const g of r.gaps) console.log(`  ${g.say.padEnd(11)} ${g.what}${g.count ? ` [${g.count}]` : ''}${g.quote ? ` "${words(g.quote)}"` : ''} | when there: ${g.whenThere}`);

@@ -1,8 +1,12 @@
 import Link from 'next/link';
 import res from '../../accuracy/results.json';
+import real from '../../accuracy/real/results.json';
 
 export const metadata = { title: 'How often is it wrong? Last Look' };
 
+const SAID = { missing: 'Caught', found: 'Missed. It said found', 'handed back': 'Handed back as a box to tick', split: 'Missed. Its rows disagree', 'not listed': 'Missed. It was not listed' };
+const REPO = 'https://github.com/anudeep-bonagiri/last-look/blob/master/accuracy/real';
+const falseOnes = real.results.flatMap((r) => r.complete.missing.filter((m) => m.really === 'there').map((m) => ({ ...m, name: r.name })));
 const day = new Date(res.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' });
 
 export default function Wrong() {
@@ -39,6 +43,31 @@ export default function Wrong() {
             {alarms.map((a) => <li key={a.name + a.q}><b>{a.name}</b><q>{a.q}</q><span>Called missing in complete work</span></li>)}
           </ul>
         </>}
+      </details>
+      <section className="tally">
+        <h2>On {real.briefs} real briefs it caught {real.caught} of {real.gaps}</h2>
+        <p>It handed {real.handedBack} back as boxes to tick and missed {real.missed}. In complete work it wrongly called {real.falseMissing} things missing, out of {real.rowsInComplete} rows.</p>
+        <p>{real.short} of the gaps were counts that fall short, like 3 test runs where 4 are asked. It caught {real.shortCaught === real.short ? `all ${real.short}` : `${real.shortCaught} of them`}.</p>
+        <p className="soft">Published assignment sheets and hackathon rules. The work was written for the test, not by students.</p>
+        <details>
+          <summary>How I tested it</summary>
+          <p>I took {real.briefs} public pages, had a complete piece of work written for each, and took {real.gaps} things out. The app read each brief twice, once with the complete work and once with the gaps. <a href={`${REPO}/PLAN.md`}>The plan</a> was saved before the first run, and the run was done once. A separate AI reader, who did not see the score, decided which things called missing were really there. After the run I fixed one of the false alarms, a title limit counted over the whole text. The numbers here are from before that fix.</p>
+        </details>
+      </section>
+      <details>
+        <summary>See all {real.gaps}</summary>
+        <ul className="cases">
+          {real.results.map((r) => (
+            <li key={r.id}>
+              <b>{r.name}, <a href={r.url}>{r.who}</a></b>
+              {r.gaps.map((g) => <p className={g.say === 'missing' ? 'said' : 'said not'} key={g.what}>{g.what}: <span>{SAID[g.say]}{g.count && / of /.test(g.count) ? `, found ${g.count}` : ''}</span></p>)}
+            </li>
+          ))}
+        </ul>
+        <h2>False alarms</h2>
+        <ul className="cases">
+          {falseOnes.map((m) => <li key={m.name + m.requirement}><b>{m.name}</b><q>{m.ask}</q><span>Called missing in complete work</span></li>)}
+        </ul>
         <p><Link className="go" href="/">Back to the light</Link></p>
       </details>
     </main>

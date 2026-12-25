@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T05:17:00.582Z",
+ "at": "2026-12-25T02:15:11.125Z",
  "model": "claude-sonnet-5-6",
  "pairs": 10,
  "caught": 10,
@@ -14,18 +14,18 @@
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 3.8,
+    "seconds": 5,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 10
+    "quotes": 13
    },
    "complete": {
     "says": "found",
     "quote": "I expected the cube to dissolve faster as the water got hotter.",
-    "seconds": 4.5,
+    "seconds": 5,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 14
+    "quotes": 15
    }
   },
   {
@@ -36,18 +36,18 @@
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 3,
+    "seconds": 4.4,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 12
+    "quotes": 13
    },
    "complete": {
     "says": "found",
     "quote": "I would give it to anyone who has moved to a new school in the middle of a year.",
-    "seconds": 3,
+    "seconds": 4.4,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 13
+    "quotes": 14
    }
   },
   {
@@ -58,18 +58,18 @@
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 4.3,
+    "seconds": 2.7,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 11
+    "quotes": 10
    },
    "complete": {
     "says": "found",
     "quote": "But the late bus already runs until six, so practice can move by an hour without anyone losing a ride.",
-    "seconds": 4.5,
+    "seconds": 3.6,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 12
+    "quotes": 11
    }
   },
   {
@@ -80,15 +80,15 @@
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 4.8,
+    "seconds": 4.3,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 13
+    "quotes": 11
    },
    "complete": {
     "says": "found",
     "quote": "My first poster had a photo of last year's crowd, but the date got lost in the faces, so I dropped it.",
-    "seconds": 4.9,
+    "seconds": 4.7,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
     "quotes": 15
@@ -102,18 +102,18 @@
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 4,
+    "seconds": 3.3,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 13
+    "quotes": 11
    },
    "complete": {
     "says": "found",
     "quote": "It never says what the women who packed the crates were paid.",
-    "seconds": 4.3,
+    "seconds": 3.9,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 14
+    "quotes": 12
    }
   },
   {
@@ -124,18 +124,18 @@
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 2.4,
+    "seconds": 4.2,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 10
+    "quotes": 11
    },
    "complete": {
     "says": "found",
     "quote": "If two tasks have the same name, removing one removes both.",
-    "seconds": 2.5,
+    "seconds": 2.3,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 11
+    "quotes": 10
    }
   },
   {
@@ -146,7 +146,7 @@
    "complete": {
     "says": "found",
     "quote": "Next time I would agree on one file and one owner on the first day.",
-    "seconds": 2.9,
+    "seconds": 2.8,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
     "quotes": 12
@@ -154,7 +154,7 @@
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 3.3,
+    "seconds": 3.9,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
     "quotes": 10
@@ -168,7 +168,7 @@
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 3.3,
+    "seconds": 3.7,
     "model": "claude-sonnet-5-6",
     "otherMissing": [
      "a small business you could start this summer"
@@ -178,10 +178,10 @@
    "complete": {
     "says": "found",
     "quote": "A wash and a chain clean is 12 dollars.",
-    "seconds": 3.8,
+    "seconds": 3.7,
     "model": "claude-sonnet-5-6",
     "otherMissing": [
-     "you could start this summer"
+     "a small business you could start this summer"
     ],
     "quotes": 13
    }
@@ -191,21 +191,21 @@
    "what": "the length of the speech",
    "ask": "Say how long the speech takes when you read it aloud.",
    "line": "Read aloud, it takes four minutes and ten seconds.",
-   "complete": {
-    "says": "found",
-    "quote": "Read aloud, it takes four minutes and ten seconds.",
-    "seconds": 2.3,
-    "model": "claude-sonnet-5-6",
-    "otherMissing": [],
-    "quotes": 8
-   },
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 3.7,
+    "seconds": 3.5,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 7
+    "quotes": 10
+   },
+   "complete": {
+    "says": "found",
+    "quote": "Read aloud, it takes four minutes and ten seconds.",
+    "seconds": 4,
+    "model": "claude-sonnet-5-6",
+    "otherMissing": [],
+    "quotes": 11
    }
   },
   {
@@ -216,18 +216,18 @@
    "removed": {
     "says": "not found",
     "quote": null,
-    "seconds": 5,
+    "seconds": 5.4,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 12
+    "quotes": 20
    },
    "complete": {
     "says": "found",
     "quote": "It was cold and overcast, with a light wind from the lake.",
-    "seconds": 4.8,
+    "seconds": 5.4,
     "model": "claude-sonnet-5-6",
     "otherMissing": [],
-    "quotes": 16
+    "quotes": 20
    }
   }
  ]

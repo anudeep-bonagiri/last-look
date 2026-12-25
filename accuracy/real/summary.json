@@ -1,0 +1,16 @@
+{
+ "at": "2026-12-25T02:11:15.591Z",
+ "calls": 32,
+ "briefs": 15,
+ "gaps": 39,
+ "caught": 34,
+ "handedBack": 2,
+ "missed": 3,
+ "short": 8,
+ "shortCaught": 8,
+ "calledMissingInComplete": 4,
+ "rowsInComplete": 363,
+ "falseMissing": 3,
+ "trulyAbsent": 1,
+ "falseInGapRuns": 2
+}

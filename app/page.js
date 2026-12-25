@@ -9,7 +9,7 @@ import {
 } from '../lib/samples.mjs';
 import { sourcesEnd } from '../lib/counters.mjs';
 import saved from '../lib/saved.json';
-import acc from '../accuracy/results.json';
+import real from '../accuracy/real/summary.json';
 
 const MAX_CHARS = 20000;
 const MISSING = ['not_found', 'over', 'under'];
@@ -785,7 +785,7 @@ export default function Page() {
       </section>
 
       <section id="rows" className="fold" key={run}>
-        <p className="proof">Tested on {acc.pairs} made-up assignments: caught {acc.caught} of {acc.pairs}, {acc.falseAlarms} false {acc.falseAlarms === 1 ? 'alarm' : 'alarms'}. <Link href="/how-often-wrong">How often is it wrong?</Link></p>
+        <p className="proof">Tested on {real.briefs} real briefs: caught {real.caught} of {real.gaps} gaps, {real.falseMissing} false alarms. <Link href="/how-often-wrong">How often is it wrong?</Link></p>
         {result && (
           <>
             {result.savedAt && sample && <p>Saved example, run on {when(result.savedAt)}. {SAMPLES[sample].note}</p>}
