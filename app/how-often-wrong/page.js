@@ -46,12 +46,12 @@ export default function Wrong() {
       </details>
       <section className="tally">
         <h2>On {real.briefs} real briefs it caught {real.caught} of {real.gaps}</h2>
-        <p>It handed {real.handedBack} back as boxes to tick and missed {real.missed}. In complete work it wrongly called {real.falseMissing} things missing, out of {real.rowsInComplete} rows.</p>
-        <p>{real.short} of the gaps were counts that fall short, like 3 test runs where 4 are asked. It caught {real.shortCaught === real.short ? `all ${real.short}` : `${real.shortCaught} of them`}.</p>
-        <p className="soft">Published assignment sheets and hackathon rules. The work was written for the test, not by students.</p>
+        <p>It also wrongly called {real.falseMissing} things missing in the complete work.</p>
+        <p className="soft">Published assignment sheets and hackathon rules.</p>
         <details>
           <summary>How I tested it</summary>
-          <p>I took {real.briefs} public pages, had a complete piece of work written for each, and took {real.gaps} things out. The app read each brief twice, once with the complete work and once with the gaps. <a href={`${REPO}/PLAN.md`}>The plan</a> was saved before the first run, and the run was done once. A separate AI reader, who did not see the score, decided which things called missing were really there. After the run I fixed one of the false alarms, a title limit counted over the whole text. The numbers here are from before that fix.</p>
+          <p>Of the {real.gaps} gaps it caught {real.caught}, handed {real.handedBack} back as boxes to tick and missed {real.missed}. {real.short} of them were counts that fall short, like 3 test runs where 4 are asked, and it caught {real.shortCaught === real.short ? `all ${real.short}` : `${real.shortCaught} of those`}. The false alarms are {real.falseMissing} out of {real.rowsInComplete} rows.</p>
+          <p>I took {real.briefs} public pages, had a complete piece of work written for each by an AI assistant, not by students, and took {real.gaps} things out. The app read each brief twice, once with the complete work and once with the gaps. <a href={`${REPO}/PLAN.md`}>The plan</a> was saved before the first run, and the run was done once. A separate AI reader, who did not see the score, decided which things called missing were really there. After the run I fixed one of the false alarms, a title limit counted over the whole text. The numbers here are from before that fix.</p>
         </details>
       </section>
       <details>
