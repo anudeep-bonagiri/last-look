@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { neededIn, countRows, countBodyParagraphs, findLimits } from '../lib/counters.mjs';
 import { findEach, hasAddress } from '../lib/quotes.mjs';
 import { buildRows, summary, mustByWording } from '../lib/rows.mjs';
-import { parseRows } from '../lib/claude.mjs';
+import { askClaude, parseRows } from '../lib/claude.mjs';
 
 // The rows here are written by hand. They stand in for what a model might send. They are not Claude output.
 const LAB = 'Include a table or list of at least 5 measurements. Name one source of error. Cite at least 2 sources.';
@@ -127,4 +127,21 @@ test('a work that is only an abstract is counted as that abstract, without its t
   const [row] = countRows('The abstract should be no longer than 8 words.', 'Shade and the Bus Stop\n\nPeople wait in the sun at most stops in town.');
   assert.deepEqual([row.status, row.count], ['over', 10]);
   assert.equal(countRows('The abstract should be no longer than 8 words.', 'One paragraph is here.\n\nAnd another one is here.')[0].status, 'tick');
+});
+
+test('"it" points back at the part named in the sentence before', () => {
+  const work = 'Title: Shade at Bus Stops\n\n' + 'word '.repeat(40);
+  const [row] = countRows('Title of Presentation. It should be clear and no more than 30 words.', work);
+  assert.deepEqual([row.status, row.count], ['ok', 4]);
+  assert.equal(countRows('Write about your town. It should be no more than 30 words.', work)[0].status, 'over');
+});
+
+test('an answer in the wrong shape is asked for once more, not twice', async () => {
+  const good = JSON.stringify({ rows: [{ requirement: 'A', must: true, kind: 'text', instruction_quote: 'q', work_quote: null }] });
+  const reply = (texts) => { let n = 0; const fetchFn = async () => ({ ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: texts[n++] }] }) }); return { fetchFn, calls: () => n }; };
+  const second = reply(['{"rows": [', good]);
+  assert.equal((await askClaude({ key: 'x', instructions: 'a', work: 'b', fetchFn: second.fetchFn })).rows.length, 1);
+  const never = reply(['no', 'no', good]);
+  await assert.rejects(askClaude({ key: 'x', instructions: 'a', work: 'b', fetchFn: never.fetchFn }), (e) => e.code === 'shape');
+  assert.equal(never.calls(), 2);
 });

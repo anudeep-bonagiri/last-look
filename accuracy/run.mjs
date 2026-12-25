@@ -14,12 +14,14 @@ async function read(pair, work) {
   const out = await askClaude({ key, instructions: pair.instructions, work });
   const all = buildRows({ modelRows: out.rows, instructions: pair.instructions, work });
   const rows = all.filter((r) => r.instruction && r.instruction.start < end && at < r.instruction.end);
-  const covered = rows.filter((r) => r.status === 'covered');
-  const missing = rows.filter((r) => r.status === 'not_found');
+  // An ask for a number of things is met ("ok") or falls short ("under").
+  const covered = rows.filter((r) => ['covered', 'ok'].includes(r.status));
+  const isMissing = (r) => ['not_found', 'under', 'over'].includes(r.status);
+  const missing = rows.filter(isMissing);
   const says = !rows.length ? 'no row' : covered.length && missing.length ? 'split' : covered.length ? 'found' : missing.length ? 'not found' : 'tick box';
-  const sent = out.rows.flatMap((r) => [r.instruction_quote, r.work_quote]).filter((q) => q != null).length;
-  return { says, quote: covered[0]?.work.text ?? null, seconds: Math.round(out.ms / 100) / 10, model: out.model,
-    otherMissing: all.filter((r) => r.status === 'not_found' && !rows.includes(r)).map((r) => r.instruction.text), quotes: sent };
+  const sent = out.rows.flatMap((r) => [r.instruction_quote, r.work_quote, ...(r.items || [])]).filter((q) => q != null).length;
+  return { says, quote: covered[0]?.work?.text ?? covered[0]?.items?.[0]?.text ?? null, seconds: Math.round(out.ms / 100) / 10, model: out.model,
+    otherMissing: all.filter((r) => isMissing(r) && !rows.includes(r)).map((r) => r.instruction.text), quotes: sent };
 }
 
 for (const p of PAIRS) {
